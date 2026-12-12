@@ -3,6 +3,7 @@ package com.avance1DWI.clinica_backend.entity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "productos")
@@ -38,6 +39,9 @@ public class Producto {
 
     @Column(length = 4000)
     private String imagenesUrls;
+
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
 
     public Producto() {
     }
@@ -124,5 +128,19 @@ public class Producto {
 
     public void setImagenesUrls(String imagenesUrls) {
         this.imagenesUrls = imagenesUrls;
+    }
+
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+
+    @PrePersist
+    private void alCrear() {
+        fechaActualizacion = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    private void alActualizar() {
+        fechaActualizacion = LocalDateTime.now();
     }
 }

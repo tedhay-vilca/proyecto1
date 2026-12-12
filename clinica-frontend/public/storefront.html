@@ -1762,6 +1762,7 @@
             price: Number(product.precio),
             desc: product.descripcion,
             sizes: product.tallas,
+            fechaActualizacion: product.fechaActualizacion,
             img: imageUrl(product.imagenUrl),
             images: (product.imagenes?.length ? product.imagenes : [product.imagenUrl]).map(imageUrl),
             badge: product.badge || "",
@@ -1776,7 +1777,10 @@
             .filter((product) => product.id > 0)
             .map((product) => productsByBaseCode.get(product.id) || product);
           const addedProducts = mappedProducts.filter((product) => product.codigoBase == null);
-          products = [...addedProducts, ...initialProducts];
+          products = [...addedProducts, ...initialProducts].sort((a, b) => (
+            (Date.parse(b.fechaActualizacion || "") || 0) -
+            (Date.parse(a.fechaActualizacion || "") || 0)
+          ));
           render(products);
         } catch (error) {
           console.error(error);

@@ -36,7 +36,7 @@ public class ProductoService {
 
     @Transactional(readOnly = true)
     public List<ProductoResponse> listarProductos() {
-        return productoRepository.findAllByOrderByIdDesc().stream()
+        return productoRepository.findAllOrderByFechaActualizacionDesc().stream()
                 .map(this::toResponse)
                 .toList();
     }
@@ -154,7 +154,8 @@ public class ProductoService {
                 tallas,
                 producto.getBadge() == null ? "" : producto.getBadge(),
                 imagenUrl,
-                imagenes
+                imagenes,
+                producto.getFechaActualizacion()
         );
     }
 

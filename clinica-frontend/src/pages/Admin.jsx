@@ -99,9 +99,10 @@ function Admin() {
         try {
             if (productoEditando) {
                 const actualizado = await actualizarProducto(token, productoEditando.id, datos)
-                setProductos((actuales) => actuales.map((item) => (
-                    item.id === actualizado.id ? actualizado : item
-                )))
+                setProductos((actuales) => [
+                    actualizado,
+                    ...actuales.filter((item) => item.id !== actualizado.id),
+                ])
                 setMensaje('Cambios guardados.')
             } else {
                 const nuevo = await crearProducto(token, datos)
