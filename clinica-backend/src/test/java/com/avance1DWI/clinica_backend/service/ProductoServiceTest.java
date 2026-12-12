@@ -2,6 +2,7 @@ package com.avance1DWI.clinica_backend.service;
 
 import com.avance1DWI.clinica_backend.entity.Producto;
 import com.avance1DWI.clinica_backend.entity.ProductoGaleriaImagen;
+import com.avance1DWI.clinica_backend.dto.ProductoResponse;
 import com.avance1DWI.clinica_backend.repository.ProductoGaleriaImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoRepository;
@@ -13,7 +14,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -73,6 +76,43 @@ class ProductoServiceTest {
                 "S, M, L", "", null, imagenes
         ));
         verifyNoInteractions(productoRepository, imagenRepository, galeriaImagenRepository);
+    }
+
+    @Test
+    void ordenarImagenesGuardaLaPrimeraComoFotoPrincipal() {
+        Producto producto = productoExistente();
+        when(productoRepository.findById(1L)).thenReturn(Optional.of(producto));
+
+        List<String> nuevoOrden = List.of(
+                "https://ejemplo.test/segunda.png",
+                "https://ejemplo.test/primera.png"
+        );
+        ProductoResponse respuesta = productoService.ordenarImagenes(1L, nuevoOrden);
+
+        assertEquals(nuevoOrden, respuesta.imagenes());
+        assertEquals(nuevoOrden.get(0), respuesta.imagenUrl());
+        verify(productoRepository).save(producto);
+    }
+
+    @Test
+    void ordenarImagenesRechazaFotosQueNoPertenecenAlProducto() {
+        when(productoRepository.findById(1L)).thenReturn(Optional.of(productoExistente()));
+
+        assertThrows(IllegalArgumentException.class, () ->
+                productoService.ordenarImagenes(1L, List.of("https://ejemplo.test/no-existe.png"))
+        );
+
+        verify(productoRepository, never()).save(any(Producto.class));
+    }
+
+    private Producto productoExistente() {
+        Producto producto = new Producto(
+                "Jean", "jeans", new BigDecimal("85.00"), "Descripción", "S, M, L"
+        );
+        ReflectionTestUtils.setField(producto, "id", 1L);
+        producto.setImagenUrl("https://ejemplo.test/primera.png");
+        producto.setImagenesUrls("https://ejemplo.test/primera.png\nhttps://ejemplo.test/segunda.png");
+        return producto;
     }
 
     private MockMultipartFile imagen(String nombre) {

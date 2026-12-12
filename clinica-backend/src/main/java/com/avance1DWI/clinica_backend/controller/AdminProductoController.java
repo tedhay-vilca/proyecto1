@@ -82,4 +82,19 @@ public class AdminProductoController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @PutMapping("/{id}/imagenes/orden")
+    public ResponseEntity<?> ordenarImagenes(
+            @PathVariable Long id,
+            @RequestBody List<String> orden
+    ) {
+        try {
+            ProductoResponse producto = productoService.ordenarImagenes(id, orden);
+            return ResponseEntity.ok(producto);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (NoSuchElementException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }

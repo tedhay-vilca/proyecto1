@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -166,6 +167,29 @@ public class ProductoService {
     }
 
     @Transactional
+    public ProductoResponse ordenarImagenes(Long id, List<String> orden) {
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
+        List<String> imagenesActuales = toResponse(producto).imagenes();
+        if (orden == null
+                || orden.size() != imagenesActuales.size()
+                || new LinkedHashSet<>(orden).size() != orden.size()
+                || !new LinkedHashSet<>(orden).equals(new LinkedHashSet<>(imagenesActuales))) {
+            throw new IllegalArgumentException(
+                    "La lista de fotos cambió. Actualiza el producto e inténtalo de nuevo."
+            );
+        }
+
+        String urlsOrdenadas = String.join("\n", orden);
+        if (urlsOrdenadas.length() > 4000) {
+            throw new IllegalArgumentException("No se pudo guardar el orden de las fotos.");
+        }
+        producto.setImagenUrl(orden.get(0));
+        producto.setImagenesUrls(urlsOrdenadas);
+        return toResponse(productoRepository.save(producto));
+    }
+
+    @Transactional
     public void eliminarProducto(Long id) {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
@@ -206,15 +230,16 @@ public class ProductoService {
         if (imagenUrl == null || imagenUrl.isBlank()) {
             imagenUrl = "/api/productos/" + producto.getId() + "/imagen";
         }
-        List<String> imagenes = new ArrayList<>(
-                producto.getImagenesUrls() == null || producto.getImagenesUrls().isBlank()
-                        ? List.of(imagenUrl)
-                        : Arrays.stream(producto.getImagenesUrls().split("\\R"))
-                                .map(String::trim)
-                                .filter(url -> !url.isEmpty())
-                                .toList()
-        );
-        imagenes.addAll(imagenesGaleria);
+        LinkedHashSet<String> imagenesUnicas = new LinkedHashSet<>();
+        imagenesUnicas.add(imagenUrl);
+        if (producto.getImagenesUrls() != null && !producto.getImagenesUrls().isBlank()) {
+            Arrays.stream(producto.getImagenesUrls().split("\\R"))
+                    .map(String::trim)
+                    .filter(url -> !url.isEmpty())
+                    .forEach(imagenesUnicas::add);
+        }
+        imagenesUnicas.addAll(imagenesGaleria);
+        List<String> imagenes = new ArrayList<>(imagenesUnicas);
         return new ProductoResponse(
                 producto.getId(),
                 producto.getCodigoBase(),

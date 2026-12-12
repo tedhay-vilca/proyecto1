@@ -99,6 +99,24 @@ export async function actualizarProducto(token, id, formData) {
     return res.json()
 }
 
+export async function ordenarImagenes(token, id, imagenes) {
+    const res = await solicitar(`${API}/api/admin/productos/${id}/imagenes/orden`, {
+        method: "PUT",
+        headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(imagenes),
+    })
+
+    if (!res.ok) {
+        const mensaje = await res.text()
+        throw new Error(mensaje || "No se pudo guardar el orden de las fotos")
+    }
+
+    return res.json()
+}
+
 export async function eliminarProducto(token, id) {
     const res = await solicitar(`${API}/api/admin/productos/${id}`, {
         method: "DELETE",

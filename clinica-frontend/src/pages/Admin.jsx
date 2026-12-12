@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
-import {API_URL, actualizarProducto, crearProducto, eliminarProducto, obtenerProductos} from '../api'
+import {API_URL, actualizarProducto, crearProducto, eliminarProducto, obtenerProductos, ordenarImagenes} from '../api'
 import {cerrarSesion, obtenerSesion} from '../auth'
 import '../css/store-admin.css'
 
@@ -33,6 +33,8 @@ function Admin() {
     const [productos, setProductos] = useState([])
     const [formulario, setFormulario] = useState(formularioVacio)
     const [imagenes, setImagenes] = useState([])
+    const [imagenesOrdenadas, setImagenesOrdenadas] = useState([])
+    const [indiceImagenArrastrada, setIndiceImagenArrastrada] = useState(null)
     const [productoEditando, setProductoEditando] = useState(null)
     const [cargando, setCargando] = useState(true)
     const [guardando, setGuardando] = useState(false)
@@ -60,6 +62,8 @@ function Admin() {
     function limpiarFormulario() {
         setFormulario(formularioVacio)
         setImagenes([])
+        setImagenesOrdenadas([])
+        setIndiceImagenArrastrada(null)
         setProductoEditando(null)
         if (campoImagen.current) campoImagen.current.value = ''
     }
@@ -75,6 +79,10 @@ function Admin() {
             badge: producto.badge || '',
         })
         setImagenes([])
+        setImagenesOrdenadas(producto.imagenes?.length
+            ? producto.imagenes
+            : [producto.imagenUrl])
+        setIndiceImagenArrastrada(null)
         setError('')
         setMensaje('')
         if (campoImagen.current) campoImagen.current.value = ''
@@ -98,7 +106,14 @@ function Admin() {
 
         try {
             if (productoEditando) {
-                const actualizado = await actualizarProducto(token, productoEditando.id, datos)
+                let actualizado = await actualizarProducto(token, productoEditando.id, datos)
+                const ordenDeseado = [
+                    ...imagenesOrdenadas.filter((url) => actualizado.imagenes.includes(url)),
+                    ...actualizado.imagenes.filter((url) => !imagenesOrdenadas.includes(url)),
+                ]
+                if (ordenDeseado.some((url, index) => url !== actualizado.imagenes[index])) {
+                    actualizado = await ordenarImagenes(token, actualizado.id, ordenDeseado)
+                }
                 setProductos((actuales) => [
                     actualizado,
                     ...actuales.filter((item) => item.id !== actualizado.id),
@@ -115,6 +130,19 @@ function Admin() {
         } finally {
             setGuardando(false)
         }
+    }
+
+    function moverImagen(origen, destino) {
+        if (origen === destino) return
+        setImagenesOrdenadas((actuales) => {
+            if (origen < 0 || destino < 0 || origen >= actuales.length || destino >= actuales.length) {
+                return actuales
+            }
+            const nuevas = [...actuales]
+            const [imagenMovida] = nuevas.splice(origen, 1)
+            nuevas.splice(destino, 0, imagenMovida)
+            return nuevas
+        })
     }
 
     async function borrarProducto(producto) {
@@ -235,19 +263,41 @@ function Admin() {
                         </label>
 
                         {productoEditando && (
-                            <div className="store-admin__image-preview">
-                                {(productoEditando.imagenes?.length
-                                    ? productoEditando.imagenes
-                                    : [productoEditando.imagenUrl]
-                                ).map((imagenUrlActual, index) => (
-                                    <img
-                                        key={`${imagenUrlActual}-${index}`}
-                                        src={urlImagen(imagenUrlActual)}
-                                        alt={`Foto actual ${index + 1}`}
-                                    />
-                                ))}
-                                <span>Fotos actuales</span>
-                            </div>
+                            <>
+                                <div className="store-admin__image-preview" role="list" aria-label="Fotos actuales del producto">
+                                    {imagenesOrdenadas.map((imagenUrlActual, index) => (
+                                        <div
+                                            className={`store-admin__image-item${indiceImagenArrastrada === index ? ' is-dragging' : ''}`}
+                                            key={`${imagenUrlActual}-${index}`}
+                                            draggable
+                                            role="listitem"
+                                            aria-label={`Foto ${index + 1}. Arrastra para cambiar su orden.`}
+                                            onDragStart={(event) => {
+                                                setIndiceImagenArrastrada(index)
+                                                event.dataTransfer.effectAllowed = 'move'
+                                                event.dataTransfer.setData('text/plain', String(index))
+                                            }}
+                                            onDragOver={(event) => event.preventDefault()}
+                                            onDrop={(event) => {
+                                                event.preventDefault()
+                                                moverImagen(Number(event.dataTransfer.getData('text/plain')), index)
+                                                setIndiceImagenArrastrada(null)
+                                            }}
+                                            onDragEnd={() => setIndiceImagenArrastrada(null)}
+                                        >
+                                            <img
+                                                src={urlImagen(imagenUrlActual)}
+                                                alt={`Foto actual ${index + 1}`}
+                                                draggable="false"
+                                            />
+                                            <span>{index === 0 ? 'Principal' : `Foto ${index + 1}`}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                                <small className="store-admin__full">
+                                    Arrastra las fotos para cambiar su orden. La primera será la foto principal; luego pulsa “Guardar cambios”.
+                                </small>
+                            </>
                         )}
 
                         <label className="store-admin__full">
