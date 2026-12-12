@@ -169,7 +169,7 @@ function Admin() {
             <header className="store-admin__header">
                 <a className="store-admin__logo" href="/">Tóxica como tú</a>
                 <div className="store-admin__header-actions">
-                    <span>Hola, {sesion?.nombre || 'administrador'}</span>
+                    <span>Hola, Karen</span>
                     <button className="store-admin__secondary" type="button" onClick={salir}>
                         Cerrar sesión
                     </button>

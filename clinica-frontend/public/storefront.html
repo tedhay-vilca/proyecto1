@@ -301,6 +301,35 @@
                 transition: transform 0.6s ease; 
             }
             .product-card:hover .p-image img { transform: scale(1.06); }
+            .p-image::after {
+                content: '';
+                position: absolute;
+                top: -35%;
+                left: -70%;
+                width: 55%;
+                height: 170%;
+                z-index: 2;
+                background: linear-gradient(
+                    105deg,
+                    transparent 0%,
+                    rgba(255,255,255,0.08) 35%,
+                    rgba(255,255,255,0.78) 50%,
+                    rgba(255,255,255,0.08) 65%,
+                    transparent 100%
+                );
+                opacity: 0;
+                pointer-events: none;
+                transform: translateX(-140%) rotate(18deg);
+                transition: transform 0.75s ease, opacity 0.2s ease;
+            }
+            .product-card:hover .p-image::after,
+            .product-card:focus-within .p-image::after {
+                opacity: 1;
+                transform: translateX(380%) rotate(18deg);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .p-image::after { transition: none; }
+            }
 
             .quick-view-btn {
                 position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%) translateY(15px);
