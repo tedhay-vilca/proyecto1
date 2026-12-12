@@ -1,7 +1,7 @@
 const API = import.meta.env.VITE_API_URL || (
     import.meta.env.DEV
         ? "http://localhost:8081"
-        : "https://proyecto1-0g7x.onrender.com"
+        : "https://proyecto1-0s7x.onrender.com"
 )
 
 export async function login(correo, password) {
