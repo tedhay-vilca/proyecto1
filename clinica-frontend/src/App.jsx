@@ -1,16 +1,14 @@
 import {Routes, Route, Navigate} from 'react-router-dom'
+import Storefront from './pages/Storefront'
 import Login from './pages/Login'
-import Register from './pages/Register'
 import Admin from './pages/Admin'
-import Patient from './pages/Patient'
 import Guard from './components/Guard'
 
 function App() {
     return (
         <Routes>
-            <Route path="/" element={<Navigate to="/login" replace/>}/>
+            <Route path="/" element={<Storefront/>}/>
             <Route path="/login" element={<Login/>}/>
-            <Route path="/registro" element={<Register/>}/>
 
             <Route
                 path="/admin"
@@ -21,14 +19,7 @@ function App() {
                 }
             />
 
-            <Route
-                path="/paciente"
-                element={
-                    <Guard rolPermitido="PACIENTE">
-                        <Patient/>
-                    </Guard>
-                }
-            />
+            <Route path="*" element={<Navigate to="/" replace/>}/>
         </Routes>
     )
 }

@@ -1,8 +1,8 @@
 import {useState} from 'react'
-import {useNavigate, Link} from 'react-router-dom'
+import {Link, useNavigate} from 'react-router-dom'
 import {login} from '../api'
 import {guardarSesion} from '../auth'
-import '../css/login.css'
+import '../css/store-login.css'
 
 function Login() {
     const [correo, setCorreo] = useState('')
@@ -17,33 +17,35 @@ function Login() {
 
         try {
             const data = await login(correo, password)
-            guardarSesion(data, correo)
 
-            if (data.rol === 'ADMINISTRADOR') {
-                navigate('/admin')
-            } else {
-                navigate('/paciente')
+            if (data.rol !== 'ADMINISTRADOR') {
+                setError('Solo el administrador puede entrar a esta sección.')
+                return
             }
+
+            guardarSesion(data, correo)
+            navigate('/admin')
         } catch (err) {
             setError(err.message)
         }
     }
 
     return (
-        <div className="login">
-            <div className="side">
-                <div className="icon">+</div>
-                <div className="logo">Clínica InnovaSalud</div>
-                <p>Tu salud, en buenas manos. Reserva y gestiona tus citas desde un solo lugar.</p>
-            </div>
+        <div className="store-login">
+            <section className="store-login__brand">
+                <Link className="store-login__logo" to="/">Tóxica como tú</Link>
+                <h1>Tu tienda, a tu manera.</h1>
+                <p>Ingresa para agregar y administrar los productos de tu catálogo.</p>
+                <Link className="store-login__back" to="/">Volver a la tienda</Link>
+            </section>
 
-            <div className="main">
-                <div className="card box">
-                    <h1 className="title">Iniciar sesión</h1>
-                    <p className="sub">Ingresa con tu correo y contraseña</p>
+            <div className="store-login__content">
+                <div className="store-login__card">
+                    <h2>Iniciar sesión</h2>
+                    <p className="store-login__subtitle">Acceso solo para el administrador</p>
 
-                    <form className="form" onSubmit={manejarLogin}>
-                        <label htmlFor="login-correo">Correo</label>
+                    <form className="store-login__form" onSubmit={manejarLogin}>
+                        <label htmlFor="login-correo">Correo del administrador</label>
                         <input
                             id="login-correo"
                             type="email"
@@ -54,7 +56,7 @@ function Login() {
                         />
 
                         <label htmlFor="login-password">Contraseña</label>
-                        <div className="password-field">
+                        <div className="store-login__password">
                             <input
                                 id="login-password"
                                 type={mostrarPassword ? 'text' : 'password'}
@@ -64,7 +66,7 @@ function Login() {
                                 required
                             />
                             <button
-                                className="password-toggle"
+                                className="store-login__toggle"
                                 type="button"
                                 onClick={() => setMostrarPassword((mostrar) => !mostrar)}
                                 aria-label={mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
@@ -88,12 +90,10 @@ function Login() {
                             </button>
                         </div>
 
-                        {error && <p className="error">{error}</p>}
+                        {error && <p className="store-login__error">{error}</p>}
 
-                        <button className="btn" type="submit">Iniciar sesión</button>
+                        <button className="store-login__submit" type="submit">Entrar al panel</button>
                     </form>
-
-                    <Link className="link" to="/registro">¿No tienes cuenta? Crea una aquí</Link>
                 </div>
             </div>
         </div>

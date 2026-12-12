@@ -1,0 +1,11 @@
+.storefront-page {
+    min-height: 100vh;
+    background: #0f172a;
+}
+
+.storefront-frame {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    border: 0;
+}

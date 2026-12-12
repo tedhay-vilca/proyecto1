@@ -1,0 +1,1739 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tóxica como tú | Moda Materna Gamarra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+            :root {
+                --primary: #e07a5f;
+                --primary-dark: #c45a40;
+                --bg-body: #f9fbfd;
+                --bg-card: #ffffff;
+                --text-main: #2b2d42;
+                --text-sec: #666666;
+                --border-color: rgba(0,0,0,0.06);
+                --grad-benefits: linear-gradient(135deg, #fff5f2 0%, #fef2f2 100%);
+                --grad-products: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+                --grad-testimonials: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+                --success: #25d366;
+                --shadow_sm: 0 10px 30px rgba(0,0,0,0.04);
+                --shadow_hover: 0 20px 40px rgba(224, 122, 95, 0.15);
+                --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                --container-padding: 5%;
+                --marquee-height: 40px;
+                --header-height: 75px;
+                --marquee-bg: #2b2d42;
+            }
+
+            body.dark-mode {
+                --bg-body: #0b1120;
+                --bg-card: #1e293b;
+                --text-main: #ffffff;
+                --text-sec: #cbd5e1;
+                --border-color: rgba(255,255,255,0.08);
+                --shadow_sm: 0 10px 30px rgba(0,0,0,0.5);
+                --shadow_hover: 0 20px 40px rgba(0,0,0,0.7);
+                --grad-benefits: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+                --grad-products: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+                --grad-testimonials: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            }
+
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+
+            html { scroll-behavior: smooth; scroll-padding-top: calc(var(--marquee-height) + var(--header-height) + 15px); }
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                background-color: var(--bg-body);
+                color: var(--text-main);
+                line-height: 1.6;
+                overflow-x: hidden;
+                transition: background-color 0.4s ease, color 0.4s ease;
+            }
+
+            #loader {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                background: #ffffff;
+                z-index: 9999; display: flex; justify-content: center; align-items: center;
+                transition: opacity 0.5s ease;
+            }
+            body.dark-mode #loader { background: #0b1120; }
+
+            .loader-content {
+                display: flex; flex-direction: column; align-items: center;
+            }
+
+            .loader-img {
+                max-width: 200px;
+                width: 70%;
+                height: auto;
+                border-radius: 50%;
+                box-shadow: 0 10px 25px rgba(224, 122, 95, 0.2);
+                animation: pulseLogo 2s infinite ease-in-out;
+            }
+
+            @keyframes pulseLogo {
+                0% { transform: scale(1); opacity: 1; }
+                50% { transform: scale(1.04); opacity: 0.85; }
+                100% { transform: scale(1); opacity: 1; }
+            }
+
+            a { text-decoration: none; color: inherit; }
+            button { font-family: inherit; cursor: pointer; outline: none; border: none; -webkit-tap-highlight-color: transparent; }
+            input { font-family: inherit; outline: none; }
+
+            ::-webkit-scrollbar { width: 6px; }
+            ::-webkit-scrollbar-track { background: var(--bg-body); }
+            ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+            .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+            .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+            .stagger-delay-1 { transition-delay: 0.1s; }
+            .stagger-delay-2 { transition-delay: 0.2s; }
+            .stagger-delay-3 { transition-delay: 0.3s; }
+
+            @keyframes cardEntrance { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+            @keyframes pulse { 0% { opacity: 0.5; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1); } 100% { opacity: 0.5; transform: scale(0.95); } }
+            @keyframes shake { 0% { transform: rotate(0deg); } 25% { transform: rotate(15deg); } 50% { transform: rotate(-15deg); } 75% { transform: rotate(10deg); } 100% { transform: rotate(0deg); } }
+
+            .cart-trigger.shaking { animation: shake 0.5s ease; color: var(--primary); }
+
+            .marquee-container {
+                position: fixed; top: 0; left: 0; width: 100%; height: var(--marquee-height);
+                background-color: var(--marquee-bg); color: white; overflow: hidden; z-index: 1002;
+                font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            .marquee-wrapper { display: flex; width: fit-content; animation: scrollLeft 35s linear infinite; }
+            .marquee-content { display: flex; gap: 60px; padding-right: 60px; }
+            .marquee-item { white-space: nowrap; font-weight: 500; display: flex; align-items: center; gap: 8px; color: #f1f5f9; }
+            @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+            header {
+                position: fixed;
+                top: var(--marquee-height);
+                left: 0; width: 100%;
+                height: var(--header-height);
+                z-index: 1001;
+                padding: 0 var(--container-padding);
+                display: flex; justify-content: space-between; align-items: center;
+                transition: all 0.4s ease;
+                background: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(12px) saturate(180%);
+                -webkit-backdrop-filter: blur(12px) saturate(180%);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+            }
+
+            body.dark-mode header {
+                background: rgba(11, 17, 32, 0.9);
+            }
+
+            .header-icons { display: flex; align-items: center; gap: 12px; }
+            .logo { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--primary); cursor: pointer; font-weight: 700; letter-spacing: -0.5px; }
+            .admin-login-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 24px; background: var(--primary); color: white; font-size: 0.8rem; font-weight: 600; white-space: nowrap; transition: var(--transition); }
+            .admin-login-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+            .catalog-load-error { padding: 12px 5%; color: #b42318; text-align: center; }
+
+            .icon-btn {
+                position: relative; font-size: 1.2rem; color: var(--text-main); transition: var(--transition); cursor: pointer;
+                width: 42px; height: 42px; background: var(--bg-body);
+                display: flex; align-items: center; justify-content: center; border-radius: 50%;
+                border: 1px solid var(--border-color);
+            }
+            .icon-btn:hover { background: var(--primary); color: white; border-color: var(--primary); transform: translateY(-2px); }
+
+            .cart-badge {
+                position: absolute; top: -2px; right: -2px; background: var(--primary); color: white;
+                font-size: 0.65rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--bg-card);
+                display: flex; align-items: center; justify-content: center; font-weight: 700; animation: pop 0.3s ease;
+            }
+
+            .hero {
+                background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+                min-height: 85vh;
+                display: flex; align-items: center; justify-content: space-between;
+                padding: 60px var(--container-padding);
+                padding-top: calc(var(--marquee-height) + var(--header-height) + 40px);
+                color: white; position: relative; overflow: hidden;
+            }
+
+            .hero::before {
+                content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                background: radial-gradient(circle at 15% 30%, rgba(224, 122, 95, 0.25) 0%, transparent 60%);
+                z-index: 1; pointer-events: none;
+            }
+
+            .hero-content { flex: 1.1; max-width: 620px; z-index: 2; padding-right: 30px; position: relative; }
+
+            .hero h1 { font-size: 3.5rem; line-height: 1.15; margin-bottom: 25px; font-weight: 700; letter-spacing: -1px; }
+            .hero p { font-size: 1.1rem; margin-bottom: 35px; opacity: 0.9; font-weight: 300; max-width: 95%; }
+
+            .btn-cta {
+                background: var(--primary); color: white; padding: 16px 40px;
+                border-radius: 50px; font-weight: 600; font-size: 1.05rem; transition: var(--transition);
+                box-shadow: 0 12px 30px rgba(224, 122, 95, 0.4); display: inline-block; letter-spacing: 0.5px;
+            }
+            .btn-cta:hover { background: white; color: var(--primary); transform: translateY(-4px); box-shadow: 0 15px 35px rgba(224, 122, 95, 0.6); }
+            .btn-cta:active { transform: scale(0.98); }
+
+            .hero-image { flex: 0.9; height: 480px; display: flex; justify-content: center; align-items: center; position: relative; z-index: 2; width: 100%; }
+            .hero-slider-track { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
+
+            .hero-slide {
+                display: none; width: 100%; max-width: 320px; height: 440px;
+                object-fit: cover; object-position: center; border-radius: 30px;
+                box-shadow: 25px 25px 50px rgba(0,0,0,0.6);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                filter: brightness(1.05) contrast(1.05);
+                transition: all 0.5s ease; cursor: pointer;
+            }
+            .hero-slide.active { display: block; animation: heroEntrance 0.8s cubic-bezier(0.2, 1, 0.3, 1); }
+
+            .slider-btn {
+                position: absolute; top: 50%; transform: translateY(-50%);
+                background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255,255,255,0.2);
+                width: 45px; height: 45px; border-radius: 50%; font-size: 1rem; cursor: pointer;
+                transition: var(--transition); backdrop-filter: blur(10px); z-index: 10;
+                display: flex; align-items: center; justify-content: center;
+            }
+            .slider-btn:hover { background: white; color: var(--primary); }
+            .slider-btn.prev { left: 10px; }
+            .slider-btn.next { right: 10px; }
+
+            @keyframes heroEntrance { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+            .benefits-section {
+                padding: 80px var(--container-padding); background: var(--grad-benefits);
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; text-align: center;
+                border-radius: 0 0 50px 50px; position: relative; z-index: 2;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            }
+            .benefit-item { padding: 35px 25px; background: var(--bg-card); backdrop-filter: blur(10px); border-radius: 24px; transition: var(--transition); border: 1px solid var(--border-color); box-shadow: var(--shadow_sm); }
+            .benefit-item:hover { transform: translateY(-8px); box-shadow: var(--shadow_hover); border-color: rgba(224,122,95,0.3); }
+
+            .benefit-icon { font-size: 2.8rem; color: var(--primary); margin-bottom: 20px; display: inline-block; }
+            .benefit-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; color: var(--text-main); }
+            .benefit-desc { color: var(--text-sec); font-size: 0.95rem; }
+
+            .products-section-wrapper {
+                background: var(--grad-products); padding-top: 80px; margin-top: -40px; padding-bottom: 80px;
+                border-radius: 0 0 50px 50px; position: relative; z-index: 1; transition: var(--transition);
+            }
+
+            .controls { padding: 40px var(--container-padding); display: flex; flex-direction: column; align-items: center; gap: 25px; }
+            .search-box { position: relative; width: 100%; max-width: 550px; }
+            .search-input {
+                width: 100%; padding: 18px 55px 18px 28px; border-radius: 50px; border: 2px solid var(--border-color);
+                background: var(--bg-card); color: var(--text-main); transition: var(--transition); box-shadow: var(--shadow_sm); font-size: 1.05rem;
+            }
+            .search-input:focus { border-color: var(--primary); box-shadow: 0 12px 30px rgba(224, 122, 95, 0.15); }
+            .fa-search { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 1.2rem; }
+
+            .filters { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
+            .filter-btn {
+                padding: 12px 26px; border-radius: 30px; background: var(--bg-card); color: var(--text-sec);
+                transition: var(--transition); font-weight: 600; font-size: 0.95rem; box-shadow: var(--shadow_sm); border: 1px solid var(--border-color);
+            }
+            .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 8px 20px rgba(224,122,95,0.3); }
+
+            .products-grid {
+                display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 25px; padding: 15px var(--container-padding) 40px;
+            }
+
+            .product-card {
+                background: var(--bg-card); border-radius: 24px; overflow: hidden;
+                box-shadow: var(--shadow_sm); transition: var(--transition);
+                position: relative; display: flex; flex-direction: column;
+                animation: cardEntrance 0.6s ease forwards; opacity: 0;
+                border: 1px solid var(--border-color);
+            }
+            .product-card:nth-child(n) { animation-delay: calc(0.06s * var(--i)); }
+            .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow_hover); }
+
+            .badge {
+                position: absolute; top: 15px; left: 15px; padding: 6px 12px; border-radius: 20px;
+                font-size: 0.7rem; font-weight: 700; color: white; text-transform: uppercase;
+                z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.15); letter-spacing: 0.5px;
+            }
+            .badge.new { background: #3498db; }
+            .badge.sale { background: #e74c3c; }
+
+            .p-image { 
+                height: 340px; 
+                width: 100%;
+                overflow: hidden; 
+                position: relative; 
+                cursor: pointer; 
+                background: #f1f5f9;
+            }
+            body.dark-mode .p-image { background: #0f172a; }
+
+            .p-image img { 
+                width: 100%; 
+                height: 100%; 
+                object-fit: cover; 
+                object-position: center;
+                transition: transform 0.6s ease; 
+            }
+            .product-card:hover .p-image img { transform: scale(1.06); }
+
+            .quick-view-btn {
+                position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%) translateY(15px);
+                background: white; color: #2b2d42; padding: 10px 20px; border-radius: 25px;
+                font-size: 0.85rem; font-weight: 600; opacity: 0; transition: var(--transition); z-index: 6;
+                box-shadow: 0 8px 15px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px;
+            }
+            .product-card:hover .quick-view-btn { transform: translateX(-50%) translateY(0); opacity: 1; }
+            .quick-view-btn:hover { background: var(--primary); color: white; }
+
+            .p-info { padding: 22px 18px; display: flex; flex-direction: column; flex-grow: 1; text-align: center; }
+            .p-cat { font-size: 0.75rem; color: var(--text-sec); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 6px; opacity: 0.7; }
+            .p-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 12px; color: var(--text-main); line-height: 1.3; }
+            .p-price { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-top: auto; }
+
+            .testimonials-section {
+                padding: 90px var(--container-padding); background: var(--grad-testimonials);
+                text-align: center; transition: var(--transition);
+                border-radius: 50px 50px 0 0; margin-top: -40px; position: relative; z-index: 0;
+            }
+            #testimonios { scroll-margin-top: 100px; }
+
+            .section-title { font-size: 2.5rem; color: var(--text-main); margin-bottom: 50px; font-weight: 700; position: relative; display: inline-block; }
+            .section-title::after { content: ''; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 70px; height: 4px; background: var(--primary); border-radius: 10px; }
+
+            .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; }
+            .review-card {
+                background: var(--bg-card); padding: 45px 30px; border-radius: 24px;
+                box-shadow: var(--shadow_sm); display: flex; flex-direction: column; align-items: center;
+                transition: var(--transition); position: relative; border: 1px solid var(--border-color);
+            }
+            .review-card::before { content: '“'; position: absolute; top: 10px; left: 20px; font-size: 5rem; color: var(--primary); opacity: 0.1; font-family: serif; }
+            .review-card:hover { transform: translateY(-8px); box-shadow: var(--shadow_hover); }
+            .stars { color: #f1c40f; font-size: 1.15rem; margin-bottom: 18px; }
+            .review-text { font-style: italic; color: var(--text-sec); margin-bottom: 25px; font-size: 1rem; line-height: 1.7; }
+            .review-author { font-weight: 700; color: var(--text-main); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+            .overlay {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0, 0.6);
+                z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); backdrop-filter: blur(8px);
+            }
+            .overlay.active { opacity: 1; visibility: visible; }
+
+            .modal {
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95);
+                background: var(--bg-card); width: 92%; max-width: 950px; max-height: 90vh; border-radius: 28px; z-index: 2100;
+                opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+                display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+                box-shadow: var(--shadow_hover); color: var(--text-main);
+            }
+            .modal.active { transform: translate(-50%, -50%) scale(1); opacity: 1; visibility: visible; }
+
+            .modal-img-container {
+                height: 100%; min-height: 460px; 
+                background: #0f172a;
+                position: relative; overflow: hidden;
+                display: flex; align-items: center; justify-content: center;
+            }
+
+            .modal-slider-track {
+                display: flex; height: 100%; width: 100%;
+                transition: transform 0.4s ease-in-out;
+            }
+
+            .modal-slide {
+                min-width: 100%; height: 100%; 
+                object-fit: contain; 
+                object-position: center;
+                background-color: #0b1120;
+            }
+
+            .modal-slider-btn {
+                position: absolute; top: 50%; transform: translateY(-50%);
+                background: rgba(255, 255, 255, 0.3); color: var(--text-main);
+                width: 40px; height: 40px; border-radius: 50%; font-size: 0.95rem; cursor: pointer;
+                transition: var(--transition); backdrop-filter: blur(4px); z-index: 10;
+                display: flex; align-items: center; justify-content: center;
+                border: 1px solid rgba(255,255,255,0.4);
+            }
+            .modal-slider-btn:hover { background: white; color: var(--primary); }
+            .modal-slider-btn.prev { left: 15px; }
+            .modal-slider-btn.next { right: 15px; }
+
+            .modal-content { padding: 45px 35px; position: relative; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; max-height: 90vh; }
+            .close-modal {
+                position: absolute; top: 20px; right: 20px; font-size: 1.1rem; color: var(--text-sec);
+                cursor: pointer; transition: var(--transition); z-index: 10; width: 38px; height: 38px; border-radius: 50%; background: var(--bg-body); display: flex; align-items: center; justify-content: center;
+                border: 1px solid var(--border-color);
+            }
+            .close-modal:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+            #m-cat-label { color: var(--primary); font-weight: 700; letter-spacing: 1.5px; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; display: block; }
+            #m-title { font-size: 2rem; margin: 0 0 12px; line-height: 1.15; font-weight: 700; }
+            #m-price { color: var(--primary); font-size: 1.8rem; font-weight: 700; margin-bottom: 18px; }
+            #m-desc { margin-bottom: 25px; color: var(--text-sec); font-size: 1rem; line-height: 1.6; }
+
+            .sizes-label { display: block; font-weight: 600; margin-bottom: 12px; color: var(--text-main); font-size: 0.95rem; }
+            .sizes { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+            .size-opt {
+                width: 45px; height: 45px; border: 2px solid var(--border-color); border-radius: 12px; background: var(--bg-body);
+                display: flex; align-items: center; justify-content: center; cursor: pointer;
+                transition: var(--transition); font-weight: 600; color: var(--text-sec); font-size: 0.95rem;
+            }
+            .size-opt:hover { border-color: var(--primary); color: var(--primary); }
+            .size-opt.selected { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 5px 15px rgba(224, 122, 95, 0.3); }
+
+            .btn-add {
+                width: 100%; padding: 16px; background: var(--primary); color: white;
+                border-radius: 14px; font-weight: 700; font-size: 1.05rem; transition: var(--transition);
+                display: flex; align-items: center; justify-content: center; gap: 10px;
+                box-shadow: 0 10px 25px rgba(224, 122, 95, 0.3);
+            }
+            .btn-add:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(224, 122, 95, 0.4); }
+            .btn-add:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; box-shadow: none; }
+
+            .cart-sidebar {
+                position: fixed; top: 0; right: 0; width: 420px; max-width: 100%; height: 100%;
+                background: var(--bg-card); color: var(--text-main); z-index: 2200;
+                transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                display: flex; flex-direction: column; box-shadow: -20px 0 50px rgba(0,0,0,0.15);
+            }
+            .cart-sidebar.active { transform: translateX(0); }
+
+            .cart-header {
+                padding: 25px 30px; background: var(--bg-card); color: var(--text-main);
+                display: flex; justify-content: space-between; align-items: center;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .cart-body { flex-grow: 1; overflow-y: auto; padding: 25px 30px; }
+            .cart-empty-state { text-align: center; padding-top: 35vh; color: var(--text-sec); display: flex; flex-direction: column; align-items: center; gap: 15px; }
+            .cart-empty-state i { font-size: 3.5rem; color: var(--text-sec); opacity: 0.3; }
+
+            .cart-item { display: flex; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); align-items: center; }
+            .cart-item img { width: 70px; height: 90px; object-fit: cover; border-radius: 10px; }
+            .cart-item-info { flex-grow: 1; }
+            .cart-item-title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+            .cart-item-meta { font-size: 0.85rem; color: var(--text-sec); margin-bottom: 6px; display: block; }
+            .cart-item-price { color: var(--primary); font-weight: 700; font-size: 1.05rem; }
+
+            .qty-controls { display: flex; align-items: center; background: var(--bg-body); border-radius: 25px; padding: 4px; width: fit-content; margin-top: 8px; border: 1px solid var(--border-color); }
+            .qty-btn { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; background: var(--bg-card); border-radius: 50%; font-weight: 600; color: var(--text-main); font-size: 0.8rem; box-shadow: var(--shadow_sm); }
+            .qty-btn:hover { background: var(--primary); color: white; }
+            .qty-count { margin: 0 12px; font-weight: 600; font-size: 0.9rem; }
+
+            .btn-delete { background-color: transparent; border: none; cursor: pointer; color: var(--text-sec); padding: 8px; font-size: 1.1rem; transition: var(--transition); }
+            .btn-delete:hover { color: #ff4757; transform: scale(1.1); }
+
+            .cart-footer { padding: 30px; background: var(--bg-card); border-top: 1px solid var(--border-color); }
+            .cart-total-row { display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; margin-bottom: 22px; color: var(--text-main); }
+            .cart-total-amount { color: var(--primary); }
+            .btn-whatsapp {
+                width: 100%; padding: 18px; background: var(--success); color: white;
+                border-radius: 50px; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center;
+                justify-content: center; gap: 12px; transition: var(--transition);
+                box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            }
+            .btn-whatsapp:hover { background: #1ebe57; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6); }
+
+            .toast {
+                position: fixed; top: 25px; left: 50%; transform: translateX(-50%) translateY(-100px);
+                background: var(--text-main); color: var(--bg-card); padding: 12px 30px; border-radius: 50px;
+                box-shadow: var(--shadow_hover); z-index: 3000; opacity: 0; visibility: hidden; transition: var(--transition);
+                display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem;
+            }
+            .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+
+            @keyframes pop { 50% { transform: scale(1.2); } }
+
+            #back-to-top {
+                position: fixed; bottom: 30px; right: 30px;
+                width: 45px; height: 45px; background: var(--primary); color: white;
+                border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                font-size: 1.1rem; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                opacity: 0; visibility: hidden; transition: var(--transition); z-index: 900;
+            }
+            #back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+            #back-to-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
+
+            footer {
+                background-color: #0f172a;
+                color: #ffffff;
+                padding-top: 70px; padding-bottom: 35px; font-size: 0.95rem; position: relative; z-index: 10;
+                border-top: 1px solid rgba(255,255,255,0.05);
+            }
+
+            .footer-container {
+                display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 45px; padding: 0 var(--container-padding); margin-bottom: 45px;
+            }
+
+            .footer-col h3 {
+                color: white; font-size: 1.2rem; margin-bottom: 22px; font-weight: 600;
+                position: relative; display: inline-block;
+            }
+            .footer-col h3::after {
+                content: ''; position: absolute; left: 0; bottom: -6px;
+                width: 35px; height: 3px; background-color: var(--primary); border-radius: 2px;
+            }
+
+            .footer-brand .f-logo { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: var(--primary); margin-bottom: 15px; display: block; }
+            .footer-brand p { margin-bottom: 18px; line-height: 1.7; color: #94a3b8; font-size: 0.9rem; }
+
+            .social-links { display: flex; gap: 12px; }
+            .social-btn {
+                width: 38px; height: 38px; background: rgba(255,255,255,0.06); border-radius: 50%;
+                display: flex; align-items: center; justify-content: center; color: white; transition: var(--transition); text-decoration: none;
+            }
+            .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+
+            .footer-links { list-style: none; }
+            .footer-links li { margin-bottom: 12px; }
+            .footer-links a { text-decoration: none; color: #94a3b8; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+            .footer-links a:hover { color: var(--primary); transform: translateX(4px); }
+            .footer-links i { font-size: 0.75rem; color: var(--primary); }
+
+            .contact-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; font-size: 0.9rem; }
+            .contact-row i { color: var(--primary); font-size: 1.1rem; margin-top: 3px; }
+            .contact-row span { color: #cbd5e1; }
+
+            .footer-bottom {
+                border-top: 1px solid rgba(255,255,255,0.06); padding-top: 30px; text-align: center;
+                padding-left: var(--container-padding); padding-right: var(--container-padding);
+                display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 0.85rem;
+                color: #94a3b8;
+            }
+
+            .payment-icons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+            .pay-icon {
+                background-color: #ffffff; padding: 7px 18px; border-radius: 10px;
+                font-weight: 700; font-size: 0.85rem; cursor: pointer;
+                transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.05);
+            }
+            .pay-icon.yape { color: #742284; }
+            .pay-icon.bcp { color: #002a8d; }
+            .pay-icon.plin { color: #00d2aa; }
+            .pay-icon:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(255,255,255,0.1); }
+
+            @media (max-width: 992px) {
+                .hero {
+                    flex-direction: column; text-align: center; justify-content: center;
+                    padding-top: 120px; padding-bottom: 50px; min-height: auto;
+                }
+                .hero-content { padding-right: 0; margin-bottom: 40px; max-width: 100%; }
+                .hero h1 { font-size: 2.8rem; }
+                .hero-image { width: 100%; height: 400px; }
+                .hero-slide { height: 380px; max-width: 290px; }
+                .slider-btn.prev { left: calc(50% - 170px); }
+                .slider-btn.next { right: calc(50% - 170px); }
+
+                .modal { 
+                    width: 95%; max-width: 500px; grid-template-columns: 1fr; 
+                    max-height: 88vh; overflow-y: auto; 
+                }
+                .modal-img-container { height: 340px; min-height: auto; }
+                .modal-content { padding: 30px 22px; max-height: none; }
+                .close-modal { top: 15px; right: 15px; width: 35px; height: 35px; font-size: 1rem; }
+            }
+
+            @media (max-width: 576px) {
+                :root { --container-padding: 16px; }
+                .logo { font-size: 1.8rem; }
+                .hero h1 { font-size: 2.2rem; }
+                .hero p { font-size: 1rem; }
+                .products-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 10px var(--container-padding) 25px; }
+                .p-image { height: 230px; }
+                .p-info { padding: 15px 10px; }
+                .p-title { font-size: 0.9rem; }
+                .p-price { font-size: 1.1rem; }
+                .badge { top: 10px; left: 10px; padding: 4px 10px; font-size: 0.65rem; }
+                .quick-view-btn { display: none; }
+                .section-title { font-size: 1.8rem; margin-bottom: 35px; }
+                .footer-bottom { flex-direction: column; text-align: center; }
+                .footer-col { text-align: center; }
+                .footer-col h3::after { left: 50%; transform: translateX(-50%); }
+                .social-links { justify-content: center; }
+                .contact-row { display: flex; justify-content: center; text-align: left; width: 100%; }
+                .payment-icons { justify-content: center; }
+            }
+    </style>
+  </head>
+  <body>
+    <div id="loader">
+      <div class="loader-content">
+        <img
+          src="https://github.com/TED00000001/Ropa-maternidadddddd/blob/main/imagenes/carga.jpg?raw=true"
+          alt="Cargando..."
+          class="loader-img"
+        />
+      </div>
+    </div>
+
+    <div
+      id="back-to-top"
+      onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle" style="color: var(--success)"></i>
+      <span>Producto agregado al carrito</span>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <div class="marquee-container">
+      <div class="marquee-wrapper">
+        <div class="marquee-content">
+          <div class="marquee-item">
+            <i class="fas fa-credit-card"></i> ACEPTAMOS BCP, YAPE Y PLIN
+          </div>
+          <div class="marquee-item">
+            <i class="fas fa-map-marker-alt"></i> VISÍTANOS EN FRONTERAS UNIDAS
+            DE GRAU 533
+          </div>
+          <div class="marquee-item">
+            <i class="fas fa-truck-fast"></i> ENVÍOS EN LA ESTACIÓN GRAU
+          </div>
+        </div>
+        <div class="marquee-content">
+          <div class="marquee-item">
+            <i class="fas fa-credit-card"></i> ACEPTAMOS BCP, YAPE Y PLIN
+          </div>
+          <div class="marquee-item">
+            <i class="fas fa-map-marker-alt"></i> VISÍTANOS EN FRONTERAS UNIDAS
+            DE GRAU 533
+          </div>
+          <div class="marquee-item">
+            <i class="fas fa-truck-fast"></i> TIENDA C1 (337-338-339)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        Tóxica como tú
+      </div>
+
+      <div class="header-icons">
+        <a class="admin-login-btn" href="/login" target="_top">Iniciar sesión</a>
+        <button
+          class="icon-btn"
+          onclick="toggleTheme()"
+          id="theme-btn"
+          title="Cambiar tema"
+        >
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <div
+          class="icon-btn cart-trigger"
+          onclick="toggleCart()"
+          title="Ver carrito"
+        >
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="fade-up stagger-delay-1">Estilo que abraza tu embarazo</h1>
+        <p class="fade-up stagger-delay-2">
+          Descubre la colección perfecta donde la comodidad se encuentra con el
+          estilo. Prendas modernas y elegantes diseñadas especialmente para
+          acompañarte en esta etapa única.
+        </p>
+        <div class="fade-up stagger-delay-3">
+          <button
+            class="btn-cta"
+            onclick="document.getElementById('catalogo').scrollIntoView({behavior: 'smooth'})"
+          >
+            Explorar Colección
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-image fade-up stagger-delay-2">
+        <button class="slider-btn prev" onclick="moveHeroSlide(-1)">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="hero-slider-track">
+          <img
+            src="https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true"
+            class="hero-slide active"
+            alt="Ropa Materna 1"
+          />
+          <img
+            src="https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true"
+            class="hero-slide"
+            alt="Ropa Materna 2"
+          />
+          <img
+            src="https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true"
+            class="hero-slide"
+            alt="Ropa Materna 3"
+          />
+        </div>
+
+        <button class="slider-btn next" onclick="moveHeroSlide(1)">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="benefits-section">
+      <div class="benefit-item fade-up stagger-delay-1">
+        <div class="benefit-icon"><i class="fas fa-shield-heart"></i></div>
+        <h3 class="benefit-title">Compra Segura</h3>
+        <p class="benefit-desc">
+          Tus pagos son 100% seguros con Yape, Plin o transferencia BCP.
+        </p>
+      </div>
+      <div class="benefit-item fade-up stagger-delay-2">
+        <div class="benefit-icon"><i class="fas fa-shirt"></i></div>
+        <h3 class="benefit-title">Calidad Premium</h3>
+        <p class="benefit-desc">
+          Prendas de algodón reactivo y denim stretch que cuidan tu piel.
+        </p>
+      </div>
+      <div class="benefit-item fade-up stagger-delay-3">
+        <div class="benefit-icon"><i class="fas fa-truck-ramp-box"></i></div>
+        <h3 class="benefit-title">Envíos Flexibles</h3>
+        <p class="benefit-desc">
+          Recoge tus pedidos en la tienda o entregas en la estación Grau.
+        </p>
+      </div>
+    </section>
+
+    <section class="products-section-wrapper" id="catalogo">
+      <div class="controls fade-up">
+        <div class="search-box">
+          <input
+            type="text"
+            id="search"
+            class="search-input"
+            placeholder="¿Qué estás buscando hoy? (ej. Jeans, Blusa...)"
+            onkeyup="filterProducts()"
+          />
+          <i class="fas fa-search"></i>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterCat('todos', this)">
+            Ver Todos
+          </button>
+          <button class="filter-btn" onclick="filterCat('jeans', this)">
+            Jeans Maternos
+          </button>
+          <button class="filter-btn" onclick="filterCat('polos', this)">
+            Polos
+          </button>
+          <button class="filter-btn" onclick="filterCat('blusas', this)">
+            Blusas
+          </button>
+          <button class="filter-btn" onclick="filterCat('vestidos', this)">
+            Vestidos
+          </button>
+          <button class="filter-btn" onclick="filterCat('overoles', this)">
+            Overoles
+          </button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="grid"></div>
+    </section>
+
+    <section class="testimonials-section" id="testimonios">
+      <h2 class="section-title fade-up">Lo que dicen nuestras mamis</h2>
+      <div class="reviews-grid">
+        <div class="review-card fade-up stagger-delay-1">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p class="review-text">
+            "¡Me encantó! La ropa es súper cómoda y la tela de excelente
+            calidad. El pedido llegó a Arequipa súper rápido y la atención fue
+            A1."
+          </p>
+          <div class="review-author">Andrea R. - Arequipa</div>
+        </div>
+        <div class="review-card fade-up stagger-delay-2">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p class="review-text">
+            "Me encantan los jeans, la faja es perfecta, sujeta sin apretar la
+            pancita. Definitivamente volveré a comprar aquí."
+          </p>
+          <div class="review-author">Carla M. - Lima</div>
+        </div>
+        <div class="review-card fade-up stagger-delay-3">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="review-text">
+            "Los polos de lactancia son unos salvadores y tienen diseños muy
+            lindos, nada aburridos. Gracias Tóxica como tú por pensar en
+            nosotras."
+          </p>
+          <div class="review-author">Sofia L. - Trujillo</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-col footer-brand">
+          <span class="f-logo">Tóxica como tú</span>
+          <p>
+            Moda materna con actitud para las mamis de hoy. Diseños exclusivos,
+            cómodos y llenos de estilo desde el corazón de Gamarra.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explorar</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="#" onclick="window.scrollTo(0,0)"
+                ><i class="fas fa-chevron-right"></i> Inicio</a
+              >
+            </li>
+            <li>
+              <a href="#catalogo"
+                ><i class="fas fa-chevron-right"></i> Catálogo Completo</a
+              >
+            </li>
+            <li>
+              <a href="#testimonios"
+                ><i class="fas fa-chevron-right"></i> Comentarios de mamis</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contáctanos</h3>
+          <div class="contact-row">
+            <i class="fas fa-map-marker-alt"></i>
+            <span
+              >Galería Fronteras Unidas<br />Av. Grau 533, Tienda C1<br />La
+              Victoria, Lima</span
+            >
+          </div>
+          <div class="contact-row">
+            <i class="fab fa-whatsapp"></i>
+            <span>+51 903 538 378<br /><small>Atención 9am - 8pm</small></span>
+          </div>
+          <div class="contact-row">
+            <i class="fas fa-envelope"></i>
+            <span>hola@toxicacomotu.com</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Métodos de Pago</h3>
+          <p style="margin-bottom: 15px">
+            Aceptamos todas las billeteras digitales y transferencias para tu
+            comodidad.
+          </p>
+
+          <div class="payment-icons">
+            <div class="pay-icon yape" title="Yape">Yape</div>
+            <div class="pay-icon bcp" title="BCP">BCP</div>
+            <div class="pay-icon plin" title="Plin">Plin</div>
+          </div>
+
+          <p
+            style="margin-top: 20px; font-size: 0.85rem; color: var(--primary)"
+          >
+            <i class="fas fa-lock"></i> Compra 100% Segura
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 <strong>Tóxica como tú</strong>. Todos los derechos
+          reservados.
+        </p>
+        <p>
+          Hecho con
+          <i class="fas fa-heart" style="color: var(--primary)"></i> en Perú.
+        </p>
+      </div>
+    </footer>
+
+    <div class="modal" id="modal">
+      <div class="modal-img-container">
+        <button class="modal-slider-btn prev" onclick="moveModalSlide(-1)">
+          ❮
+        </button>
+        <div class="modal-slider-track" id="m-slider-track"></div>
+        <button class="modal-slider-btn next" onclick="moveModalSlide(1)">
+          ❯
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <i class="fas fa-times close-modal" onclick="closeAll()"></i>
+        <div>
+          <span id="m-cat-label">CATEGORÍA</span>
+          <h2 id="m-title">Nombre Producto</h2>
+          <h3 id="m-price">S/ 0.00</h3>
+          <p id="m-desc">Descripción del producto...</p>
+        </div>
+
+        <div class="sizes-container">
+          <span class="sizes-label">Selecciona tu talla:</span>
+          <div class="sizes">
+            <div class="size-opt" onclick="selectSize(this, 'S')">S</div>
+            <div class="size-opt" onclick="selectSize(this, 'M')">M</div>
+            <div class="size-opt" onclick="selectSize(this, 'L')">L</div>
+            <div class="size-opt" onclick="selectSize(this, 'XL')">XL</div>
+          </div>
+        </div>
+
+        <button
+          class="btn-add"
+          id="btn-add-modal"
+          onclick="addToCartModal()"
+          disabled
+        >
+          <i class="fas fa-shopping-bag"></i> Selecciona una talla
+        </button>
+      </div>
+    </div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-header">
+        <h3>Mi Bolsa de Compras</h3>
+        <i
+          class="fas fa-times"
+          onclick="toggleCart()"
+          style="
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-sec);
+            padding: 5px;
+          "
+        ></i>
+      </div>
+      <div class="cart-body" id="cart-body"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total Estimado:</span>
+          <span class="cart-total-amount" id="cart-total">S/ 0.00</span>
+        </div>
+        <button class="btn-whatsapp" onclick="checkout()">
+          <i class="fab fa-whatsapp" style="font-size: 1.3rem"></i> Completar
+          Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener("load", function () {
+        const loader = document.getElementById("loader");
+        if (loader) {
+          loader.style.opacity = "0";
+          setTimeout(() => { loader.style.display = "none"; }, 500);
+        }
+      });
+      setTimeout(() => {
+        const loader = document.getElementById("loader");
+        if (loader && loader.style.display !== "none") {
+          loader.style.opacity = "0";
+          setTimeout(() => { loader.style.display = "none"; }, 500);
+        }
+      }, 1500);
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.15,
+        };
+        const observerCallback = (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        };
+        const observer = new IntersectionObserver(
+          observerCallback,
+          observerOptions
+        );
+        document
+          .querySelectorAll(".fade-up")
+          .forEach((target) => observer.observe(target));
+
+        const backToTopBtn = document.getElementById("back-to-top");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 500) {
+            backToTopBtn.classList.add("show");
+          } else {
+            backToTopBtn.classList.remove("show");
+          }
+        });
+      });
+
+      const savedTheme = localStorage.getItem("theme");
+      const themeBtn = document.getElementById("theme-btn");
+
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+        const isDark = document.body.classList.contains("dark-mode");
+        if (isDark) {
+          themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+          localStorage.setItem("theme", "dark");
+        } else {
+          themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      let currentHeroSlide = 0;
+      function moveHeroSlide(n) {
+        const slides = document.getElementsByClassName("hero-slide");
+        slides[currentHeroSlide].classList.remove("active");
+        currentHeroSlide += n;
+        if (currentHeroSlide >= slides.length) currentHeroSlide = 0;
+        if (currentHeroSlide < 0) currentHeroSlide = slides.length - 1;
+        slides[currentHeroSlide].classList.add("active");
+      }
+      setInterval(() => {
+        moveHeroSlide(1);
+      }, 5000);
+
+      let products = [
+        {
+          id: 1,
+          name: "Jean Palazo de Maternidad (Celeste)",
+          price: 85.0,
+          cat: "jeans",
+          badge: "OFERTA",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/WhatsApp%20Image%202026-08-04%20at%2020.30.33.jpeg?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/WhatsApp%20Image%202026-08-04%20at%2020.30.37.jpeg?raw=true",
+          ],
+          desc: "El favorito de todas. Jean con faja alta de algodón súper suave.",
+        },
+        {
+          id: 2,
+          name: "Blusa Vania (Estampado Azul)",
+          price: 55.0,
+          cat: "blusas",
+          badge: "NUEVO",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/1.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/1.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/3.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/2.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/4.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/5.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/6.png?raw=true",
+          ],
+          desc: "Diseñada para el embarazo y post-parto. Sistema de apertura invisible.",
+        },
+        {
+          id: 3,
+          name: "Blusa Jade (Estampado Morado)",
+          price: 75.0,
+          cat: "blusas",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/9.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/9.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/8.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/7.png?raw=true",
+          ],
+          desc: "Elegante blusa ideal para lucir radiante y cómoda en esta etapa.",
+        },
+        {
+          id: 4,
+          name: "Overoles de Maternidad (Beige / Lino)",
+          price: 95.0,
+          cat: "overoles",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/10.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/10.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/11.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/12.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/13.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/14.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/15.png?raw=true",
+          ],
+          desc: "Un clásico que nunca falla. Confeccionados en fresco algodón lino.",
+        },
+        {
+          id: 5,
+          name: "Polo Materno Rosa",
+          price: 35.0,
+          cat: "polos",
+          badge: "POPULAR",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/16.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/16.png?raw=true",
+          ],
+          desc: "Ponle humor a la espera con este polo de algodón pima 100%.",
+        },
+        {
+          id: 6,
+          name: "Polo Materno Celeste",
+          price: 35.0,
+          cat: "polos",
+          badge: "POPULAR",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/17.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/17.png?raw=true",
+          ],
+          desc: "Cómodo y fresco polo de algodón pima 100% para el día a día.",
+        },
+        {
+          id: 7,
+          name: "Polo Materno Azul Marino",
+          price: 35.0,
+          cat: "polos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/18.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/18.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/23.png?raw=true",
+          ],
+          desc: "Estilo casual y versátil en color azul marino.",
+        },
+        {
+          id: 8,
+          name: "Polo Materno Guinda",
+          price: 35.0,
+          cat: "polos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/19.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/19.png?raw=true",
+          ],
+          desc: "Tono elegante y combinable de algodón suave.",
+        },
+        {
+          id: 9,
+          name: "Polo Materno Blanco",
+          price: 35.0,
+          cat: "polos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/20.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/20.png?raw=true",
+          ],
+          desc: "Básico indispensable de algodón pima 100%.",
+        },
+        {
+          id: 10,
+          name: "Polo Materno Plomo",
+          price: 35.0,
+          cat: "polos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/21.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/21.png?raw=true",
+          ],
+          desc: "Máxima suavidad y confort para tu pancita.",
+        },
+        {
+          id: 11,
+          name: "Polo Materno Gris Claro",
+          price: 35.0,
+          cat: "polos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/22.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/22.png?raw=true",
+          ],
+          desc: "Diseño holgado que se adapta a cada mes de gestación.",
+        },
+        {
+          id: 12,
+          name: "Polo Materno Negro",
+          price: 35.0,
+          cat: "polos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/24.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/24.png?raw=true",
+          ],
+          desc: "El clásico color negro que estiliza y combina con todo.",
+        },
+        {
+          id: 13,
+          name: "Jeans Pitillo Strech (Azul Clásico)",
+          price: 75.0,
+          cat: "jeans",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/25.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/25.png?raw=true",
+          ],
+          desc: "Tus mejores aliados. Jeans con regulador hasta los 9 meses.",
+        },
+        {
+          id: 14,
+          name: "Jeans Pitillo Strech (Azul Oscuro)",
+          price: 75.0,
+          cat: "jeans",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/26.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/26.png?raw=true",
+          ],
+          desc: "Denim stretch de alta calidad con faja de soporte elástico.",
+        },
+        {
+          id: 15,
+          name: "Jeans Pitillo Strech (Azul Washed)",
+          price: 75.0,
+          cat: "jeans",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/27.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/27.png?raw=true",
+          ],
+          desc: "Estilo moderno y gran comodidad para tus actividades diarias.",
+        },
+        {
+          id: 16,
+          name: "Jeans Pitillo Strech (Celeste Claro)",
+          price: 75.0,
+          cat: "jeans",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/28.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/28.png?raw=true",
+          ],
+          desc: "Perfectos para combinar con tus blusas y polos favoritos.",
+        },
+        {
+          id: 17,
+          name: "Jeans Pitillo Strech (Azul Indigo)",
+          price: 75.0,
+          cat: "jeans",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/29.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/29.png?raw=true",
+          ],
+          desc: "Diseño ergonómico que cuida y sostiene tu pancita.",
+        },
+        {
+          id: 18,
+          name: "Jeans Pitillo Strech (Azul Steel)",
+          price: 75.0,
+          cat: "jeans",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/30.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/30.png?raw=true",
+          ],
+          desc: "Comodidad absoluta sin perder el estilo urbano.",
+        },
+        {
+          id: 19,
+          name: "Jeans Pitillo Strech (Azul Ice)",
+          price: 75.0,
+          cat: "jeans",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/31.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/31.png?raw=true",
+          ],
+          desc: "Tono claro ideal para temporada de verano o salidas casuales.",
+        },
+        {
+          id: 20,
+          name: "Vestido Bianca (Floral Celeste)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/32.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/32.png?raw=true",
+          ],
+          desc: "Frescura y elegancia en un tierno diseño floral.",
+        },
+        {
+          id: 21,
+          name: "Vestido Bianca (Floral Rosa)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/33.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/33.png?raw=true",
+          ],
+          desc: "Vestido de algodón suave con hermosos detalles estampados.",
+        },
+        {
+          id: 22,
+          name: "Vestido Bianca (Floral Amarillo)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/34.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/34.png?raw=true",
+          ],
+          desc: "Ideal para baby showers, reuniones o paseos al aire libre.",
+        },
+        {
+          id: 23,
+          name: "Vestido Bianca (Floral Verde)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/35.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/35.png?raw=true",
+          ],
+          desc: "Confección ligera y transpirable para mayor confort.",
+        },
+        {
+          id: 24,
+          name: "Vestido Bianca (Floral Multicolor)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/36.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/36.png?raw=true",
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/37.png?raw=true",
+          ],
+          desc: "Diseño versátil y lleno de vida para acompañarte todo el embarazo.",
+        },
+        {
+          id: 25,
+          name: "Vestido Bianca (Estampado Coral)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/38.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/38.png?raw=true",
+          ],
+          desc: "Siéntete hermosa y cómoda con este modelo exclusivo.",
+        },
+        {
+          id: 26,
+          name: "Vestido Bianca (Estampado Lila)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/39.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/39.png?raw=true",
+          ],
+          desc: "Corte especial que realza tu silueta maternal con total delicadeza.",
+        },
+        {
+          id: 27,
+          name: "Vestido Bianca (Estampado Turquesa)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/40.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/40.png?raw=true",
+          ],
+          desc: "Suavidad y frescura inigualable en cada movimiento.",
+        },
+        {
+          id: 28,
+          name: "Vestido Bianca (Estampado Azul Marino)",
+          price: 75.0,
+          cat: "vestidos",
+          badge: "",
+          img: "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/41.png?raw=true",
+          images: [
+            "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/41.png?raw=true",
+          ],
+          desc: "El toque final de elegancia para cerrar nuestra colección estelar.",
+        },
+      ];
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let currentModalProduct = null;
+      let selectedSize = null;
+      let currentModalSlide = 0;
+
+      function render(list) {
+        const grid = document.getElementById("grid");
+        grid.innerHTML = "";
+        if (list.length === 0) {
+          grid.innerHTML =
+            '<p style="grid-column: 1/-1; text-align: center; color: var(--text-sec); font-size: 1.1rem; margin-top: 30px;">No encontramos productos con esa búsqueda :(</p>';
+          return;
+        }
+        list.forEach((p, index) => {
+          let badgeHTML = "";
+          if (p.badge === "NUEVO")
+            badgeHTML = '<span class="badge new">NUEVO</span>';
+          else if (p.badge === "OFERTA")
+            badgeHTML = '<span class="badge sale">OFERTA</span>';
+          else if (p.badge === "POPULAR")
+            badgeHTML =
+              '<span class="badge" style="background:#f1c40f; color:#333;">POPULAR</span>';
+
+          grid.innerHTML += `
+                <div class="product-card" style="--i: ${index}" onclick="openModal(${
+            p.id
+          })">
+                    ${badgeHTML}
+                    <div class="p-image">
+                        <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" loading="lazy">
+                        <button class="quick-view-btn"><i class="far fa-eye"></i> Ver Detalle</button>
+                    </div>
+                    <div class="p-info">
+                        <span class="p-cat">${escapeHtml(p.cat)}</span>
+                        <h3 class="p-title">${escapeHtml(p.name)}</h3>
+                        <div class="p-price">S/ ${p.price.toFixed(2)}</div>
+                    </div>
+                </div>
+            `;
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character]);
+      }
+
+      render(products);
+
+      function filterProducts() {
+        const txt = document
+          .getElementById("search")
+          .value.toLowerCase()
+          .trim();
+        const filtered = products.filter(
+          (p) =>
+            p.name.toLowerCase().includes(txt) ||
+            p.cat.toLowerCase().includes(txt)
+        );
+        render(filtered);
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document
+          .querySelector(".filter-btn:first-child")
+          .classList.add("active");
+      }
+
+      function filterCat(cat, btn) {
+        document.getElementById("search").value = "";
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (cat === "todos") render(products);
+        else render(products.filter((p) => p.cat === cat));
+      }
+
+      function openModal(id) {
+        currentModalProduct = products.find((p) => p.id === id);
+        selectedSize = null;
+
+        document.getElementById("m-title").innerText = currentModalProduct.name;
+        document.getElementById(
+          "m-price"
+        ).innerText = `S/ ${currentModalProduct.price.toFixed(2)}`;
+        document.getElementById("m-desc").innerText = currentModalProduct.desc;
+        document.getElementById("m-cat-label").innerText =
+          currentModalProduct.cat;
+
+        currentModalSlide = 0;
+        const track = document.getElementById("m-slider-track");
+        track.innerHTML = "";
+
+        const imagesToLoad =
+          currentModalProduct.images && currentModalProduct.images.length > 0
+            ? currentModalProduct.images
+            : [currentModalProduct.img];
+
+        imagesToLoad.forEach((src) => {
+          const imgEl = document.createElement("img");
+          imgEl.src = src;
+          imgEl.classList.add("modal-slide");
+          track.appendChild(imgEl);
+        });
+        updateModalSlider();
+
+        const sizesContainer = document.querySelector(".sizes");
+        sizesContainer.innerHTML = "";
+        (currentModalProduct.sizes || ["S", "M", "L", "XL"]).forEach((size) => {
+          const option = document.createElement("div");
+          option.className = "size-opt";
+          option.textContent = size;
+          option.onclick = () => selectSize(option, size);
+          sizesContainer.appendChild(option);
+        });
+        const btn = document.getElementById("btn-add-modal");
+        btn.disabled = true;
+        btn.innerHTML =
+          '<i class="fas fa-exclamation-circle"></i> Selecciona una talla';
+
+        document.getElementById("overlay").classList.add("active");
+        document.getElementById("modal").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function moveModalSlide(n) {
+        const slides = document.querySelectorAll(".modal-slide");
+        if (slides.length === 0) return;
+        currentModalSlide += n;
+        if (currentModalSlide >= slides.length) currentModalSlide = 0;
+        if (currentModalSlide < 0) currentModalSlide = slides.length - 1;
+        updateModalSlider();
+      }
+
+      function updateModalSlider() {
+        const track = document.getElementById("m-slider-track");
+        track.style.transform = `translateX(-${currentModalSlide * 100}%)`;
+      }
+
+      function selectSize(el, size) {
+        document
+          .querySelectorAll(".size-opt")
+          .forEach((s) => s.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedSize = size;
+        const btn = document.getElementById("btn-add-modal");
+        btn.disabled = false;
+        btn.innerHTML =
+          '<i class="fas fa-shopping-bag"></i> Agregar al Carrito';
+      }
+
+      function closeAll() {
+        document.getElementById("overlay").classList.remove("active");
+        document.getElementById("modal").classList.remove("active");
+        document.getElementById("cart-sidebar").classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      function addToCartModal() {
+        if (!selectedSize || !currentModalProduct) return;
+        const uniqueID = `${currentModalProduct.id}-${selectedSize}`;
+        const existingIndex = cart.findIndex((i) => i.uid === uniqueID);
+        if (existingIndex > -1) {
+          cart[existingIndex].qty++;
+        } else {
+          cart.push({
+            uid: uniqueID,
+            id: currentModalProduct.id,
+            name: currentModalProduct.name,
+            price: currentModalProduct.price,
+            img: currentModalProduct.img,
+            size: selectedSize,
+            qty: 1,
+          });
+        }
+
+        const cartIcon = document.querySelector(".cart-trigger");
+        cartIcon.classList.add("shaking");
+        setTimeout(() => cartIcon.classList.remove("shaking"), 500);
+
+        saveCart();
+        updateCartUI();
+        closeAll();
+        showToast();
+      }
+
+      function updateCartUI() {
+        const container = document.getElementById("cart-body");
+        const totalEl = document.getElementById("cart-total");
+        const countEl = document.getElementById("cart-count");
+        let total = 0;
+        let itemsCount = 0;
+        if (cart.length === 0) {
+          container.innerHTML = `<div class="cart-empty-state"><i class="fas fa-shopping-basket"></i><p>Tu bolsa está vacía.<br>¡Vamos a llenarla de estilo!</p></div>`;
+          totalEl.innerText = "S/ 0.00";
+          countEl.innerText = "0";
+          countEl.style.display = "none";
+          return;
+        }
+        countEl.style.display = "flex";
+        container.innerHTML = "";
+        cart.forEach((item) => {
+          total += item.price * item.qty;
+          itemsCount += item.qty;
+          container.innerHTML += `
+                <div class="cart-item">
+                    <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}">
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-title">${escapeHtml(item.name)}</h4>
+                        <span class="cart-item-meta">Talla: <strong>${
+                          escapeHtml(item.size)
+                        }</strong></span>
+                        <div class="cart-item-price">S/ ${(
+                          item.price * item.qty
+                        ).toFixed(2)}</div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="changeQty('${
+                              item.uid
+                            }', -1)"><i class="fas fa-minus"></i></button>
+                            <span class="qty-count">${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty('${
+                              item.uid
+                            }', 1)"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <button class="btn-delete" onclick="removeItem('${
+                      item.uid
+                    }')" title="Eliminar"><i class="fas fa-trash"></i></button>
+                </div>`;
+        });
+        totalEl.innerText = `S/ ${total.toFixed(2)}`;
+        countEl.innerText = itemsCount;
+      }
+
+      function changeQty(uid, delta) {
+        const itemIndex = cart.findIndex((i) => i.uid === uid);
+        if (itemIndex > -1) {
+          cart[itemIndex].qty += delta;
+          if (cart[itemIndex].qty <= 0) {
+            cart.splice(itemIndex, 1);
+          }
+          saveCart();
+          updateCartUI();
+        }
+      }
+      function removeItem(uid) {
+        cart = cart.filter((i) => i.uid !== uid);
+        saveCart();
+        updateCartUI();
+      }
+      function saveCart() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+      function toggleCart() {
+        const sidebar = document.getElementById("cart-sidebar");
+        const overlay = document.getElementById("overlay");
+        if (sidebar.classList.contains("active")) {
+          closeAll();
+        } else {
+          sidebar.classList.add("active");
+          overlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+      }
+      function showToast() {
+        const t = document.getElementById("toast");
+        t.classList.add("show");
+        if (window.toastTimeout) clearTimeout(window.toastTimeout);
+        window.toastTimeout = setTimeout(
+          () => t.classList.remove("show"),
+          3000
+        );
+      }
+      function checkout() {
+        if (cart.length === 0) return showToast("Tu carrito está vacío");
+        let msg =
+          "¡Hola *Tóxica como tú*! 💕 Estoy interesada en realizar el siguiente pedido:%0A%0A";
+        let total = 0;
+        cart.forEach((i, index) => {
+          const sub = i.price * i.qty;
+          total += sub;
+          msg += `*${index + 1}.* ${i.name}%0A   ▪ Talla: ${
+            i.size
+          }%0A   ▪ Cantidad: ${i.qty}%0A   ▪ Subtotal: S/ ${sub.toFixed(
+            2
+          )}%0A%0A`;
+        });
+        msg += `--------------------------------%0A*💰 TOTAL A PAGAR: S/ ${total.toFixed(
+          2
+        )}*%0A--------------------------------%0A%0A`;
+        msg +=
+          "Quedo atenta a la confirmación del stock y los datos para el pago. ¡Gracias!";
+        window.open(`https://wa.me/51903538378?text=${msg}`, "_blank");
+      }
+
+      const storeApi = new URLSearchParams(window.location.search).get("api") ||
+        (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+          ? "http://localhost:8081"
+          : "https://proyecto1-0s7x.onrender.com");
+
+      async function loadAdminProducts() {
+        try {
+          const response = await fetch(`${storeApi}/api/productos`);
+          if (!response.ok) throw new Error("No se pudieron cargar los productos nuevos.");
+
+          const savedProducts = await response.json();
+          const mappedProducts = savedProducts.map((product) => ({
+            id: -product.id,
+            name: product.nombre,
+            cat: product.categoria,
+            price: Number(product.precio),
+            desc: product.descripcion,
+            sizes: product.tallas,
+            img: `${storeApi}${product.imagenUrl}`,
+            images: [`${storeApi}${product.imagenUrl}`],
+            badge: "NUEVO",
+          }));
+
+          products = [...mappedProducts, ...products.filter((product) => product.id > 0)];
+          render(products);
+        } catch (error) {
+          console.error(error);
+          const notice = document.createElement("p");
+          notice.className = "catalog-load-error";
+          notice.textContent = "No se pudieron cargar los productos nuevos. Intenta actualizar la página.";
+          document.getElementById("grid").before(notice);
+        }
+      }
+
+      updateCartUI();
+      loadAdminProducts();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+.store-login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) 1.1fr;
+    background: #f9fbfd;
+    color: #2b2d42;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.store-login__brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px clamp(28px, 7vw, 100px);
+    color: #fff;
+    background: linear-gradient(140deg, #0f172a, #1e1b4b);
+}
+
+.store-login__logo {
+    margin-bottom: 48px;
+    color: #e07a5f;
+    font-family: "Brush Script MT", cursive;
+    font-size: 2rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.store-login__brand h1 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+}
+
+.store-login__brand p {
+    max-width: 420px;
+    color: #d7d9e3;
+    line-height: 1.7;
+}
+
+.store-login__back {
+    width: fit-content;
+    margin-top: 38px;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.store-login__content {
+    display: grid;
+    place-items: center;
+    padding: 32px;
+}
+
+.store-login__card {
+    width: min(100%, 440px);
+    padding: clamp(26px, 5vw, 44px);
+    border: 1px solid rgba(43, 45, 66, 0.08);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+}
+
+.store-login__card h2 {
+    margin: 0 0 8px;
+    color: #2b2d42;
+    font-family: inherit;
+    font-size: 1.9rem;
+}
+
+.store-login__subtitle {
+    margin: 0 0 28px;
+    color: #666;
+}
+
+.store-login__form {
+    display: grid;
+    gap: 12px;
+}
+
+.store-login__form label {
+    margin-top: 8px;
+    color: #2b2d42;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.store-login__form input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #d9dce5;
+    border-radius: 10px;
+    background: #fff;
+    color: #2b2d42;
+    font: inherit;
+}
+
+.store-login__form input:focus {
+    border-color: #e07a5f;
+    outline: 3px solid rgba(224, 122, 95, 0.16);
+}
+
+.store-login__password {
+    position: relative;
+}
+
+.store-login__password input {
+    padding-right: 52px;
+}
+
+.store-login__toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #5b6275;
+    cursor: pointer;
+}
+
+.store-login__toggle svg {
+    width: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.store-login__error {
+    margin: 4px 0;
+    color: #b42318;
+    font-size: 0.9rem;
+}
+
+.store-login__submit {
+    min-height: 50px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: #e07a5f;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.store-login__submit:hover {
+    background: #c45a40;
+}
+
+@media (max-width: 760px) {
+    .store-login {
+        grid-template-columns: 1fr;
+    }
+
+    .store-login__brand {
+        min-height: 250px;
+        padding: 32px 26px;
+    }
+
+    .store-login__logo {
+        margin-bottom: 22px;
+    }
+
+    .store-login__back {
+        margin-top: 20px;
+    }
+
+    .store-login__content {
+        padding: 24px 16px 40px;
+    }
+}
