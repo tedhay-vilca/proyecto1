@@ -1709,19 +1709,30 @@
           if (!response.ok) throw new Error("No se pudieron cargar los productos nuevos.");
 
           const savedProducts = await response.json();
+          const imageUrl = (url) => /^https?:\/\//i.test(url) ? url : `${storeApi}${url}`;
           const mappedProducts = savedProducts.map((product) => ({
             id: -product.id,
+            codigoBase: product.codigoBase,
             name: product.nombre,
             cat: product.categoria,
             price: Number(product.precio),
             desc: product.descripcion,
             sizes: product.tallas,
-            img: `${storeApi}${product.imagenUrl}`,
-            images: [`${storeApi}${product.imagenUrl}`],
-            badge: "NUEVO",
+            img: imageUrl(product.imagenUrl),
+            images: (product.imagenes?.length ? product.imagenes : [product.imagenUrl]).map(imageUrl),
+            badge: product.badge || "",
           }));
 
-          products = [...mappedProducts, ...products.filter((product) => product.id > 0)];
+          const productsByBaseCode = new Map(
+            mappedProducts
+              .filter((product) => product.codigoBase != null)
+              .map((product) => [product.codigoBase, product])
+          );
+          const initialProducts = products
+            .filter((product) => product.id > 0)
+            .map((product) => productsByBaseCode.get(product.id) || product);
+          const addedProducts = mappedProducts.filter((product) => product.codigoBase == null);
+          products = [...addedProducts, ...initialProducts];
           render(products);
         } catch (error) {
           console.error(error);

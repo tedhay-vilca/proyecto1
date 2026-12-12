@@ -84,6 +84,21 @@ export async function crearProducto(token, formData) {
     return res.json()
 }
 
+export async function actualizarProducto(token, id, formData) {
+    const res = await solicitar(`${API}/api/admin/productos/${id}`, {
+        method: "PUT",
+        headers: {Authorization: `Bearer ${token}`},
+        body: formData,
+    })
+
+    if (!res.ok) {
+        const mensaje = await res.text()
+        throw new Error(mensaje || "No se pudieron guardar los cambios")
+    }
+
+    return res.json()
+}
+
 export async function eliminarProducto(token, id) {
     const res = await solicitar(`${API}/api/admin/productos/${id}`, {
         method: "DELETE",

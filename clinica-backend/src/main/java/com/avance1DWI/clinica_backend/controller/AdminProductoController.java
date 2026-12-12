@@ -28,15 +28,41 @@ public class AdminProductoController {
             @RequestParam BigDecimal precio,
             @RequestParam String descripcion,
             @RequestParam String tallas,
+            @RequestParam(required = false) String badge,
             @RequestParam("imagen") MultipartFile imagen
     ) {
         try {
             ProductoResponse producto = productoService.crearProducto(
-                    nombre, categoria, precio, descripcion, tallas, imagen
+                    nombre, categoria, precio, descripcion, tallas, badge, imagen
             );
             return ResponseEntity.status(HttpStatus.CREATED).body(producto);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (IOException e) {
+            return ResponseEntity.internalServerError().body("No se pudo guardar la imagen.");
+        }
+    }
+
+    @PutMapping(value = "/{id}", consumes = "multipart/form-data")
+    public ResponseEntity<?> actualizarProducto(
+            @PathVariable Long id,
+            @RequestParam String nombre,
+            @RequestParam String categoria,
+            @RequestParam BigDecimal precio,
+            @RequestParam String descripcion,
+            @RequestParam String tallas,
+            @RequestParam(required = false) String badge,
+            @RequestParam(value = "imagen", required = false) MultipartFile imagen
+    ) {
+        try {
+            ProductoResponse producto = productoService.actualizarProducto(
+                    id, nombre, categoria, precio, descripcion, tallas, badge, imagen
+            );
+            return ResponseEntity.ok(producto);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (NoSuchElementException e) {
+            return ResponseEntity.notFound().build();
         } catch (IOException e) {
             return ResponseEntity.internalServerError().body("No se pudo guardar la imagen.");
         }
@@ -47,6 +73,8 @@ public class AdminProductoController {
         try {
             productoService.eliminarProducto(id);
             return ResponseEntity.noContent().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
         } catch (NoSuchElementException e) {
             return ResponseEntity.notFound().build();
         }

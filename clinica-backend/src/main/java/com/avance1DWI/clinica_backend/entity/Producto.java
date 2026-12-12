@@ -12,6 +12,9 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true)
+    private Integer codigoBase;
+
     @Column(nullable = false, length = 120)
     private String nombre;
 
@@ -26,6 +29,15 @@ public class Producto {
 
     @Column(nullable = false, length = 100)
     private String tallas;
+
+    @Column(length = 20)
+    private String badge;
+
+    @Column(length = 500)
+    private String imagenUrl;
+
+    @Column(length = 4000)
+    private String imagenesUrls;
 
     public Producto() {
     }
@@ -42,23 +54,75 @@ public class Producto {
         return id;
     }
 
+    public Integer getCodigoBase() {
+        return codigoBase;
+    }
+
+    public void setCodigoBase(Integer codigoBase) {
+        this.codigoBase = codigoBase;
+    }
+
     public String getNombre() {
         return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getCategoria() {
         return categoria;
     }
 
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
     public BigDecimal getPrecio() {
         return precio;
+    }
+
+    public void setPrecio(BigDecimal precio) {
+        this.precio = precio;
     }
 
     public String getDescripcion() {
         return descripcion;
     }
 
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
     public String getTallas() {
         return tallas;
+    }
+
+    public void setTallas(String tallas) {
+        this.tallas = tallas;
+    }
+
+    public String getBadge() {
+        return badge;
+    }
+
+    public void setBadge(String badge) {
+        this.badge = badge;
+    }
+
+    public String getImagenUrl() {
+        return imagenUrl;
+    }
+
+    public void setImagenUrl(String imagenUrl) {
+        this.imagenUrl = imagenUrl;
+    }
+
+    public String getImagenesUrls() {
+        return imagenesUrls;
+    }
+
+    public void setImagenesUrls(String imagenesUrls) {
+        this.imagenesUrls = imagenesUrls;
     }
 }

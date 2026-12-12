@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
     List<Producto> findAllByOrderByIdDesc();
+
+    boolean existsByCodigoBase(Integer codigoBase);
 }

@@ -24,6 +24,7 @@ public class ProductoService {
     private static final Set<String> CATEGORIAS = Set.of("jeans", "polos", "blusas", "vestidos", "overoles");
     private static final Set<String> TALLAS_VALIDAS = Set.of("XS", "S", "M", "L", "XL", "XXL");
     private static final Set<String> TIPOS_IMAGEN = Set.of("image/jpeg", "image/png", "image/webp");
+    private static final Set<String> BADGES = Set.of("", "NUEVO", "OFERTA", "POPULAR");
 
     private final ProductoRepository productoRepository;
     private final ProductoImagenRepository imagenRepository;
@@ -47,40 +48,79 @@ public class ProductoService {
             BigDecimal precio,
             String descripcion,
             String tallas,
+            String badge,
             MultipartFile imagen
     ) throws IOException {
-        String nombreLimpio = validarTexto(nombre, "El nombre", 120);
-        String descripcionLimpia = validarTexto(descripcion, "La descripción", 1000);
-        String categoriaLimpia = categoria == null ? "" : categoria.trim().toLowerCase(Locale.ROOT);
-
-        if (!CATEGORIAS.contains(categoriaLimpia)) {
-            throw new IllegalArgumentException("Elige una categoría válida.");
-        }
-        if (precio == null || precio.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("El precio debe ser mayor que cero.");
-        }
-
-        List<String> tallasLimpias = validarTallas(tallas);
+        DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge);
         validarImagen(imagen);
         byte[] datosImagen = imagen.getBytes();
         String tipoImagen = imagen.getContentType().toLowerCase(Locale.ROOT);
 
-        Producto producto = productoRepository.save(new Producto(
-                nombreLimpio,
-                categoriaLimpia,
-                precio,
-                descripcionLimpia,
-                String.join(",", tallasLimpias)
-        ));
+        Producto producto = new Producto(
+                datos.nombre(),
+                datos.categoria(),
+                datos.precio(),
+                datos.descripcion(),
+                datos.tallas()
+        );
+        producto.setBadge(datos.badge());
+        producto = productoRepository.save(producto);
         imagenRepository.save(new ProductoImagen(producto, datosImagen, tipoImagen));
 
         return toResponse(producto);
     }
 
     @Transactional
+    public ProductoResponse actualizarProducto(
+            Long id,
+            String nombre,
+            String categoria,
+            BigDecimal precio,
+            String descripcion,
+            String tallas,
+            String badge,
+            MultipartFile imagen
+    ) throws IOException {
+        DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge);
+        byte[] datosImagen = null;
+        String tipoImagen = null;
+        if (imagen != null && !imagen.isEmpty()) {
+            validarImagen(imagen);
+            datosImagen = imagen.getBytes();
+            tipoImagen = imagen.getContentType().toLowerCase(Locale.ROOT);
+        }
+
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
+        producto.setNombre(datos.nombre());
+        producto.setCategoria(datos.categoria());
+        producto.setPrecio(datos.precio());
+        producto.setDescripcion(datos.descripcion());
+        producto.setTallas(datos.tallas());
+        producto.setBadge(datos.badge());
+
+        if (datosImagen != null) {
+            ProductoImagen imagenExistente = imagenRepository.findById(id).orElse(null);
+            if (imagenExistente == null) {
+                imagenExistente = new ProductoImagen(producto, datosImagen, tipoImagen);
+            }
+            imagenExistente.setDatos(datosImagen);
+            imagenExistente.setTipoContenido(tipoImagen);
+            imagenRepository.save(imagenExistente);
+            producto.setImagenUrl(null);
+            producto.setImagenesUrls(null);
+        }
+
+        return toResponse(productoRepository.save(producto));
+    }
+
+    @Transactional
     public void eliminarProducto(Long id) {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
+        if (producto.getCodigoBase() != null) {
+            throw new IllegalArgumentException("Los productos iniciales no se pueden eliminar desde aquí.");
+        }
         imagenRepository.deleteById(id);
         productoRepository.delete(producto);
     }
@@ -97,14 +137,60 @@ public class ProductoService {
                 .map(String::trim)
                 .filter(talla -> !talla.isEmpty())
                 .toList();
+        String imagenUrl = producto.getImagenUrl();
+        if (imagenUrl == null || imagenUrl.isBlank()) {
+            imagenUrl = "/api/productos/" + producto.getId() + "/imagen";
+        }
+        List<String> imagenes = producto.getImagenesUrls() == null || producto.getImagenesUrls().isBlank()
+                ? List.of(imagenUrl)
+                : Arrays.stream(producto.getImagenesUrls().split("\\R"))
+                        .map(String::trim)
+                        .filter(url -> !url.isEmpty())
+                        .toList();
         return new ProductoResponse(
                 producto.getId(),
+                producto.getCodigoBase(),
                 producto.getNombre(),
                 producto.getCategoria(),
                 producto.getPrecio(),
                 producto.getDescripcion(),
                 tallas,
-                "/api/productos/" + producto.getId() + "/imagen"
+                producto.getBadge() == null ? "" : producto.getBadge(),
+                imagenUrl,
+                imagenes
+        );
+    }
+
+    private DatosProducto validarDatos(
+            String nombre,
+            String categoria,
+            BigDecimal precio,
+            String descripcion,
+            String tallas,
+            String badge
+    ) {
+        String nombreLimpio = validarTexto(nombre, "El nombre", 120);
+        String descripcionLimpia = validarTexto(descripcion, "La descripción", 1000);
+        String categoriaLimpia = categoria == null ? "" : categoria.trim().toLowerCase(Locale.ROOT);
+        String badgeLimpio = badge == null ? "" : badge.trim().toUpperCase(Locale.ROOT);
+
+        if (!CATEGORIAS.contains(categoriaLimpia)) {
+            throw new IllegalArgumentException("Elige una categoría válida.");
+        }
+        if (precio == null || precio.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("El precio debe ser mayor que cero.");
+        }
+        if (!BADGES.contains(badgeLimpio)) {
+            throw new IllegalArgumentException("Elige una etiqueta válida.");
+        }
+
+        return new DatosProducto(
+                nombreLimpio,
+                categoriaLimpia,
+                precio,
+                descripcionLimpia,
+                String.join(",", validarTallas(tallas)),
+                badgeLimpio.isEmpty() ? null : badgeLimpio
         );
     }
 
@@ -140,6 +226,16 @@ public class ProductoService {
         if (tipo == null || !TIPOS_IMAGEN.contains(tipo.toLowerCase(Locale.ROOT))) {
             throw new IllegalArgumentException("Usa una imagen JPG, PNG o WebP.");
         }
+    }
+
+    private record DatosProducto(
+            String nombre,
+            String categoria,
+            BigDecimal precio,
+            String descripcion,
+            String tallas,
+            String badge
+    ) {
     }
 
     public record ImagenProducto(byte[] datos, String tipoContenido) {

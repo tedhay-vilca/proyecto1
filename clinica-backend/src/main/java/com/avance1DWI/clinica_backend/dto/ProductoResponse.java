@@ -5,11 +5,14 @@ import java.util.List;
 
 public record ProductoResponse(
         Long id,
+        Integer codigoBase,
         String nombre,
         String categoria,
         BigDecimal precio,
         String descripcion,
         List<String> tallas,
-        String imagenUrl
+        String badge,
+        String imagenUrl,
+        List<String> imagenes
 ) {
 }

@@ -1,0 +1,522 @@
+[
+  {
+    "codigoBase": 1,
+    "nombre": "Jean Palazo de Maternidad (Celeste)",
+    "categoria": "jeans",
+    "precio": 85,
+    "descripcion": "El favorito de todas. Jean con faja alta de algodón súper suave.",
+    "badge": "OFERTA",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/WhatsApp%20Image%202026-08-04%20at%2020.30.33.jpeg?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/WhatsApp%20Image%202026-08-04%20at%2020.30.37.jpeg?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 2,
+    "nombre": "Blusa Vania (Estampado Azul)",
+    "categoria": "blusas",
+    "precio": 55,
+    "descripcion": "Diseñada para el embarazo y post-parto. Sistema de apertura invisible.",
+    "badge": "NUEVO",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/1.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/1.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/3.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/2.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/4.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/5.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/6.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 3,
+    "nombre": "Blusa Jade (Estampado Morado)",
+    "categoria": "blusas",
+    "precio": 75,
+    "descripcion": "Elegante blusa ideal para lucir radiante y cómoda en esta etapa.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/9.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/9.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/8.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/7.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 4,
+    "nombre": "Overoles de Maternidad (Beige / Lino)",
+    "categoria": "overoles",
+    "precio": 95,
+    "descripcion": "Un clásico que nunca falla. Confeccionados en fresco algodón lino.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/10.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/10.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/11.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/12.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/13.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/14.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/15.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 5,
+    "nombre": "Polo Materno Rosa",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "Ponle humor a la espera con este polo de algodón pima 100%.",
+    "badge": "POPULAR",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/16.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/16.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 6,
+    "nombre": "Polo Materno Celeste",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "Cómodo y fresco polo de algodón pima 100% para el día a día.",
+    "badge": "POPULAR",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/17.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/17.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 7,
+    "nombre": "Polo Materno Azul Marino",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "Estilo casual y versátil en color azul marino.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/18.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/18.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/23.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 8,
+    "nombre": "Polo Materno Guinda",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "Tono elegante y combinable de algodón suave.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/19.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/19.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 9,
+    "nombre": "Polo Materno Blanco",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "Básico indispensable de algodón pima 100%.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/20.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/20.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 10,
+    "nombre": "Polo Materno Plomo",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "Máxima suavidad y confort para tu pancita.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/21.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/21.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 11,
+    "nombre": "Polo Materno Gris Claro",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "Diseño holgado que se adapta a cada mes de gestación.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/22.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/22.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 12,
+    "nombre": "Polo Materno Negro",
+    "categoria": "polos",
+    "precio": 35,
+    "descripcion": "El clásico color negro que estiliza y combina con todo.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/24.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/24.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 13,
+    "nombre": "Jeans Pitillo Strech (Azul Clásico)",
+    "categoria": "jeans",
+    "precio": 75,
+    "descripcion": "Tus mejores aliados. Jeans con regulador hasta los 9 meses.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/25.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/25.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 14,
+    "nombre": "Jeans Pitillo Strech (Azul Oscuro)",
+    "categoria": "jeans",
+    "precio": 75,
+    "descripcion": "Denim stretch de alta calidad con faja de soporte elástico.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/26.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/26.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 15,
+    "nombre": "Jeans Pitillo Strech (Azul Washed)",
+    "categoria": "jeans",
+    "precio": 75,
+    "descripcion": "Estilo moderno y gran comodidad para tus actividades diarias.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/27.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/27.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 16,
+    "nombre": "Jeans Pitillo Strech (Celeste Claro)",
+    "categoria": "jeans",
+    "precio": 75,
+    "descripcion": "Perfectos para combinar con tus blusas y polos favoritos.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/28.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/28.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 17,
+    "nombre": "Jeans Pitillo Strech (Azul Indigo)",
+    "categoria": "jeans",
+    "precio": 75,
+    "descripcion": "Diseño ergonómico que cuida y sostiene tu pancita.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/29.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/29.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 18,
+    "nombre": "Jeans Pitillo Strech (Azul Steel)",
+    "categoria": "jeans",
+    "precio": 75,
+    "descripcion": "Comodidad absoluta sin perder el estilo urbano.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/30.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/30.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 19,
+    "nombre": "Jeans Pitillo Strech (Azul Ice)",
+    "categoria": "jeans",
+    "precio": 75,
+    "descripcion": "Tono claro ideal para temporada de verano o salidas casuales.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/31.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/31.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 20,
+    "nombre": "Vestido Bianca (Floral Celeste)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Frescura y elegancia en un tierno diseño floral.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/32.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/32.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 21,
+    "nombre": "Vestido Bianca (Floral Rosa)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Vestido de algodón suave con hermosos detalles estampados.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/33.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/33.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 22,
+    "nombre": "Vestido Bianca (Floral Amarillo)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Ideal para baby showers, reuniones o paseos al aire libre.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/34.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/34.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 23,
+    "nombre": "Vestido Bianca (Floral Verde)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Confección ligera y transpirable para mayor confort.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/35.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/35.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 24,
+    "nombre": "Vestido Bianca (Floral Multicolor)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Diseño versátil y lleno de vida para acompañarte todo el embarazo.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/36.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/36.png?raw=true",
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/37.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 25,
+    "nombre": "Vestido Bianca (Estampado Coral)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Siéntete hermosa y cómoda con este modelo exclusivo.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/38.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/38.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 26,
+    "nombre": "Vestido Bianca (Estampado Lila)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Corte especial que realza tu silueta maternal con total delicadeza.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/39.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/39.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 27,
+    "nombre": "Vestido Bianca (Estampado Turquesa)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "Suavidad y frescura inigualable en cada movimiento.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/40.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/40.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "codigoBase": 28,
+    "nombre": "Vestido Bianca (Estampado Azul Marino)",
+    "categoria": "vestidos",
+    "precio": 75,
+    "descripcion": "El toque final de elegancia para cerrar nuestra colección estelar.",
+    "badge": "",
+    "imagenUrl": "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/41.png?raw=true",
+    "imagenes": [
+      "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/41.png?raw=true"
+    ],
+    "tallas": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  }
+]

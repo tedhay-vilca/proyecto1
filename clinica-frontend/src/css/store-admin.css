@@ -143,8 +143,31 @@
     font-weight: 400;
 }
 
+.store-admin__image-preview {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 12px;
+    color: #74798a;
+    font-size: 0.88rem;
+}
+
+.store-admin__image-preview img {
+    width: 64px;
+    height: 72px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
 .store-admin__full {
     grid-column: 1 / -1;
+}
+
+.store-admin__form-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .store-admin__message {
@@ -251,6 +274,27 @@
     color: #74798a;
 }
 
+.store-admin__product-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.store-admin__edit {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: #e07a5f;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.store-admin__edit:hover {
+    background: #c45a40;
+}
+
 @media (max-width: 640px) {
     .store-admin__header {
         align-items: flex-start;
@@ -271,7 +315,9 @@
     }
 
     .store-admin__full,
-    .store-admin__message {
+    .store-admin__message,
+    .store-admin__form-actions,
+    .store-admin__image-preview {
         grid-column: auto;
     }
 
@@ -285,8 +331,9 @@
         height: 74px;
     }
 
-    .store-admin__delete {
+    .store-admin__product-actions {
         grid-column: 2;
-        justify-self: start;
+        justify-content: flex-start;
+        flex-wrap: wrap;
     }
 }

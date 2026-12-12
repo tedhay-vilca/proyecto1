@@ -34,7 +34,15 @@ public class ProductoImagen {
         return datos;
     }
 
+    public void setDatos(byte[] datos) {
+        this.datos = datos;
+    }
+
     public String getTipoContenido() {
         return tipoContenido;
+    }
+
+    public void setTipoContenido(String tipoContenido) {
+        this.tipoContenido = tipoContenido;
     }
 }
