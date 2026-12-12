@@ -27,6 +27,13 @@ function urlImagen(imagenUrl) {
     return imagenUrl.startsWith('http') ? imagenUrl : `${API_URL}${imagenUrl}`
 }
 
+function normalizarTexto(texto) {
+    return String(texto ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+}
+
 function Admin() {
     const sesion = obtenerSesion()
     const token = sesion?.token
@@ -34,6 +41,7 @@ function Admin() {
     const campoImagen = useRef(null)
     const [productos, setProductos] = useState([])
     const [pagina, setPagina] = useState(1)
+    const [busqueda, setBusqueda] = useState('')
     const [formulario, setFormulario] = useState(formularioVacio)
     const [imagenes, setImagenes] = useState([])
     const [imagenesOrdenadas, setImagenesOrdenadas] = useState([])
@@ -43,14 +51,24 @@ function Admin() {
     const [guardando, setGuardando] = useState(false)
     const [error, setError] = useState('')
     const [mensaje, setMensaje] = useState('')
-    const totalPaginas = Math.ceil(productos.length / PRODUCTOS_POR_PAGINA)
+    const textoBuscado = normalizarTexto(busqueda.trim())
+    const productosFiltrados = textoBuscado
+        ? productos.filter((producto) => normalizarTexto([
+            producto.nombre,
+            producto.categoria,
+            producto.descripcion,
+            `S/ ${producto.precio}`,
+            ...(producto.tallas || []),
+        ].join(' ')).includes(textoBuscado))
+        : productos
+    const totalPaginas = Math.ceil(productosFiltrados.length / PRODUCTOS_POR_PAGINA)
     const paginaActual = Math.min(pagina, Math.max(totalPaginas, 1))
     const primeraPagina = Math.max(1, Math.min(paginaActual - 2, totalPaginas - 4))
     const paginasVisibles = Array.from(
         {length: Math.min(totalPaginas, 5)},
         (_, indice) => primeraPagina + indice,
     )
-    const productosPaginados = productos.slice(
+    const productosPaginados = productosFiltrados.slice(
         (paginaActual - 1) * PRODUCTOS_POR_PAGINA,
         paginaActual * PRODUCTOS_POR_PAGINA,
     )
@@ -366,7 +384,36 @@ function Admin() {
                     <div className="store-admin__list-heading">
                         <div>
                             <h2>Productos de la tienda</h2>
-                            <p>{productos.length} {productos.length === 1 ? 'producto' : 'productos'}</p>
+                            <p>
+                                {busqueda.trim()
+                                    ? `${productosFiltrados.length} de ${productos.length} productos`
+                                    : `${productos.length} ${productos.length === 1 ? 'producto' : 'productos'}`}
+                            </p>
+                        </div>
+                        <div className="store-admin__list-search" role="search">
+                            <svg
+                                className="store-admin__search-icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-4-4" />
+                            </svg>
+                            <input
+                                type="search"
+                                value={busqueda}
+                                onChange={(event) => {
+                                    setBusqueda(event.target.value)
+                                    setPagina(1)
+                                }}
+                                placeholder="Buscar productos..."
+                                aria-label="Buscar por nombre, categoría, descripción, precio o talla"
+                            />
                         </div>
                     </div>
 
@@ -374,6 +421,8 @@ function Admin() {
                         <p className="store-admin__empty">Cargando productos...</p>
                     ) : productos.length === 0 ? (
                         <p className="store-admin__empty">Todavía no hay productos en la tienda.</p>
+                    ) : productosFiltrados.length === 0 ? (
+                        <p className="store-admin__empty">No encontramos productos con esa búsqueda.</p>
                     ) : (
                         <div className="store-admin__products">
                             {productosPaginados.map((producto) => (
