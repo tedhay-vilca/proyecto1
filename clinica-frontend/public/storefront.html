@@ -5,8 +5,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tóxica como tú | Moda Materna Gamarra</title>
+    <link rel="preconnect" href="https://github.com" crossorigin />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      href="https://raw.githubusercontent.com/TED00000001/Toxica-como-t-/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png"
+      fetchpriority="high"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap"
       rel="stylesheet"
@@ -576,7 +585,7 @@
     <div id="loader">
       <div class="loader-content">
         <img
-          src="https://github.com/TED00000001/Ropa-maternidadddddd/blob/main/imagenes/carga.jpg?raw=true"
+          src="https://raw.githubusercontent.com/TED00000001/Ropa-maternidadddddd/main/imagenes/carga.jpg"
           alt="Cargando..."
           class="loader-img"
         />
@@ -678,19 +687,23 @@
 
         <div class="hero-slider-track">
           <img
-            src="https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png?raw=true"
+            src="https://raw.githubusercontent.com/TED00000001/Toxica-como-t-/main/imagenes/Gemini_Generated_Image_ecuscsecuscsecus.png"
             class="hero-slide active"
             alt="Jean Palazzo de Maternidad Celeste"
+            fetchpriority="high"
+            decoding="async"
           />
           <img
-            src="https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/1.png?raw=true"
+            data-src="https://raw.githubusercontent.com/TED00000001/Toxica-como-t-/main/imagenes/1.png"
             class="hero-slide"
             alt="Blusa Vania con estampado azul"
+            decoding="async"
           />
           <img
-            src="https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/9.png?raw=true"
+            data-src="https://raw.githubusercontent.com/TED00000001/Toxica-como-t-/main/imagenes/9.png"
             class="hero-slide"
             alt="Blusa Jade con estampado morado"
+            decoding="async"
           />
         </div>
 
@@ -1036,6 +1049,10 @@
         currentHeroSlide += n;
         if (currentHeroSlide >= slides.length) currentHeroSlide = 0;
         if (currentHeroSlide < 0) currentHeroSlide = slides.length - 1;
+        if (!slides[currentHeroSlide].hasAttribute("src")) {
+          slides[currentHeroSlide].src = slides[currentHeroSlide].dataset.src;
+          delete slides[currentHeroSlide].dataset.src;
+        }
         slides[currentHeroSlide].classList.add("active");
       }
       setInterval(() => {
@@ -1402,6 +1419,13 @@
       let selectedSize = null;
       let currentModalSlide = 0;
 
+      function optimizeImageUrl(url) {
+        return String(url ?? "").replace(
+          /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+?)(?:\?raw=true)?$/i,
+          "https://raw.githubusercontent.com/$1/$2/$3/$4"
+        );
+      }
+
       function render(list) {
         const grid = document.getElementById("grid");
         grid.innerHTML = "";
@@ -1426,7 +1450,7 @@
           })">
                     ${badgeHTML}
                     <div class="p-image">
-                        <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" loading="lazy">
+                        <img src="${escapeHtml(optimizeImageUrl(p.img))}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">
                         <button class="quick-view-btn"><i class="far fa-eye"></i> Ver Detalle</button>
                     </div>
                     <div class="p-info">
@@ -1501,10 +1525,13 @@
             ? currentModalProduct.images
             : [currentModalProduct.img];
 
-        imagesToLoad.forEach((src) => {
+        [...new Set(imagesToLoad)].forEach((src, index) => {
           const imgEl = document.createElement("img");
-          imgEl.src = src;
+          imgEl.alt = currentModalProduct.name;
+          imgEl.decoding = "async";
+          imgEl.dataset.src = optimizeImageUrl(src);
           imgEl.classList.add("modal-slide");
+          if (index === 0) loadModalImageElement(imgEl);
           track.appendChild(imgEl);
         });
         updateModalSlider();
@@ -1539,7 +1566,22 @@
 
       function updateModalSlider() {
         const track = document.getElementById("m-slider-track");
+        const slides = track.querySelectorAll(".modal-slide");
+        loadModalImage(currentModalSlide);
+        if (slides.length > 1) loadModalImage((currentModalSlide + 1) % slides.length);
         track.style.transform = `translateX(-${currentModalSlide * 100}%)`;
+      }
+
+      function loadModalImage(index) {
+        const image = document.querySelectorAll(".modal-slide")[index];
+        if (image) loadModalImageElement(image);
+      }
+
+      function loadModalImageElement(image) {
+        if (!image.hasAttribute("src") && image.dataset.src) {
+          image.src = image.dataset.src;
+          delete image.dataset.src;
+        }
       }
 
       function selectSize(el, size) {
@@ -1609,7 +1651,7 @@
           itemsCount += item.qty;
           container.innerHTML += `
                 <div class="cart-item">
-                    <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}">
+                    <img src="${escapeHtml(optimizeImageUrl(item.img))}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async">
                     <div class="cart-item-info">
                         <h4 class="cart-item-title">${escapeHtml(item.name)}</h4>
                         <span class="cart-item-meta">Talla: <strong>${
@@ -1709,7 +1751,9 @@
           if (!response.ok) throw new Error("No se pudieron cargar los productos nuevos.");
 
           const savedProducts = await response.json();
-          const imageUrl = (url) => /^https?:\/\//i.test(url) ? url : `${storeApi}${url}`;
+          const imageUrl = (url) => optimizeImageUrl(
+            /^https?:\/\//i.test(url) ? url : `${storeApi}${url}`
+          );
           const mappedProducts = savedProducts.map((product) => ({
             id: -product.id,
             codigoBase: product.codigoBase,
