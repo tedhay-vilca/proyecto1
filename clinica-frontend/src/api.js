@@ -1,4 +1,8 @@
-const API = "http://localhost:8081"
+const API = import.meta.env.VITE_API_URL || (
+    import.meta.env.DEV
+        ? "http://localhost:8081"
+        : "https://proyecto1-0g7x.onrender.com"
+)
 
 export async function login(correo, password) {
     const res = await fetch(`${API}/api/auth/login`, {
