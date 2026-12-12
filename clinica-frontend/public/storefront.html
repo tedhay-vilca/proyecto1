@@ -538,6 +538,83 @@
             .pay-icon.plin { color: #00d2aa; }
             .pay-icon:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(255,255,255,0.1); }
 
+            .store-chatbot__toggle {
+                position: fixed; right: 24px; bottom: 24px; z-index: 1800;
+                display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+                border: 0; border-radius: 999px; background: var(--primary); color: #fff;
+                box-shadow: 0 10px 28px rgba(0,0,0,0.22); font: inherit; font-weight: 700;
+                cursor: pointer; transition: var(--transition);
+            }
+            .store-chatbot__toggle:hover { background: var(--primary-dark); transform: translateY(-3px); }
+            .store-chatbot__toggle i { font-size: 1.2rem; }
+            .store-chatbot__panel {
+                position: fixed; right: 24px; bottom: 88px; z-index: 1801;
+                display: flex; flex-direction: column; width: min(370px, calc(100vw - 32px));
+                height: min(540px, calc(100vh - 120px)); overflow: hidden;
+                border: 1px solid var(--border-color); border-radius: 20px;
+                background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow_hover);
+            }
+            .store-chatbot__panel[hidden] { display: none; }
+            .store-chatbot__header {
+                display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                padding: 16px 18px; background: var(--primary); color: #fff;
+            }
+            .store-chatbot__heading { display: grid; gap: 3px; }
+            .store-chatbot__heading small { color: rgba(255,255,255,0.85); font-size: 0.78rem; }
+            .store-chatbot__close {
+                display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto;
+                border: 0; border-radius: 50%; background: rgba(255,255,255,0.16); color: #fff;
+                font-size: 1rem; cursor: pointer;
+            }
+            .store-chatbot__messages {
+                display: flex; flex: 1; flex-direction: column; gap: 10px; overflow-y: auto;
+                padding: 16px; background: var(--bg-body);
+            }
+            .store-chatbot__message {
+                max-width: 88%; margin: 0; padding: 10px 12px; border-radius: 14px;
+                font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere;
+            }
+            .store-chatbot__message--bot {
+                align-self: flex-start; border: 1px solid var(--border-color);
+                border-bottom-left-radius: 4px; background: var(--bg-card); color: var(--text-main);
+            }
+            .store-chatbot__message--user {
+                align-self: flex-end; border-bottom-right-radius: 4px;
+                background: var(--primary); color: #fff;
+            }
+            .store-chatbot__whatsapp {
+                align-self: flex-start; padding: 9px 12px; border-radius: 999px;
+                background: var(--success); color: #fff; font-size: 0.85rem;
+                font-weight: 700; text-decoration: none;
+            }
+            .store-chatbot__quick-replies {
+                display: flex; flex-wrap: wrap; gap: 7px; padding: 0 14px 12px;
+                background: var(--bg-card);
+            }
+            .store-chatbot__quick-replies button {
+                padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 999px;
+                background: var(--bg-card); color: var(--text-main); font: inherit;
+                font-size: 0.78rem; cursor: pointer;
+            }
+            .store-chatbot__quick-replies button:hover { border-color: var(--primary); color: var(--primary); }
+            .store-chatbot__form {
+                display: flex; gap: 8px; padding: 12px 14px;
+                border-top: 1px solid var(--border-color); background: var(--bg-card);
+            }
+            .store-chatbot__input {
+                min-width: 0; flex: 1; padding: 11px 12px; border: 1px solid var(--border-color);
+                border-radius: 999px; background: var(--bg-body); color: var(--text-main); font: inherit;
+            }
+            .store-chatbot__input:focus { border-color: var(--primary); outline: 2px solid rgba(224,122,95,0.16); }
+            .store-chatbot__send {
+                display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto;
+                border: 0; border-radius: 50%; background: var(--primary); color: #fff; cursor: pointer;
+            }
+            .store-chatbot__note {
+                margin: 0; padding: 0 14px 10px; background: var(--bg-card);
+                color: var(--text-sec); font-size: 0.72rem; text-align: center;
+            }
+
             @media (max-width: 992px) {
                 .hero {
                     flex-direction: column; text-align: center; justify-content: center;
@@ -578,6 +655,8 @@
                 .social-links { justify-content: center; }
                 .contact-row { display: flex; justify-content: center; text-align: left; width: 100%; }
                 .payment-icons { justify-content: center; }
+                .store-chatbot__toggle { right: 16px; bottom: 16px; padding: 13px 16px; }
+                .store-chatbot__panel { right: 12px; bottom: 78px; height: min(520px, calc(100vh - 100px)); }
             }
     </style>
   </head>
@@ -972,6 +1051,68 @@
           Pedido por WhatsApp
         </button>
       </div>
+    </div>
+
+    <div class="store-chatbot">
+      <button
+        class="store-chatbot__toggle"
+        id="store-chatbot-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="store-chatbot-panel"
+      >
+        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+        <span>¿Necesitas ayuda?</span>
+      </button>
+      <section
+        class="store-chatbot__panel"
+        id="store-chatbot-panel"
+        role="dialog"
+        aria-labelledby="store-chatbot-title"
+        hidden
+      >
+        <header class="store-chatbot__header">
+          <div class="store-chatbot__heading">
+            <strong id="store-chatbot-title">Asistente de la tienda</strong>
+            <small>Respuestas sobre productos y compras</small>
+          </div>
+          <button
+            class="store-chatbot__close"
+            id="store-chatbot-close"
+            type="button"
+            aria-label="Cerrar chat"
+          >
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </header>
+        <div class="store-chatbot__messages" id="store-chatbot-messages" role="log" aria-live="polite">
+          <p class="store-chatbot__message store-chatbot__message--bot">
+            ¡Hola! Puedo ayudarte con productos, precios, tallas y compras. ¿Qué quieres saber?
+          </p>
+        </div>
+        <div class="store-chatbot__quick-replies" aria-label="Preguntas frecuentes">
+          <button type="button" data-chat-question="¿Qué tallas tienen?">Tallas</button>
+          <button type="button" data-chat-question="¿Cómo puedo comprar?">Cómo comprar</button>
+          <button type="button" data-chat-question="¿Qué medios de pago aceptan?">Medios de pago</button>
+          <button type="button" data-chat-question="¿A dónde hacen envíos?">Envíos</button>
+        </div>
+        <form class="store-chatbot__form" id="store-chatbot-form">
+          <input
+            class="store-chatbot__input"
+            id="store-chatbot-input"
+            type="text"
+            maxlength="300"
+            placeholder="Escribe tu pregunta..."
+            aria-label="Escribe tu pregunta"
+            autocomplete="off"
+            required
+          />
+          <button class="store-chatbot__send" type="submit" aria-label="Enviar pregunta">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          </button>
+        </form>
+        <p class="store-chatbot__note">Si necesitas más ayuda, te conectamos por WhatsApp.</p>
+      </section>
     </div>
 
     <script>
@@ -1739,6 +1880,139 @@
           "Quedo atenta a la confirmación del stock y los datos para el pago. ¡Gracias!";
         window.open(`https://wa.me/51903538378?text=${msg}`, "_blank");
       }
+
+      function normalizeChatText(value) {
+        return String(value ?? "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function findChatProduct(question) {
+        const matches = products.map((product) => {
+          const name = normalizeChatText(product.name);
+          if (question.includes(name)) return { product, score: 100 + name.length };
+
+          const words = [...new Set(name.split(/[^a-z0-9]+/).filter((word) => word.length > 3))];
+          const score = words.filter((word) => question.includes(word)).length;
+          return { product, score };
+        }).filter((match) => match.score > 0)
+          .sort((first, second) => second.score - first.score);
+
+        if (matches.length === 0) return null;
+        if (matches.length > 1 && matches[0].score === matches[1].score) return null;
+        return matches[0].product;
+      }
+
+      function answerStoreQuestion(question) {
+        const text = normalizeChatText(question);
+        const product = findChatProduct(text);
+        const asksPrice = /\b(precio|cuesta|cuanto|vale)\b/.test(text);
+        const asksSizes = /\b(talla|tallas|size)\b/.test(text);
+        const asksDetails = /\b(descripcion|material|tela|detalle|detalles|caracteristica|caracteristicas)\b/.test(text);
+
+        if (asksPrice) {
+          if (!product) return "Dime el nombre del producto para consultar su precio en el catálogo.";
+          return `${product.name} aparece en el catálogo a S/ ${Number(product.price).toFixed(2)}. Para confirmar disponibilidad, escríbenos por WhatsApp.`;
+        }
+
+        if (asksSizes) {
+          if (product) {
+            const sizes = product.sizes?.length ? product.sizes : ["S", "M", "L", "XL"];
+            return `En el catálogo, ${product.name} aparece en estas tallas: ${sizes.join(", ")}. Para confirmar disponibilidad, escríbenos por WhatsApp.`;
+          }
+          const sizes = [...new Set(products.flatMap((item) => item.sizes?.length ? item.sizes : ["S", "M", "L", "XL"]))];
+          return `En el catálogo aparecen estas tallas: ${sizes.join(", ")}. Las tallas dependen del producto; dime cuál te interesa.`;
+        }
+
+        if (asksDetails && product) {
+          return `${product.name}: ${product.desc}`;
+        }
+
+        if (/\b(envio|envios|delivery|entrega)\b/.test(text)) {
+          return "La tienda informa que hace envíos en la estación Grau. Para consultar otro destino o coordinar la entrega, escríbenos por WhatsApp.";
+        }
+
+        if (/\b(pago|pagos|yape|plin|bcp|transferencia)\b/.test(text)) {
+          return "La tienda indica que acepta BCP, Yape y Plin. Si necesitas confirmar un detalle del pago, escríbenos por WhatsApp.";
+        }
+
+        if (/\b(direccion|ubicacion|tienda|local|donde)\b/.test(text)) {
+          return "La tienda está en Fronteras Unidas de Grau 533, tienda C1, puestos 337, 338 y 339.";
+        }
+
+        if (/\b(comprar|pedido|pedir|carrito)\b/.test(text) || text.includes("como puedo comprar")) {
+          return "Abre un producto, elige tu talla y agrégalo a la bolsa. Luego pulsa “Completar pedido por WhatsApp” para enviar tu pedido.";
+        }
+
+        if (product) {
+          const sizes = product.sizes?.length ? product.sizes : ["S", "M", "L", "XL"];
+          return `${product.name} aparece en el catálogo a S/ ${Number(product.price).toFixed(2)} y muestra estas tallas: ${sizes.join(", ")}. Para confirmar stock, escríbenos por WhatsApp.`;
+        }
+
+        if (/\b(hola|buenas|holi)\b/.test(text)) {
+          return "¡Hola! Puedo ayudarte a buscar productos, precios, tallas o información para comprar.";
+        }
+
+        return "No encontré esa información en la tienda. Escríbenos por WhatsApp y te ayudaremos.";
+      }
+
+      function initializeStoreChatbot() {
+        const toggle = document.getElementById("store-chatbot-toggle");
+        const panel = document.getElementById("store-chatbot-panel");
+        const close = document.getElementById("store-chatbot-close");
+        const form = document.getElementById("store-chatbot-form");
+        const input = document.getElementById("store-chatbot-input");
+        const messages = document.getElementById("store-chatbot-messages");
+
+        function setOpen(open) {
+          panel.hidden = !open;
+          toggle.setAttribute("aria-expanded", String(open));
+          if (open) input.focus();
+          else toggle.focus();
+        }
+
+        function addMessage(text, sender) {
+          const message = document.createElement("p");
+          message.className = `store-chatbot__message store-chatbot__message--${sender}`;
+          message.textContent = text;
+          messages.appendChild(message);
+
+          if (sender === "bot" && /whatsapp/i.test(text)) {
+            const link = document.createElement("a");
+            link.className = "store-chatbot__whatsapp";
+            link.href = "https://wa.me/51903538378?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20tienda.";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Escribir por WhatsApp";
+            messages.appendChild(link);
+          }
+
+          messages.scrollTop = messages.scrollHeight;
+        }
+
+        function sendQuestion(question) {
+          const cleanQuestion = question.trim();
+          if (!cleanQuestion) return;
+          addMessage(cleanQuestion, "user");
+          addMessage(answerStoreQuestion(cleanQuestion), "bot");
+        }
+
+        toggle.addEventListener("click", () => setOpen(panel.hidden));
+        close.addEventListener("click", () => setOpen(false));
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          sendQuestion(input.value);
+          input.value = "";
+          input.focus();
+        });
+        panel.querySelectorAll("[data-chat-question]").forEach((button) => {
+          button.addEventListener("click", () => sendQuestion(button.dataset.chatQuestion));
+        });
+      }
+
+      initializeStoreChatbot();
 
       const storeApi = new URLSearchParams(window.location.search).get("api") ||
         (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
