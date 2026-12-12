@@ -644,6 +644,33 @@
                 color: var(--text-sec); font-size: 0.72rem; text-align: center;
             }
 
+            .store-snowfall {
+                position: fixed;
+                inset: 0;
+                z-index: 850;
+                overflow: hidden;
+                pointer-events: none;
+            }
+            .store-snowfall span {
+                position: absolute;
+                top: -10px;
+                left: var(--snow-left);
+                width: var(--snow-size);
+                aspect-ratio: 1;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.94);
+                box-shadow: 0 0 5px rgba(210,230,255,0.75);
+                opacity: 0;
+                animation: store-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+                will-change: transform;
+            }
+            @keyframes store-snow-fall {
+                0% { transform: translate3d(0, -4vh, 0); opacity: 0; }
+                12% { opacity: 0.82; }
+                88% { opacity: 0.78; }
+                100% { transform: translate3d(var(--snow-drift), 105vh, 0); opacity: 0; }
+            }
+
             @media (max-width: 992px) {
                 .hero {
                     flex-direction: column; text-align: center; justify-content: center;
@@ -686,6 +713,9 @@
                 .payment-icons { justify-content: center; }
                 .store-chatbot__toggle { right: 16px; bottom: 16px; padding: 13px 16px; }
                 .store-chatbot__panel { right: 12px; bottom: 78px; height: min(520px, calc(100vh - 100px)); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .store-snowfall { display: none; }
             }
     </style>
   </head>
@@ -1142,6 +1172,25 @@
         </form>
         <p class="store-chatbot__note">Si necesitas más ayuda, te conectamos por WhatsApp.</p>
       </section>
+    </div>
+
+    <div class="store-snowfall" aria-hidden="true">
+      <span style="--snow-left: 4%; --snow-size: 4px; --snow-duration: 18s; --snow-delay: -8s; --snow-drift: 18px"></span>
+      <span style="--snow-left: 9%; --snow-size: 6px; --snow-duration: 25s; --snow-delay: -17s; --snow-drift: -24px"></span>
+      <span style="--snow-left: 15%; --snow-size: 3px; --snow-duration: 16s; --snow-delay: -5s; --snow-drift: 28px"></span>
+      <span style="--snow-left: 21%; --snow-size: 5px; --snow-duration: 22s; --snow-delay: -13s; --snow-drift: -18px"></span>
+      <span style="--snow-left: 27%; --snow-size: 3px; --snow-duration: 19s; --snow-delay: -2s; --snow-drift: 22px"></span>
+      <span style="--snow-left: 33%; --snow-size: 6px; --snow-duration: 27s; --snow-delay: -19s; --snow-drift: -28px"></span>
+      <span style="--snow-left: 39%; --snow-size: 4px; --snow-duration: 17s; --snow-delay: -11s; --snow-drift: 16px"></span>
+      <span style="--snow-left: 45%; --snow-size: 3px; --snow-duration: 23s; --snow-delay: -7s; --snow-drift: -20px"></span>
+      <span style="--snow-left: 51%; --snow-size: 5px; --snow-duration: 18s; --snow-delay: -15s; --snow-drift: 25px"></span>
+      <span style="--snow-left: 57%; --snow-size: 4px; --snow-duration: 26s; --snow-delay: -4s; --snow-drift: -16px"></span>
+      <span style="--snow-left: 63%; --snow-size: 6px; --snow-duration: 20s; --snow-delay: -12s; --snow-drift: 20px"></span>
+      <span style="--snow-left: 69%; --snow-size: 3px; --snow-duration: 24s; --snow-delay: -20s; --snow-drift: -26px"></span>
+      <span style="--snow-left: 75%; --snow-size: 5px; --snow-duration: 16s; --snow-delay: -9s; --snow-drift: 18px"></span>
+      <span style="--snow-left: 81%; --snow-size: 4px; --snow-duration: 28s; --snow-delay: -14s; --snow-drift: -22px"></span>
+      <span style="--snow-left: 87%; --snow-size: 3px; --snow-duration: 21s; --snow-delay: -6s; --snow-drift: 24px"></span>
+      <span style="--snow-left: 93%; --snow-size: 6px; --snow-duration: 19s; --snow-delay: -16s; --snow-drift: -18px"></span>
     </div>
 
     <script>
