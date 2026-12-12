@@ -21,6 +21,8 @@ const formularioVacio = {
     badge: '',
 }
 
+const PRODUCTOS_POR_PAGINA = 8
+
 function urlImagen(imagenUrl) {
     return imagenUrl.startsWith('http') ? imagenUrl : `${API_URL}${imagenUrl}`
 }
@@ -31,6 +33,7 @@ function Admin() {
     const navigate = useNavigate()
     const campoImagen = useRef(null)
     const [productos, setProductos] = useState([])
+    const [pagina, setPagina] = useState(1)
     const [formulario, setFormulario] = useState(formularioVacio)
     const [imagenes, setImagenes] = useState([])
     const [imagenesOrdenadas, setImagenesOrdenadas] = useState([])
@@ -40,6 +43,17 @@ function Admin() {
     const [guardando, setGuardando] = useState(false)
     const [error, setError] = useState('')
     const [mensaje, setMensaje] = useState('')
+    const totalPaginas = Math.ceil(productos.length / PRODUCTOS_POR_PAGINA)
+    const paginaActual = Math.min(pagina, Math.max(totalPaginas, 1))
+    const primeraPagina = Math.max(1, Math.min(paginaActual - 2, totalPaginas - 4))
+    const paginasVisibles = Array.from(
+        {length: Math.min(totalPaginas, 5)},
+        (_, indice) => primeraPagina + indice,
+    )
+    const productosPaginados = productos.slice(
+        (paginaActual - 1) * PRODUCTOS_POR_PAGINA,
+        paginaActual * PRODUCTOS_POR_PAGINA,
+    )
 
     useEffect(() => {
         async function cargarProductos() {
@@ -124,6 +138,7 @@ function Admin() {
                 setProductos((actuales) => [nuevo, ...actuales])
                 setMensaje('Producto agregado a la tienda.')
             }
+            setPagina(1)
             limpiarFormulario()
         } catch (err) {
             setError(err.message)
@@ -361,7 +376,7 @@ function Admin() {
                         <p className="store-admin__empty">Todavía no hay productos en la tienda.</p>
                     ) : (
                         <div className="store-admin__products">
-                            {productos.map((producto) => (
+                            {productosPaginados.map((producto) => (
                                 <article className="store-admin__product" key={producto.id}>
                                     <img src={urlImagen(producto.imagenUrl)} alt={producto.nombre} />
                                     <div className="store-admin__product-info">
@@ -390,6 +405,41 @@ function Admin() {
                                 </article>
                             ))}
                         </div>
+                    )}
+                    {!cargando && totalPaginas > 1 && (
+                        <nav className="store-admin__pagination" aria-label="Páginas de productos">
+                            {paginaActual > 1 && (
+                                <button
+                                    type="button"
+                                    className="store-admin__page-button"
+                                    onClick={() => setPagina(paginaActual - 1)}
+                                    aria-label="Página anterior"
+                                >
+                                    ‹
+                                </button>
+                            )}
+                            {paginasVisibles.map((numero) => (
+                                <button
+                                    type="button"
+                                    className={`store-admin__page-button${numero === paginaActual ? ' is-active' : ''}`}
+                                    key={numero}
+                                    onClick={() => setPagina(numero)}
+                                    aria-current={numero === paginaActual ? 'page' : undefined}
+                                >
+                                    {numero}
+                                </button>
+                            ))}
+                            {paginaActual < totalPaginas && (
+                                <button
+                                    type="button"
+                                    className="store-admin__page-button"
+                                    onClick={() => setPagina(paginaActual + 1)}
+                                    aria-label="Página siguiente"
+                                >
+                                    ›
+                                </button>
+                            )}
+                        </nav>
                     )}
                 </section>
             </div>

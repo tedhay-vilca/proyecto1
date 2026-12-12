@@ -262,7 +262,30 @@
 
             .products-grid {
                 display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-                gap: 25px; padding: 15px var(--container-padding) 40px;
+                gap: 25px; padding: 15px var(--container-padding) 40px; scroll-margin-top: 110px;
+            }
+            .product-pagination {
+                display: flex; justify-content: center; margin: 0 auto 15px;
+            }
+            .product-pagination[hidden] { display: none; }
+            .product-page-button {
+                min-width: 62px; height: 62px; padding: 0 12px; box-sizing: border-box;
+                border: 1px solid var(--border-color); border-left: 0;
+                background: var(--bg-card); color: var(--text-sec);
+                font: inherit; cursor: pointer; transition: var(--transition);
+            }
+            .product-page-button:first-child {
+                border-left: 1px solid var(--border-color); border-radius: 7px 0 0 7px;
+            }
+            .product-page-button:last-child { border-radius: 0 7px 7px 0; }
+            .product-page-button:hover:not(:disabled) {
+                background: var(--bg-card); color: var(--primary);
+            }
+            .product-page-button.is-active {
+                border-color: var(--primary); background: var(--primary); color: #fff;
+            }
+            @media (max-width: 576px) {
+                .product-page-button { min-width: 42px; height: 44px; }
             }
 
             .product-card {
@@ -910,6 +933,7 @@
       </div>
 
       <div class="products-grid" id="grid"></div>
+      <nav class="product-pagination" id="pagination" aria-label="Páginas de productos"></nav>
     </section>
 
     <section class="testimonials-section" id="testimonios">
@@ -1637,6 +1661,9 @@
       let currentModalProduct = null;
       let selectedSize = null;
       let currentModalSlide = 0;
+      const productsPerPage = 8;
+      let currentPage = 1;
+      let visibleProducts = products;
 
       function optimizeImageUrl(url) {
         return String(url ?? "").replace(
@@ -1646,14 +1673,24 @@
       }
 
       function render(list) {
+        visibleProducts = list;
+        currentPage = 1;
+        renderCurrentPage();
+      }
+
+      function renderCurrentPage() {
         const grid = document.getElementById("grid");
+        const totalPages = Math.ceil(visibleProducts.length / productsPerPage);
+        currentPage = Math.max(1, Math.min(currentPage, totalPages || 1));
         grid.innerHTML = "";
-        if (list.length === 0) {
+        renderPagination(totalPages);
+        if (visibleProducts.length === 0) {
           grid.innerHTML =
             '<p style="grid-column: 1/-1; text-align: center; color: var(--text-sec); font-size: 1.1rem; margin-top: 30px;">No encontramos productos con esa búsqueda :(</p>';
           return;
         }
-        list.forEach((p, index) => {
+        const firstProduct = (currentPage - 1) * productsPerPage;
+        visibleProducts.slice(firstProduct, firstProduct + productsPerPage).forEach((p, index) => {
           let badgeHTML = "";
           if (p.badge === "NUEVO")
             badgeHTML = '<span class="badge new">NUEVO</span>';
@@ -1680,6 +1717,42 @@
                 </div>
             `;
         });
+      }
+
+      function renderPagination(totalPages) {
+        const pagination = document.getElementById("pagination");
+        pagination.innerHTML = "";
+        pagination.hidden = totalPages <= 1;
+        if (pagination.hidden) return;
+
+        const firstPage = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+        const lastPage = Math.min(totalPages, firstPage + 4);
+        const addButton = (label, page, labelForScreenReader, isCurrent = false) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `product-page-button${isCurrent ? " is-active" : ""}`;
+          button.textContent = label;
+          if (labelForScreenReader) button.setAttribute("aria-label", labelForScreenReader);
+          if (isCurrent) button.setAttribute("aria-current", "page");
+          button.addEventListener("click", () => changeCatalogPage(page));
+          pagination.appendChild(button);
+        };
+
+        if (currentPage > 1) {
+            addButton("‹", currentPage - 1, "Página anterior");
+        }
+        for (let page = firstPage; page <= lastPage; page += 1) {
+            addButton(String(page), page, `Página ${page}`, page === currentPage);
+        }
+        if (currentPage < totalPages) {
+            addButton("›", currentPage + 1, "Página siguiente");
+        }
+      }
+
+      function changeCatalogPage(page) {
+        currentPage = page;
+        renderCurrentPage();
+        document.getElementById("grid").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
       function escapeHtml(value) {
