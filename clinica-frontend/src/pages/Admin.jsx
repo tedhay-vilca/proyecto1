@@ -312,16 +312,14 @@ function Admin() {
                                         >
                                             Editar
                                         </button>
-                                        {producto.codigoBase == null && (
-                                            <button
-                                                className="store-admin__delete"
-                                                type="button"
-                                                onClick={() => borrarProducto(producto)}
-                                                aria-label={`Eliminar ${producto.nombre}`}
-                                            >
-                                                Eliminar
-                                            </button>
-                                        )}
+                                        <button
+                                            className="store-admin__delete"
+                                            type="button"
+                                            onClick={() => borrarProducto(producto)}
+                                            aria-label={`Eliminar ${producto.nombre}`}
+                                        >
+                                            Eliminar
+                                        </button>
                                     </div>
                                 </article>
                             ))}

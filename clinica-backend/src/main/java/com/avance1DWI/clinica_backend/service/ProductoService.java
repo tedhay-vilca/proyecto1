@@ -118,10 +118,7 @@ public class ProductoService {
     public void eliminarProducto(Long id) {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
-        if (producto.getCodigoBase() != null) {
-            throw new IllegalArgumentException("Los productos iniciales no se pueden eliminar desde aquí.");
-        }
-        imagenRepository.deleteById(id);
+        if (imagenRepository.existsById(id)) imagenRepository.deleteById(id);
         productoRepository.delete(producto);
     }
 
