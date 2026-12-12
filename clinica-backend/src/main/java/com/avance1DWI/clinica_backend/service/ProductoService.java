@@ -1,8 +1,11 @@
 package com.avance1DWI.clinica_backend.service;
 
 import com.avance1DWI.clinica_backend.dto.ProductoResponse;
+import com.avance1DWI.clinica_backend.dto.ImagenGaleriaReferencia;
 import com.avance1DWI.clinica_backend.entity.Producto;
+import com.avance1DWI.clinica_backend.entity.ProductoGaleriaImagen;
 import com.avance1DWI.clinica_backend.entity.ProductoImagen;
+import com.avance1DWI.clinica_backend.repository.ProductoGaleriaImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
@@ -12,8 +15,11 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
 
@@ -21,6 +27,7 @@ import java.util.Set;
 public class ProductoService {
 
     private static final long MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+    private static final int MAX_IMAGES_PER_PRODUCT = 5;
     private static final Set<String> CATEGORIAS = Set.of("jeans", "polos", "blusas", "vestidos", "overoles");
     private static final Set<String> TALLAS_VALIDAS = Set.of("XS", "S", "M", "L", "XL", "XXL");
     private static final Set<String> TIPOS_IMAGEN = Set.of("image/jpeg", "image/png", "image/webp");
@@ -28,16 +35,38 @@ public class ProductoService {
 
     private final ProductoRepository productoRepository;
     private final ProductoImagenRepository imagenRepository;
+    private final ProductoGaleriaImagenRepository galeriaImagenRepository;
 
-    public ProductoService(ProductoRepository productoRepository, ProductoImagenRepository imagenRepository) {
+    public ProductoService(
+            ProductoRepository productoRepository,
+            ProductoImagenRepository imagenRepository,
+            ProductoGaleriaImagenRepository galeriaImagenRepository
+    ) {
         this.productoRepository = productoRepository;
         this.imagenRepository = imagenRepository;
+        this.galeriaImagenRepository = galeriaImagenRepository;
     }
 
     @Transactional(readOnly = true)
     public List<ProductoResponse> listarProductos() {
-        return productoRepository.findAllOrderByFechaActualizacionDesc().stream()
-                .map(this::toResponse)
+        List<Producto> productos = productoRepository.findAllOrderByFechaActualizacionDesc();
+        if (productos.isEmpty()) {
+            return List.of();
+        }
+
+        List<Long> productoIds = productos.stream().map(Producto::getId).toList();
+        Map<Long, List<String>> imagenesPorProducto = new HashMap<>();
+        galeriaImagenRepository.findReferenciasByProductoIds(productoIds).forEach(imagen -> {
+            Long productoId = imagen.productoId();
+            imagenesPorProducto.computeIfAbsent(productoId, ignored -> new ArrayList<>())
+                    .add(urlGaleria(productoId, imagen.id()));
+        });
+
+        return productos.stream()
+                .map(producto -> toResponse(
+                        producto,
+                        imagenesPorProducto.getOrDefault(producto.getId(), List.of())
+                ))
                 .toList();
     }
 
@@ -49,12 +78,15 @@ public class ProductoService {
             String descripcion,
             String tallas,
             String badge,
-            MultipartFile imagen
+            MultipartFile imagen,
+            List<MultipartFile> imagenes
     ) throws IOException {
         DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge);
-        validarImagen(imagen);
-        byte[] datosImagen = imagen.getBytes();
-        String tipoImagen = imagen.getContentType().toLowerCase(Locale.ROOT);
+        List<MultipartFile> archivos = combinarImagenes(imagen, imagenes);
+        if (archivos.isEmpty()) {
+            throw new IllegalArgumentException("Selecciona al menos una imagen para el producto.");
+        }
+        validarImagenes(archivos);
 
         Producto producto = new Producto(
                 datos.nombre(),
@@ -65,7 +97,8 @@ public class ProductoService {
         );
         producto.setBadge(datos.badge());
         producto = productoRepository.save(producto);
-        imagenRepository.save(new ProductoImagen(producto, datosImagen, tipoImagen));
+        guardarImagenPrincipal(producto, archivos.get(0));
+        guardarImagenesGaleria(producto, archivos.subList(1, archivos.size()));
 
         return toResponse(producto);
     }
@@ -79,19 +112,30 @@ public class ProductoService {
             String descripcion,
             String tallas,
             String badge,
-            MultipartFile imagen
+            MultipartFile imagen,
+            List<MultipartFile> imagenes
     ) throws IOException {
         DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge);
-        byte[] datosImagen = null;
-        String tipoImagen = null;
-        if (imagen != null && !imagen.isEmpty()) {
+        List<MultipartFile> nuevasImagenes = filtrarImagenes(imagenes);
+        validarImagenes(nuevasImagenes);
+        boolean reemplazarImagenPrincipal = imagen != null && !imagen.isEmpty();
+        if (reemplazarImagenPrincipal) {
             validarImagen(imagen);
-            datosImagen = imagen.getBytes();
-            tipoImagen = imagen.getContentType().toLowerCase(Locale.ROOT);
         }
 
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
+        boolean tieneImagenPrincipal = imagenRepository.existsById(id);
+        long imagenesGuardadas = galeriaImagenRepository.countByProducto_Id(id)
+                + (tieneImagenPrincipal ? 1 : 0);
+        long imagenesNuevas = nuevasImagenes.size()
+                + (reemplazarImagenPrincipal && !tieneImagenPrincipal ? 1 : 0);
+        if (imagenesGuardadas + imagenesNuevas > MAX_IMAGES_PER_PRODUCT) {
+            throw new IllegalArgumentException(
+                    "Cada producto puede tener hasta " + MAX_IMAGES_PER_PRODUCT + " fotos guardadas."
+            );
+        }
+
         producto.setNombre(datos.nombre());
         producto.setCategoria(datos.categoria());
         producto.setPrecio(datos.precio());
@@ -99,25 +143,33 @@ public class ProductoService {
         producto.setTallas(datos.tallas());
         producto.setBadge(datos.badge());
 
-        if (datosImagen != null) {
+        if (reemplazarImagenPrincipal) {
             ProductoImagen imagenExistente = imagenRepository.findById(id).orElse(null);
             if (imagenExistente == null) {
-                imagenExistente = new ProductoImagen(producto, datosImagen, tipoImagen);
+                imagenExistente = new ProductoImagen(
+                        producto,
+                        imagen.getBytes(),
+                        imagen.getContentType().toLowerCase(Locale.ROOT)
+                );
+            } else {
+                imagenExistente.setDatos(imagen.getBytes());
+                imagenExistente.setTipoContenido(imagen.getContentType().toLowerCase(Locale.ROOT));
             }
-            imagenExistente.setDatos(datosImagen);
-            imagenExistente.setTipoContenido(tipoImagen);
             imagenRepository.save(imagenExistente);
             producto.setImagenUrl(null);
             producto.setImagenesUrls(null);
         }
 
-        return toResponse(productoRepository.save(producto));
+        producto = productoRepository.save(producto);
+        guardarImagenesGaleria(producto, nuevasImagenes);
+        return toResponse(producto);
     }
 
     @Transactional
     public void eliminarProducto(Long id) {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
+        galeriaImagenRepository.deleteByProducto_Id(id);
         if (imagenRepository.existsById(id)) imagenRepository.deleteById(id);
         productoRepository.delete(producto);
     }
@@ -129,7 +181,23 @@ public class ProductoService {
         return new ImagenProducto(imagen.getDatos(), imagen.getTipoContenido());
     }
 
+    @Transactional(readOnly = true)
+    public ImagenProducto obtenerImagenGaleria(Long productoId, Long imagenId) {
+        ProductoGaleriaImagen imagen = galeriaImagenRepository.findByIdAndProducto_Id(imagenId, productoId)
+                .orElseThrow(() -> new NoSuchElementException("No se encontró la imagen."));
+        return new ImagenProducto(imagen.getDatos(), imagen.getTipoContenido());
+    }
+
     private ProductoResponse toResponse(Producto producto) {
+        List<String> imagenesGaleria = galeriaImagenRepository
+                .findReferenciasByProductoIds(List.of(producto.getId()))
+                .stream()
+                .map(this::urlGaleria)
+                .toList();
+        return toResponse(producto, imagenesGaleria);
+    }
+
+    private ProductoResponse toResponse(Producto producto, List<String> imagenesGaleria) {
         List<String> tallas = Arrays.stream(producto.getTallas().split(","))
                 .map(String::trim)
                 .filter(talla -> !talla.isEmpty())
@@ -138,12 +206,15 @@ public class ProductoService {
         if (imagenUrl == null || imagenUrl.isBlank()) {
             imagenUrl = "/api/productos/" + producto.getId() + "/imagen";
         }
-        List<String> imagenes = producto.getImagenesUrls() == null || producto.getImagenesUrls().isBlank()
-                ? List.of(imagenUrl)
-                : Arrays.stream(producto.getImagenesUrls().split("\\R"))
-                        .map(String::trim)
-                        .filter(url -> !url.isEmpty())
-                        .toList();
+        List<String> imagenes = new ArrayList<>(
+                producto.getImagenesUrls() == null || producto.getImagenesUrls().isBlank()
+                        ? List.of(imagenUrl)
+                        : Arrays.stream(producto.getImagenesUrls().split("\\R"))
+                                .map(String::trim)
+                                .filter(url -> !url.isEmpty())
+                                .toList()
+        );
+        imagenes.addAll(imagenesGaleria);
         return new ProductoResponse(
                 producto.getId(),
                 producto.getCodigoBase(),
@@ -157,6 +228,60 @@ public class ProductoService {
                 imagenes,
                 producto.getFechaActualizacion()
         );
+    }
+
+    private List<MultipartFile> combinarImagenes(MultipartFile imagen, List<MultipartFile> imagenes) {
+        List<MultipartFile> archivos = new ArrayList<>();
+        if (imagen != null && !imagen.isEmpty()) {
+            archivos.add(imagen);
+        }
+        archivos.addAll(filtrarImagenes(imagenes));
+        return archivos;
+    }
+
+    private List<MultipartFile> filtrarImagenes(List<MultipartFile> imagenes) {
+        return imagenes == null
+                ? List.of()
+                : imagenes.stream()
+                        .filter(imagen -> imagen != null && !imagen.isEmpty())
+                        .toList();
+    }
+
+    private void validarImagenes(List<MultipartFile> imagenes) {
+        if (imagenes.size() > MAX_IMAGES_PER_PRODUCT) {
+            throw new IllegalArgumentException(
+                    "Cada producto puede tener hasta " + MAX_IMAGES_PER_PRODUCT + " fotos guardadas."
+            );
+        }
+        for (MultipartFile imagen : imagenes) {
+            validarImagen(imagen);
+        }
+    }
+
+    private void guardarImagenPrincipal(Producto producto, MultipartFile imagen) throws IOException {
+        imagenRepository.save(new ProductoImagen(
+                producto,
+                imagen.getBytes(),
+                imagen.getContentType().toLowerCase(Locale.ROOT)
+        ));
+    }
+
+    private void guardarImagenesGaleria(Producto producto, List<MultipartFile> imagenes) throws IOException {
+        for (MultipartFile imagen : imagenes) {
+            galeriaImagenRepository.save(new ProductoGaleriaImagen(
+                    producto,
+                    imagen.getBytes(),
+                    imagen.getContentType().toLowerCase(Locale.ROOT)
+            ));
+        }
+    }
+
+    private String urlGaleria(Long productoId, Long imagenId) {
+        return "/api/productos/" + productoId + "/imagenes/" + imagenId;
+    }
+
+    private String urlGaleria(ImagenGaleriaReferencia imagen) {
+        return urlGaleria(imagen.productoId(), imagen.id());
     }
 
     private DatosProducto validarDatos(

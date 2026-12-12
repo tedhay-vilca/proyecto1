@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @RestController
@@ -29,11 +30,12 @@ public class AdminProductoController {
             @RequestParam String descripcion,
             @RequestParam String tallas,
             @RequestParam(required = false) String badge,
-            @RequestParam("imagen") MultipartFile imagen
+            @RequestParam(value = "imagen", required = false) MultipartFile imagen,
+            @RequestParam(value = "imagenes", required = false) List<MultipartFile> imagenes
     ) {
         try {
             ProductoResponse producto = productoService.crearProducto(
-                    nombre, categoria, precio, descripcion, tallas, badge, imagen
+                    nombre, categoria, precio, descripcion, tallas, badge, imagen, imagenes
             );
             return ResponseEntity.status(HttpStatus.CREATED).body(producto);
         } catch (IllegalArgumentException e) {
@@ -52,11 +54,12 @@ public class AdminProductoController {
             @RequestParam String descripcion,
             @RequestParam String tallas,
             @RequestParam(required = false) String badge,
-            @RequestParam(value = "imagen", required = false) MultipartFile imagen
+            @RequestParam(value = "imagen", required = false) MultipartFile imagen,
+            @RequestParam(value = "imagenes", required = false) List<MultipartFile> imagenes
     ) {
         try {
             ProductoResponse producto = productoService.actualizarProducto(
-                    id, nombre, categoria, precio, descripcion, tallas, badge, imagen
+                    id, nombre, categoria, precio, descripcion, tallas, badge, imagen, imagenes
             );
             return ResponseEntity.ok(producto);
         } catch (IllegalArgumentException e) {

@@ -32,7 +32,7 @@ function Admin() {
     const campoImagen = useRef(null)
     const [productos, setProductos] = useState([])
     const [formulario, setFormulario] = useState(formularioVacio)
-    const [imagen, setImagen] = useState(null)
+    const [imagenes, setImagenes] = useState([])
     const [productoEditando, setProductoEditando] = useState(null)
     const [cargando, setCargando] = useState(true)
     const [guardando, setGuardando] = useState(false)
@@ -59,7 +59,7 @@ function Admin() {
 
     function limpiarFormulario() {
         setFormulario(formularioVacio)
-        setImagen(null)
+        setImagenes([])
         setProductoEditando(null)
         if (campoImagen.current) campoImagen.current.value = ''
     }
@@ -74,7 +74,7 @@ function Admin() {
             tallas: producto.tallas.join(', '),
             badge: producto.badge || '',
         })
-        setImagen(null)
+        setImagenes([])
         setError('')
         setMensaje('')
         if (campoImagen.current) campoImagen.current.value = ''
@@ -86,15 +86,15 @@ function Admin() {
         setError('')
         setMensaje('')
 
-        if (!productoEditando && !imagen) {
-            setError('Selecciona una foto para el producto.')
+        if (!productoEditando && imagenes.length === 0) {
+            setError('Selecciona al menos una foto para el producto.')
             return
         }
 
         setGuardando(true)
         const datos = new FormData()
         Object.entries(formulario).forEach(([campo, valor]) => datos.append(campo, valor))
-        if (imagen) datos.append('imagen', imagen)
+        imagenes.forEach((imagen) => datos.append('imagenes', imagen))
 
         try {
             if (productoEditando) {
@@ -236,26 +236,41 @@ function Admin() {
 
                         {productoEditando && (
                             <div className="store-admin__image-preview">
-                                <img src={urlImagen(productoEditando.imagenUrl)} alt="" />
-                                <span>Foto actual</span>
+                                {(productoEditando.imagenes?.length
+                                    ? productoEditando.imagenes
+                                    : [productoEditando.imagenUrl]
+                                ).map((imagenUrlActual, index) => (
+                                    <img
+                                        key={`${imagenUrlActual}-${index}`}
+                                        src={urlImagen(imagenUrlActual)}
+                                        alt={`Foto actual ${index + 1}`}
+                                    />
+                                ))}
+                                <span>Fotos actuales</span>
                             </div>
                         )}
 
                         <label className="store-admin__full">
-                            {productoEditando ? 'Cambiar foto (opcional)' : 'Foto del producto'}
+                            {productoEditando ? 'Agregar fotos (opcional)' : 'Fotos del producto'}
                             <input
                                 ref={campoImagen}
-                                name="imagen"
+                                name="imagenes"
                                 type="file"
                                 accept="image/jpeg,image/png,image/webp"
+                                multiple
                                 required={!productoEditando}
-                                onChange={(event) => setImagen(event.target.files?.[0] || null)}
+                                onChange={(event) => setImagenes(Array.from(event.target.files || []))}
                             />
                             <small>
                                 {productoEditando
-                                    ? 'Si no eliges otra foto, se conservará la actual.'
-                                    : 'JPG, PNG o WebP. Tamaño máximo: 5 MB.'}
+                                    ? 'Las fotos nuevas se suman a las actuales. Máximo 5 fotos guardadas por producto; 5 MB por foto.'
+                                    : 'Puedes elegir hasta 5 fotos. JPG, PNG o WebP; máximo 5 MB por foto.'}
                             </small>
+                            {imagenes.length > 0 && (
+                                <small>
+                                    Seleccionaste {imagenes.length} {imagenes.length === 1 ? 'foto' : 'fotos'}.
+                                </small>
+                            )}
                         </label>
 
                         {error && <p className="store-admin__message store-admin__message--error" role="alert">{error}</p>}

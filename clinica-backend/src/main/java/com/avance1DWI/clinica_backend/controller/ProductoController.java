@@ -37,4 +37,20 @@ public class ProductoController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @GetMapping("/{id}/imagenes/{imagenId}")
+    public ResponseEntity<byte[]> obtenerImagenGaleria(
+            @PathVariable Long id,
+            @PathVariable Long imagenId
+    ) {
+        try {
+            ProductoService.ImagenProducto imagen = productoService.obtenerImagenGaleria(id, imagenId);
+            return ResponseEntity.ok()
+                    .cacheControl(CacheControl.noCache())
+                    .contentType(MediaType.parseMediaType(imagen.tipoContenido()))
+                    .body(imagen.datos());
+        } catch (NoSuchElementException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }
