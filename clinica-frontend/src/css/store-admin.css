@@ -52,6 +52,25 @@
     font-size: 0.92rem;
 }
 
+.store-admin__theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid rgba(241, 216, 142, 0.7);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.store-admin__theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
 .store-admin__secondary,
 .store-admin__delete {
     padding: 10px 14px;
@@ -481,6 +500,8 @@
     .store-admin__header-actions {
         width: 100%;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
     .store-admin__content {
@@ -527,4 +548,127 @@
         height: 42px;
         padding: 0 6px;
     }
+}
+
+.store-admin[data-theme="dark"] {
+    color-scheme: dark;
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(169, 54, 70, 0.13), transparent 26rem),
+        radial-gradient(ellipse at 92% 18%, rgba(63, 130, 99, 0.13), transparent 30rem),
+        #101916;
+    color: #e7eee9;
+}
+
+.store-admin[data-theme="dark"] .store-admin__intro h1,
+.store-admin[data-theme="dark"] .store-admin__form-card h2,
+.store-admin[data-theme="dark"] .store-admin__list h2 {
+    color: #e5efd9;
+}
+
+.store-admin[data-theme="dark"] .store-admin__intro p:last-child,
+.store-admin[data-theme="dark"] .store-admin__list-heading p,
+.store-admin[data-theme="dark"] .store-admin__form small,
+.store-admin[data-theme="dark"] .store-admin__extra-details > p,
+.store-admin[data-theme="dark"] .store-admin__product-info small {
+    color: #aab8af;
+}
+
+.store-admin[data-theme="dark"] .store-admin__form-card,
+.store-admin[data-theme="dark"] .store-admin__list {
+    border-color: #394a40;
+    background: rgba(26, 38, 32, 0.97);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.store-admin[data-theme="dark"] .store-admin__form label {
+    color: #d6e0d9;
+}
+
+.store-admin[data-theme="dark"] .store-admin__form input,
+.store-admin[data-theme="dark"] .store-admin__form select,
+.store-admin[data-theme="dark"] .store-admin__form textarea,
+.store-admin[data-theme="dark"] .store-admin__list-search input {
+    border-color: #46564c;
+    background: #111b16;
+    color: #eef4ef;
+}
+
+.store-admin[data-theme="dark"] .store-admin__form input::placeholder,
+.store-admin[data-theme="dark"] .store-admin__form textarea::placeholder,
+.store-admin[data-theme="dark"] .store-admin__list-search input::placeholder {
+    color: #98a89d;
+}
+
+.store-admin[data-theme="dark"] .store-admin__form input:focus,
+.store-admin[data-theme="dark"] .store-admin__form select:focus,
+.store-admin[data-theme="dark"] .store-admin__form textarea:focus,
+.store-admin[data-theme="dark"] .store-admin__list-search input:focus {
+    border-color: #8bc6a5;
+    outline-color: rgba(139, 198, 165, 0.2);
+}
+
+.store-admin[data-theme="dark"] .store-admin__extra-details {
+    border-color: #394a40;
+    background: #202f28;
+}
+
+.store-admin[data-theme="dark"] .store-admin__extra-details summary {
+    color: #e5efd9;
+}
+
+.store-admin[data-theme="dark"] .store-admin__image-item {
+    border-color: #405248;
+    background: #202f28;
+    color: #b8c5bc;
+}
+
+.store-admin[data-theme="dark"] .store-admin__empty {
+    background: #202f28;
+    color: #b8c5bc;
+}
+
+.store-admin[data-theme="dark"] .store-admin__page-button {
+    border-color: #46564c;
+    background: #1a2620;
+    color: #d6e0d9;
+}
+
+.store-admin[data-theme="dark"] .store-admin__page-button:hover:not(:disabled) {
+    background: #293a31;
+}
+
+.store-admin[data-theme="dark"] .store-admin__page-button.is-active {
+    border-color: var(--holiday-green);
+    background: var(--holiday-green);
+    color: #10251a;
+}
+
+.store-admin[data-theme="dark"] .store-admin__product {
+    border-color: #394a40;
+    background: #1a2620;
+}
+
+.store-admin[data-theme="dark"] .store-admin__product img {
+    background: #26352d;
+}
+
+.store-admin[data-theme="dark"] .store-admin__product-info span {
+    color: #8bc6a5;
+}
+
+.store-admin[data-theme="dark"] .store-admin__product-info h3 {
+    color: #e5efd9;
+}
+
+.store-admin[data-theme="dark"] .store-admin__secondary,
+.store-admin[data-theme="dark"] .store-admin__delete {
+    border-color: #526357;
+    background: #26352d;
+    color: #e7eee9;
+}
+
+.store-admin[data-theme="dark"] .store-admin__header-actions .store-admin__secondary {
+    border-color: rgba(241, 216, 142, 0.7);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
 }

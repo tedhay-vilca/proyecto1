@@ -2,13 +2,16 @@ import {useState} from 'react'
 import {Link, useNavigate} from 'react-router-dom'
 import {login} from '../api'
 import {guardarSesion} from '../auth'
+import StoreSnowfall from '../components/StoreSnowfall'
 import '../css/store-login.css'
+import {useStoreTheme} from '../useStoreTheme'
 
 function Login() {
     const [correo, setCorreo] = useState('')
     const [password, setPassword] = useState('')
     const [mostrarPassword, setMostrarPassword] = useState(false)
     const [error, setError] = useState('')
+    const {darkMode, toggleDarkMode} = useStoreTheme()
     const navigate = useNavigate()
 
     async function manejarLogin(e) {
@@ -31,7 +34,8 @@ function Login() {
     }
 
     return (
-        <div className="store-login">
+        <div className="store-login" data-theme={darkMode ? 'dark' : 'light'}>
+            <StoreSnowfall/>
             <section className="store-login__brand">
                 <Link className="store-login__logo" to="/">Tóxica como tú</Link>
                 <h1>Tu tienda, a tu manera.</h1>
@@ -40,6 +44,16 @@ function Login() {
             </section>
 
             <div className="store-login__content">
+                <button
+                    className="store-login__theme-toggle"
+                    type="button"
+                    onClick={toggleDarkMode}
+                    aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
+                    aria-pressed={darkMode}
+                >
+                    <span aria-hidden="true">{darkMode ? '☀️' : '🌙'}</span>
+                    {darkMode ? 'Modo claro' : 'Modo oscuro'}
+                </button>
                 <div className="store-login__card">
                     <h2>Iniciar sesión</h2>
                     <p className="store-login__subtitle">Acceso solo para el administrador</p>

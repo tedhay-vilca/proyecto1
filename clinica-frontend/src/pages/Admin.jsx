@@ -2,7 +2,9 @@ import {useEffect, useRef, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {API_URL, actualizarProducto, crearProducto, eliminarProducto, obtenerProductos, ordenarImagenes} from '../api'
 import {cerrarSesion, obtenerSesion} from '../auth'
+import StoreSnowfall from '../components/StoreSnowfall'
 import '../css/store-admin.css'
+import {useStoreTheme} from '../useStoreTheme'
 
 const categorias = [
     {value: 'jeans', label: 'Jeans maternos'},
@@ -45,6 +47,7 @@ function Admin() {
     const sesion = obtenerSesion()
     const token = sesion?.token
     const navigate = useNavigate()
+    const {darkMode, toggleDarkMode} = useStoreTheme()
     const campoImagen = useRef(null)
     const [productos, setProductos] = useState([])
     const [pagina, setPagina] = useState(1)
@@ -217,11 +220,22 @@ function Admin() {
     }
 
     return (
-        <main className="store-admin">
+        <main className="store-admin" data-theme={darkMode ? 'dark' : 'light'}>
+            <StoreSnowfall/>
             <header className="store-admin__header">
                 <a className="store-admin__logo" href="/">Tóxica como tú</a>
                 <div className="store-admin__header-actions">
                     <span>Hola, Karen</span>
+                    <button
+                        className="store-admin__theme-toggle"
+                        type="button"
+                        onClick={toggleDarkMode}
+                        aria-label={darkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
+                        aria-pressed={darkMode}
+                    >
+                        <span aria-hidden="true">{darkMode ? '☀️' : '🌙'}</span>
+                        {darkMode ? 'Modo claro' : 'Modo oscuro'}
+                    </button>
                     <button className="store-admin__secondary" type="button" onClick={salir}>
                         Cerrar sesión
                     </button>
