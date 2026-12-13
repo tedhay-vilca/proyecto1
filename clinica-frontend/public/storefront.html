@@ -455,24 +455,9 @@
             #m-price { color: var(--primary); font-size: 1.8rem; font-weight: 700; margin-bottom: 18px; }
             #m-desc { margin-bottom: 25px; color: var(--text-sec); font-size: 1rem; line-height: 1.6; }
             .modal-product-details { display: grid; gap: 7px; margin: -8px 0 18px; }
-            .modal-product-details[hidden],
-            .modal-size-chart[hidden] { display: none; }
+            .modal-product-details[hidden] { display: none; }
             .modal-product-fact { display: flex; gap: 6px; color: var(--text-sec); font-size: 0.9rem; line-height: 1.45; }
             .modal-product-fact strong { color: var(--text-main); }
-            .modal-info-card {
-                margin-bottom: 12px; padding: 14px 16px; border: 1px solid var(--border-color);
-                border-radius: 14px; background: var(--bg-body);
-            }
-            .modal-info-card h4 { margin: 0; color: var(--text-main); font-size: 0.95rem; }
-            .modal-info-card p { margin: 8px 0 0; color: var(--text-sec); font-size: 0.88rem; line-height: 1.55; }
-            .modal-size-guide summary { color: var(--text-main); font-weight: 700; cursor: pointer; }
-            .modal-size-guide[open] summary { margin-bottom: 8px; }
-            .modal-size-chart { margin-top: 10px; color: var(--text-main); font-size: 0.9rem; }
-            .modal-size-chart p { white-space: pre-line; }
-            .modal-info-link { display: inline-flex; margin-top: 10px; color: var(--primary); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
-            .modal-info-link:hover { text-decoration: underline; }
-            .modal-opinion { padding: 9px 0; border-top: 1px solid var(--border-color); }
-            .modal-opinion:first-child { margin-top: 8px; }
 
             .sizes-label { display: block; font-weight: 600; margin-bottom: 12px; color: var(--text-main); font-size: 0.95rem; }
             .sizes { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
@@ -1118,17 +1103,6 @@
           <div class="modal-product-details" id="m-product-details" hidden></div>
         </div>
 
-        <details class="modal-info-card modal-size-guide" id="m-size-guide">
-          <summary>Guía de tallas</summary>
-          <p>Mide tu busto, el contorno de tu pancita por la parte más amplia y tus caderas. Compara tus medidas con una prenda similar que te quede cómoda.</p>
-          <div class="modal-size-chart" id="m-size-chart" hidden>
-            <strong>Medidas de esta prenda</strong>
-            <p id="m-size-chart-values"></p>
-          </div>
-          <p>Las medidas cambian según el modelo. Si aún no aparece una tabla para esta prenda, consúltanos antes de elegir.</p>
-          <a class="modal-info-link" id="m-size-help" href="#" target="_blank" rel="noopener noreferrer">Consultar mi talla por WhatsApp</a>
-        </details>
-
         <div class="sizes-container">
           <span class="sizes-label">Selecciona tu talla:</span>
           <div class="sizes">
@@ -1147,18 +1121,6 @@
         >
           <i class="fas fa-shopping-bag"></i> Selecciona una talla
         </button>
-
-        <section class="modal-info-card">
-          <h4>Opiniones de clientas</h4>
-          <div id="m-opinions"></div>
-          <a class="modal-info-link" id="m-opinion-help" href="#" target="_blank" rel="noopener noreferrer">Enviar una opinión por WhatsApp</a>
-        </section>
-
-        <section class="modal-info-card">
-          <h4>Entrega y pagos</h4>
-          <p>Hacemos envíos en la Estación Grau y aceptamos BCP, Yape y Plin. Escríbenos para consultar cambios o coordinar tu pedido.</p>
-          <a class="modal-info-link" id="m-delivery-help" href="#" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
-        </section>
       </div>
     </div>
 
@@ -1934,37 +1896,6 @@
           details.appendChild(fact);
         });
         details.hidden = facts.length === 0;
-
-        const sizeChart = document.getElementById("m-size-chart");
-        const sizeGuide = String(currentModalProduct.guiaTallas || "").trim();
-        document.getElementById("m-size-chart-values").textContent = sizeGuide;
-        sizeChart.hidden = !sizeGuide;
-
-        const opinionsContainer = document.getElementById("m-opinions");
-        opinionsContainer.replaceChildren();
-        const opinions = currentModalProduct.opinions || [];
-        if (opinions.length === 0) {
-          const noOpinions = document.createElement("p");
-          noOpinions.textContent = "Aún no hay opiniones publicadas para esta prenda.";
-          opinionsContainer.appendChild(noOpinions);
-        } else {
-          opinions.forEach((opinion) => {
-            const review = document.createElement("p");
-            review.className = "modal-opinion";
-            review.textContent = opinion;
-            opinionsContainer.appendChild(review);
-          });
-        }
-
-        document.getElementById("m-size-help").href = whatsappUrl(
-          `Hola, quisiera ayuda para elegir la talla de ${currentModalProduct.name}.`
-        );
-        document.getElementById("m-opinion-help").href = whatsappUrl(
-          `Hola, quiero compartir mi opinión sobre ${currentModalProduct.name}.`
-        );
-        document.getElementById("m-delivery-help").href = whatsappUrl(
-          `Hola, quiero consultar el envío o los cambios de ${currentModalProduct.name}.`
-        );
       }
 
       function openModal(id) {
@@ -1980,7 +1911,6 @@
         document.getElementById("m-cat-label").innerText =
           currentModalProduct.cat;
         renderProductDetails();
-        document.getElementById("m-size-guide").open = false;
 
         currentModalSlide = 0;
         const track = document.getElementById("m-slider-track");
@@ -2374,8 +2304,6 @@
             cuidados: product.cuidados || "",
             colores: product.colores || "",
             occasions: product.ocasiones || [],
-            guiaTallas: product.guiaTallas || "",
-            opinions: product.opiniones || [],
             fechaActualizacion: product.fechaActualizacion,
             img: imageUrl(product.imagenUrl),
             images: (product.imagenes?.length ? product.imagenes : [product.imagenUrl]).map(imageUrl),
@@ -2402,10 +2330,6 @@
                 occasions: savedProduct.occasions?.length
                   ? savedProduct.occasions
                   : product.occasions || [],
-                guiaTallas: savedProduct.guiaTallas || product.guiaTallas || "",
-                opinions: savedProduct.opinions?.length
-                  ? savedProduct.opinions
-                  : product.opinions || [],
               };
             });
           const addedProducts = mappedProducts.filter((product) => product.codigoBase == null);
