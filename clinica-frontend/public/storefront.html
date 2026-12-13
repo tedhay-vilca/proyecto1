@@ -686,22 +686,36 @@
             }
             .store-snowfall span {
                 position: absolute;
-                top: -10px;
+                top: -8vh;
                 left: var(--snow-left);
                 width: var(--snow-size);
                 aspect-ratio: 1;
                 border-radius: 50%;
-                background: rgba(255,255,255,0.94);
-                box-shadow: 0 0 5px rgba(210,230,255,0.75);
+                background: radial-gradient(circle at 35% 30%, #fff 0 18%, rgba(232,244,255,0.9) 50%, rgba(210,230,255,0.45) 100%);
+                box-shadow: 0 0 8px rgba(210,230,255,0.7);
                 opacity: 0;
                 animation: store-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
-                will-change: transform;
             }
+            .store-snowfall .store-snowfall__crystal {
+                width: auto;
+                aspect-ratio: auto;
+                border-radius: 0;
+                background: none;
+                box-shadow: none;
+                color: rgba(255,255,255,0.9);
+                font-size: var(--snow-size);
+                line-height: 1;
+                text-shadow: 0 0 8px rgba(210,230,255,0.9);
+            }
+            .store-snowfall__crystal::before { content: "❄"; }
             @keyframes store-snow-fall {
-                0% { transform: translate3d(0, -4vh, 0); opacity: 0; }
-                12% { opacity: 0.82; }
-                88% { opacity: 0.78; }
-                100% { transform: translate3d(var(--snow-drift), 105vh, 0); opacity: 0; }
+                0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
+                12% { opacity: var(--snow-opacity, 0.78); }
+                25% { transform: translate3d(14px, 22vh, 0) rotate(55deg); }
+                50% { transform: translate3d(-9px, 51vh, 0) rotate(125deg); opacity: var(--snow-opacity, 0.78); }
+                75% { transform: translate3d(12px, 78vh, 0) rotate(220deg); }
+                88% { opacity: var(--snow-opacity, 0.78); }
+                100% { transform: translate3d(var(--snow-drift), 108vh, 0) rotate(320deg); opacity: 0; }
             }
 
             @media (max-width: 992px) {
@@ -1214,22 +1228,27 @@
     </div>
 
     <div class="store-snowfall" aria-hidden="true">
-      <span style="--snow-left: 4%; --snow-size: 4px; --snow-duration: 18s; --snow-delay: -8s; --snow-drift: 18px"></span>
-      <span style="--snow-left: 9%; --snow-size: 6px; --snow-duration: 25s; --snow-delay: -17s; --snow-drift: -24px"></span>
-      <span style="--snow-left: 15%; --snow-size: 3px; --snow-duration: 16s; --snow-delay: -5s; --snow-drift: 28px"></span>
-      <span style="--snow-left: 21%; --snow-size: 5px; --snow-duration: 22s; --snow-delay: -13s; --snow-drift: -18px"></span>
-      <span style="--snow-left: 27%; --snow-size: 3px; --snow-duration: 19s; --snow-delay: -2s; --snow-drift: 22px"></span>
-      <span style="--snow-left: 33%; --snow-size: 6px; --snow-duration: 27s; --snow-delay: -19s; --snow-drift: -28px"></span>
-      <span style="--snow-left: 39%; --snow-size: 4px; --snow-duration: 17s; --snow-delay: -11s; --snow-drift: 16px"></span>
-      <span style="--snow-left: 45%; --snow-size: 3px; --snow-duration: 23s; --snow-delay: -7s; --snow-drift: -20px"></span>
-      <span style="--snow-left: 51%; --snow-size: 5px; --snow-duration: 18s; --snow-delay: -15s; --snow-drift: 25px"></span>
-      <span style="--snow-left: 57%; --snow-size: 4px; --snow-duration: 26s; --snow-delay: -4s; --snow-drift: -16px"></span>
-      <span style="--snow-left: 63%; --snow-size: 6px; --snow-duration: 20s; --snow-delay: -12s; --snow-drift: 20px"></span>
-      <span style="--snow-left: 69%; --snow-size: 3px; --snow-duration: 24s; --snow-delay: -20s; --snow-drift: -26px"></span>
-      <span style="--snow-left: 75%; --snow-size: 5px; --snow-duration: 16s; --snow-delay: -9s; --snow-drift: 18px"></span>
-      <span style="--snow-left: 81%; --snow-size: 4px; --snow-duration: 28s; --snow-delay: -14s; --snow-drift: -22px"></span>
-      <span style="--snow-left: 87%; --snow-size: 3px; --snow-duration: 21s; --snow-delay: -6s; --snow-drift: 24px"></span>
-      <span style="--snow-left: 93%; --snow-size: 6px; --snow-duration: 19s; --snow-delay: -16s; --snow-drift: -18px"></span>
+      <span style="--snow-left: 3%; --snow-size: 4px; --snow-duration: 19s; --snow-delay: -8s; --snow-drift: 18px; --snow-opacity: 0.72"></span>
+      <span class="store-snowfall__crystal" style="--snow-left: 8%; --snow-size: 13px; --snow-duration: 27s; --snow-delay: -17s; --snow-drift: -24px; --snow-opacity: 0.62"></span>
+      <span style="--snow-left: 12%; --snow-size: 3px; --snow-duration: 16s; --snow-delay: -5s; --snow-drift: 28px; --snow-opacity: 0.9"></span>
+      <span style="--snow-left: 17%; --snow-size: 6px; --snow-duration: 23s; --snow-delay: -13s; --snow-drift: -18px; --snow-opacity: 0.78"></span>
+      <span class="store-snowfall__crystal" style="--snow-left: 22%; --snow-size: 10px; --snow-duration: 21s; --snow-delay: -2s; --snow-drift: 22px; --snow-opacity: 0.65"></span>
+      <span style="--snow-left: 27%; --snow-size: 4px; --snow-duration: 29s; --snow-delay: -19s; --snow-drift: -28px; --snow-opacity: 0.72"></span>
+      <span style="--snow-left: 31%; --snow-size: 3px; --snow-duration: 18s; --snow-delay: -11s; --snow-drift: 16px; --snow-opacity: 0.88"></span>
+      <span class="store-snowfall__crystal" style="--snow-left: 36%; --snow-size: 15px; --snow-duration: 26s; --snow-delay: -7s; --snow-drift: -20px; --snow-opacity: 0.58"></span>
+      <span style="--snow-left: 41%; --snow-size: 5px; --snow-duration: 20s; --snow-delay: -15s; --snow-drift: 25px; --snow-opacity: 0.8"></span>
+      <span style="--snow-left: 45%; --snow-size: 3px; --snow-duration: 28s; --snow-delay: -4s; --snow-drift: -16px; --snow-opacity: 0.9"></span>
+      <span class="store-snowfall__crystal" style="--snow-left: 50%; --snow-size: 12px; --snow-duration: 24s; --snow-delay: -12s; --snow-drift: 20px; --snow-opacity: 0.65"></span>
+      <span style="--snow-left: 54%; --snow-size: 6px; --snow-duration: 19s; --snow-delay: -20s; --snow-drift: -26px; --snow-opacity: 0.78"></span>
+      <span style="--snow-left: 59%; --snow-size: 3px; --snow-duration: 25s; --snow-delay: -9s; --snow-drift: 18px; --snow-opacity: 0.9"></span>
+      <span class="store-snowfall__crystal" style="--snow-left: 64%; --snow-size: 14px; --snow-duration: 30s; --snow-delay: -14s; --snow-drift: -22px; --snow-opacity: 0.58"></span>
+      <span style="--snow-left: 68%; --snow-size: 5px; --snow-duration: 17s; --snow-delay: -6s; --snow-drift: 24px; --snow-opacity: 0.82"></span>
+      <span style="--snow-left: 73%; --snow-size: 4px; --snow-duration: 22s; --snow-delay: -16s; --snow-drift: -18px; --snow-opacity: 0.76"></span>
+      <span class="store-snowfall__crystal" style="--snow-left: 78%; --snow-size: 11px; --snow-duration: 28s; --snow-delay: -10s; --snow-drift: 20px; --snow-opacity: 0.62"></span>
+      <span style="--snow-left: 82%; --snow-size: 3px; --snow-duration: 18s; --snow-delay: -3s; --snow-drift: -23px; --snow-opacity: 0.9"></span>
+      <span style="--snow-left: 87%; --snow-size: 6px; --snow-duration: 24s; --snow-delay: -18s; --snow-drift: 16px; --snow-opacity: 0.78"></span>
+      <span class="store-snowfall__crystal" style="--snow-left: 92%; --snow-size: 13px; --snow-duration: 27s; --snow-delay: -5s; --snow-drift: -19px; --snow-opacity: 0.6"></span>
+      <span style="--snow-left: 97%; --snow-size: 4px; --snow-duration: 20s; --snow-delay: -12s; --snow-drift: 25px; --snow-opacity: 0.8"></span>
     </div>
 
     <script>
