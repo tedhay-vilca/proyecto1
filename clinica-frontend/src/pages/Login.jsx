@@ -37,6 +37,15 @@ function Login() {
         <div className="store-login" data-theme={darkMode ? 'dark' : 'light'}>
             <StoreSnowfall/>
             <section className="store-login__brand">
+                <svg className="store-login__tree" viewBox="0 0 120 160" aria-hidden="true">
+                    <path d="M60 8 65 20 78 21 68 29 71 42 60 35 49 42 52 29 42 21 55 20Z" fill="#f1d88e"/>
+                    <path d="m60 31-20 29h14L34 83h18L27 112h66L68 83h18L66 60h14Z" fill="#28744d" stroke="#8bb79a" strokeWidth="2"/>
+                    <path d="M52 112h16v29H52z" fill="#8b583a"/>
+                    <circle cx="49" cy="68" r="4" fill="#e56d78"/>
+                    <circle cx="70" cy="82" r="4" fill="#f1d88e"/>
+                    <circle cx="45" cy="98" r="4" fill="#f5eee0"/>
+                    <circle cx="76" cy="105" r="4" fill="#e56d78"/>
+                </svg>
                 <Link className="store-login__logo" to="/">Tóxica como tú</Link>
                 <h1>Tu tienda, a tu manera.</h1>
                 <p>Ingresa para agregar y administrar los productos de tu catálogo.</p>

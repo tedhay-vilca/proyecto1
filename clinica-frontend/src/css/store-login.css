@@ -34,7 +34,21 @@
     content: "";
 }
 
+.store-login__tree {
+    position: absolute;
+    right: clamp(24px, 7vw, 80px);
+    bottom: 24px;
+    z-index: 0;
+    width: clamp(92px, 13vw, 150px);
+    height: auto;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22));
+    opacity: 0.82;
+    pointer-events: none;
+}
+
 .store-login__logo {
+    position: relative;
+    z-index: 1;
     margin-bottom: 48px;
     color: #f1d88e;
     font-family: "Brush Script MT", cursive;
@@ -44,6 +58,8 @@
 }
 
 .store-login__brand h1 {
+    position: relative;
+    z-index: 1;
     margin: 0 0 14px;
     color: #fff;
     font-family: inherit;
@@ -52,12 +68,16 @@
 }
 
 .store-login__brand p {
+    position: relative;
+    z-index: 1;
     max-width: 420px;
     color: #d7d9e3;
     line-height: 1.7;
 }
 
 .store-login__back {
+    position: relative;
+    z-index: 1;
     width: fit-content;
     margin-top: 38px;
     color: #fff;
@@ -274,6 +294,13 @@
     .store-login__brand {
         min-height: 250px;
         padding: 32px 26px;
+    }
+
+    .store-login__tree {
+        right: 12px;
+        bottom: 18px;
+        width: 76px;
+        opacity: 0.45;
     }
 
     .store-login__logo {
