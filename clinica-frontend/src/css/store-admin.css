@@ -6,8 +6,8 @@
     --holiday-gold: #d8b76d;
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at 8% 8%, rgba(169, 54, 70, 0.08), transparent 26rem),
-        radial-gradient(ellipse at 92% 18%, rgba(23, 75, 58, 0.08), transparent 30rem),
+        radial-gradient(ellipse at 8% 8%, rgba(216, 183, 109, 0.12), transparent 26rem),
+        radial-gradient(ellipse at 92% 18%, rgba(23, 75, 58, 0.06), transparent 30rem),
         #f8f7f1;
     color: #2b2d42;
     font-family: "Segoe UI", Arial, sans-serif;
@@ -22,16 +22,10 @@
     gap: 20px;
     padding: 22px clamp(18px, 5vw, 64px) 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    background: linear-gradient(110deg, #0b1b2c, #18334c);
+    background:
+        radial-gradient(ellipse at 86% 0%, rgba(216, 183, 109, 0.18), transparent 22rem),
+        linear-gradient(110deg, #0b1b2c, #18334c);
     color: #fff;
-}
-
-.store-admin__header-garland {
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 36px;
-    opacity: 0.9;
 }
 
 .store-admin__header::after {
@@ -121,14 +115,8 @@
 
 .store-admin__intro {
     padding-left: 20px;
-    border-left: 4px solid var(--holiday-red);
+    border-left: 3px solid var(--holiday-gold);
     margin-bottom: 28px;
-}
-
-.store-admin__garland {
-    width: min(320px, 100%);
-    height: 42px;
-    margin-bottom: 6px;
 }
 
 .store-admin__eyebrow {
@@ -571,7 +559,7 @@
 .store-admin[data-theme="dark"] {
     color-scheme: dark;
     background:
-        radial-gradient(ellipse at 8% 8%, rgba(169, 54, 70, 0.13), transparent 26rem),
+        radial-gradient(ellipse at 8% 8%, rgba(216, 183, 109, 0.09), transparent 26rem),
         radial-gradient(ellipse at 92% 18%, rgba(86, 126, 158, 0.18), transparent 30rem),
         #0b1420;
     color: #e8edf2;

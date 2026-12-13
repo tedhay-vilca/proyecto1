@@ -20,17 +20,8 @@
     padding: 64px clamp(28px, 7vw, 100px);
     color: #fff;
     background:
-        radial-gradient(ellipse at 12% 15%, rgba(201, 164, 91, 0.2), transparent 20rem),
-        linear-gradient(140deg, #091827, #17314a);
-}
-
-.store-login__garland {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    height: 72px;
-    opacity: 0.94;
+        linear-gradient(120deg, rgba(7, 22, 38, 0.94), rgba(13, 39, 58, 0.72)),
+        url("/images/christmas-night-tree.jpg") center / cover no-repeat;
 }
 
 .store-login__brand::after {
@@ -41,18 +32,6 @@
     height: 4px;
     background: linear-gradient(90deg, #a98245, #d8b76d, #f4e8c5, #d8b76d, #a98245);
     content: "";
-}
-
-.store-login__tree {
-    position: absolute;
-    right: clamp(24px, 7vw, 80px);
-    bottom: 24px;
-    z-index: 0;
-    width: clamp(92px, 13vw, 150px);
-    height: auto;
-    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22));
-    opacity: 0.82;
-    pointer-events: none;
 }
 
 .store-login__logo {
@@ -251,8 +230,8 @@
 
 .store-login[data-theme="dark"] .store-login__brand {
     background:
-        radial-gradient(ellipse at 12% 15%, rgba(201, 164, 91, 0.14), transparent 20rem),
-        linear-gradient(140deg, #07111c, #10243a);
+        linear-gradient(120deg, rgba(5, 16, 29, 0.97), rgba(8, 26, 42, 0.84)),
+        url("/images/christmas-night-tree.jpg") center / cover no-repeat;
 }
 
 .store-login[data-theme="dark"] .store-login__card {
@@ -303,17 +282,6 @@
     .store-login__brand {
         min-height: 250px;
         padding: 32px 26px;
-    }
-
-    .store-login__tree {
-        right: 12px;
-        bottom: 18px;
-        width: 76px;
-        opacity: 0.45;
-    }
-
-    .store-login__garland {
-        height: 54px;
     }
 
     .store-login__logo {

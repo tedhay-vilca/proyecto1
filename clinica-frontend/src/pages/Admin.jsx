@@ -2,7 +2,6 @@ import {useEffect, useRef, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {API_URL, actualizarProducto, crearProducto, eliminarProducto, obtenerProductos, ordenarImagenes} from '../api'
 import {cerrarSesion, obtenerSesion} from '../auth'
-import ChristmasGarland from '../components/ChristmasGarland'
 import StoreSnowfall from '../components/StoreSnowfall'
 import '../css/store-admin.css'
 import {useStoreTheme} from '../useStoreTheme'
@@ -224,7 +223,6 @@ function Admin() {
         <main className="store-admin" data-theme={darkMode ? 'dark' : 'light'}>
             <StoreSnowfall/>
             <header className="store-admin__header">
-                <ChristmasGarland className="store-admin__header-garland"/>
                 <a className="store-admin__logo" href="/">Tóxica como tú</a>
                 <div className="store-admin__header-actions">
                     <span>Hola, Karen</span>
@@ -246,7 +244,6 @@ function Admin() {
 
             <div className="store-admin__content">
                 <div className="store-admin__intro">
-                    <ChristmasGarland className="store-admin__garland"/>
                     <p className="store-admin__eyebrow">Administración de la tienda</p>
                     <h1>Panel de productos</h1>
                     <p>Agrega productos nuevos o edita cualquiera del catálogo.</p>
