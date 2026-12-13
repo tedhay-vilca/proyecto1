@@ -37,6 +37,7 @@ function Login() {
         <div className="store-login" data-theme={darkMode ? 'dark' : 'light'}>
             <StoreSnowfall/>
             <section className="store-login__brand">
+                <img className="store-login__garland" src="/images/holiday-garland.svg" alt="" aria-hidden="true"/>
                 <Link className="store-login__logo" to="/">Tóxica como tú</Link>
                 <h1>Tu tienda, a tu manera.</h1>
                 <p>Ingresa para agregar y administrar los productos de tu catálogo.</p>

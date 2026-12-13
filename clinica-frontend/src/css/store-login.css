@@ -24,6 +24,18 @@
         url("/images/christmas-night-tree.jpg") center / cover no-repeat;
 }
 
+.store-login__garland {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: 42px;
+    object-fit: fill;
+    opacity: 0.94;
+    pointer-events: none;
+}
+
 .store-login__brand::after {
     position: absolute;
     right: 0;

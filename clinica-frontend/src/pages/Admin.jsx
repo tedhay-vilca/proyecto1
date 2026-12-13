@@ -223,6 +223,7 @@ function Admin() {
         <main className="store-admin" data-theme={darkMode ? 'dark' : 'light'}>
             <StoreSnowfall/>
             <header className="store-admin__header">
+                <img className="store-admin__header-garland" src="/images/holiday-garland.svg" alt="" aria-hidden="true"/>
                 <a className="store-admin__logo" href="/">Tóxica como tú</a>
                 <div className="store-admin__header-actions">
                     <span>Hola, Karen</span>
