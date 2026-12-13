@@ -1,8 +1,9 @@
 package com.avance1DWI.clinica_backend.service;
 
+import com.avance1DWI.clinica_backend.dto.DetallesProducto;
+import com.avance1DWI.clinica_backend.dto.ProductoResponse;
 import com.avance1DWI.clinica_backend.entity.Producto;
 import com.avance1DWI.clinica_backend.entity.ProductoGaleriaImagen;
-import com.avance1DWI.clinica_backend.dto.ProductoResponse;
 import com.avance1DWI.clinica_backend.repository.ProductoGaleriaImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoRepository;
@@ -53,7 +54,7 @@ class ProductoServiceTest {
 
         productoService.crearProducto(
                 "Blusa", "blusas", new BigDecimal("59.90"), "Blusa de maternidad",
-                "S, M, L", "", null, imagenes
+                "S, M, L", "", null, null, imagenes
         );
 
         verify(imagenRepository).save(any());
@@ -73,9 +74,60 @@ class ProductoServiceTest {
 
         assertThrows(IllegalArgumentException.class, () -> productoService.crearProducto(
                 "Blusa", "blusas", new BigDecimal("59.90"), "Blusa de maternidad",
-                "S, M, L", "", null, imagenes
+                "S, M, L", "", null, null, imagenes
         ));
         verifyNoInteractions(productoRepository, imagenRepository, galeriaImagenRepository);
+    }
+
+    @Test
+    void crearProductoGuardaYDevuelveDetallesOpcionales() throws Exception {
+        DetallesProducto detalles = new DetallesProducto(
+                "Algodón", "Holgado", "Lavar a mano", "Azul, Negro",
+                "Diario, Baby shower", "S: medidas reales", "Opinión real\nOtra opinión"
+        );
+
+        ProductoResponse respuesta = productoService.crearProducto(
+                "Blusa", "blusas", new BigDecimal("59.90"), "Blusa de maternidad",
+                "S, M, L", "", detalles, null, List.of(imagen("blusa.png"))
+        );
+
+        assertEquals("Algodón", respuesta.material());
+        assertEquals("Holgado", respuesta.calce());
+        assertEquals("Lavar a mano", respuesta.cuidados());
+        assertEquals("Azul, Negro", respuesta.colores());
+        assertEquals(List.of("Diario", "Baby shower"), respuesta.ocasiones());
+        assertEquals("S: medidas reales", respuesta.guiaTallas());
+        assertEquals(List.of("Opinión real", "Otra opinión"), respuesta.opiniones());
+    }
+
+    @Test
+    void crearProductoRechazaDetallesOpcionalesDemasiadoLargos() {
+        DetallesProducto detalles = new DetallesProducto(
+                "a".repeat(121), null, null, null, null, null, null
+        );
+
+        assertThrows(IllegalArgumentException.class, () -> productoService.crearProducto(
+                "Blusa", "blusas", new BigDecimal("59.90"), "Blusa de maternidad",
+                "S, M, L", "", detalles, null, List.of()
+        ));
+        verifyNoInteractions(productoRepository, imagenRepository, galeriaImagenRepository);
+    }
+
+    @Test
+    void actualizarProductoSinDetallesNuevosConservaLosDatosExistentes() throws Exception {
+        Producto producto = productoExistente();
+        producto.setMaterial("Algodón");
+        producto.setOcasiones("Diario");
+        when(productoRepository.findById(1L)).thenReturn(Optional.of(producto));
+
+        ProductoResponse respuesta = productoService.actualizarProducto(
+                1L, "Jean", "jeans", new BigDecimal("85.00"), "Descripción",
+                "S, M, L", "", new DetallesProducto(null, null, null, null, null, null, null),
+                null, List.of()
+        );
+
+        assertEquals("Algodón", respuesta.material());
+        assertEquals(List.of("Diario"), respuesta.ocasiones());
     }
 
     @Test

@@ -177,6 +177,32 @@
     resize: vertical;
 }
 
+.store-admin__extra-details {
+    padding: 14px 16px;
+    border: 1px solid #e9dfc2;
+    border-radius: 10px;
+    background: #fffefa;
+}
+
+.store-admin__extra-details summary {
+    color: var(--holiday-green-dark);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.store-admin__extra-details > p {
+    margin: 8px 0 0;
+    color: #68746d;
+    font-size: 0.84rem;
+}
+
+.store-admin__extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
 .store-admin__form input:focus,
 .store-admin__form select:focus,
 .store-admin__form textarea:focus {
@@ -466,6 +492,10 @@
     }
 
     .store-admin__form {
+        grid-template-columns: 1fr;
+    }
+
+    .store-admin__extra-grid {
         grid-template-columns: 1fr;
     }
 

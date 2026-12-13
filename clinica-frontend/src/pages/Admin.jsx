@@ -19,6 +19,13 @@ const formularioVacio = {
     descripcion: '',
     tallas: 'S, M, L, XL',
     badge: '',
+    material: '',
+    calce: '',
+    cuidados: '',
+    colores: '',
+    ocasiones: '',
+    guiaTallas: '',
+    opiniones: '',
 }
 
 const PRODUCTOS_POR_PAGINA = 8
@@ -59,6 +66,11 @@ function Admin() {
             producto.descripcion,
             `S/ ${producto.precio}`,
             ...(producto.tallas || []),
+            producto.material,
+            producto.calce,
+            producto.cuidados,
+            producto.colores,
+            ...(producto.ocasiones || []),
         ].join(' ')).includes(textoBuscado))
         : productos
     const totalPaginas = Math.ceil(productosFiltrados.length / PRODUCTOS_POR_PAGINA)
@@ -109,6 +121,13 @@ function Admin() {
             descripcion: producto.descripcion,
             tallas: producto.tallas.join(', '),
             badge: producto.badge || '',
+            material: producto.material || '',
+            calce: producto.calce || '',
+            cuidados: producto.cuidados || '',
+            colores: producto.colores || '',
+            ocasiones: (producto.ocasiones || []).join(', '),
+            guiaTallas: producto.guiaTallas || '',
+            opiniones: (producto.opiniones || []).join('\n'),
         })
         setImagenes([])
         setImagenesOrdenadas(producto.imagenes?.length
@@ -294,6 +313,93 @@ function Admin() {
                                 required
                             />
                         </label>
+
+                        <details className="store-admin__full store-admin__extra-details">
+                            <summary>Más información del producto (opcional)</summary>
+                            <p>Completa solo los datos que hayas confirmado.</p>
+                            <div className="store-admin__extra-grid">
+                                <label>
+                                    Material
+                                    <input
+                                        name="material"
+                                        type="text"
+                                        maxLength="120"
+                                        value={formulario.material}
+                                        onChange={cambiarCampo}
+                                        placeholder="Ejemplo: algodón"
+                                    />
+                                </label>
+                                <label>
+                                    Calce o ajuste
+                                    <input
+                                        name="calce"
+                                        type="text"
+                                        maxLength="120"
+                                        value={formulario.calce}
+                                        onChange={cambiarCampo}
+                                        placeholder="Ejemplo: holgado"
+                                    />
+                                </label>
+                                <label>
+                                    Cuidados
+                                    <input
+                                        name="cuidados"
+                                        type="text"
+                                        maxLength="300"
+                                        value={formulario.cuidados}
+                                        onChange={cambiarCampo}
+                                        placeholder="Ejemplo: lavar a mano"
+                                    />
+                                </label>
+                                <label>
+                                    Colores disponibles
+                                    <input
+                                        name="colores"
+                                        type="text"
+                                        maxLength="200"
+                                        value={formulario.colores}
+                                        onChange={cambiarCampo}
+                                        placeholder="Separa los colores con coma"
+                                    />
+                                </label>
+                                <label>
+                                    Ocasiones
+                                    <input
+                                        name="ocasiones"
+                                        type="text"
+                                        maxLength="300"
+                                        value={formulario.ocasiones}
+                                        onChange={cambiarCampo}
+                                        placeholder="Ejemplo: diario, baby shower"
+                                    />
+                                    <small>Escribe solo ocasiones que sí correspondan a la prenda.</small>
+                                </label>
+                                <label>
+                                    Medidas reales por talla
+                                    <textarea
+                                        name="guiaTallas"
+                                        rows="3"
+                                        maxLength="1000"
+                                        value={formulario.guiaTallas}
+                                        onChange={cambiarCampo}
+                                        placeholder="Escribe las medidas confirmadas para cada talla"
+                                    />
+                                    <small>Usa centímetros. Si no tienes las medidas, déjalo vacío.</small>
+                                </label>
+                                <label className="store-admin__full">
+                                    Opiniones reales de clientas
+                                    <textarea
+                                        name="opiniones"
+                                        rows="3"
+                                        maxLength="4000"
+                                        value={formulario.opiniones}
+                                        onChange={cambiarCampo}
+                                        placeholder="Escribe una opinión por línea"
+                                    />
+                                    <small>Agrega solo opiniones reales y autorizadas.</small>
+                                </label>
+                            </div>
+                        </details>
 
                         {productoEditando && (
                             <>

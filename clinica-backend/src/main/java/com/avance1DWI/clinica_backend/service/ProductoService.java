@@ -1,7 +1,8 @@
 package com.avance1DWI.clinica_backend.service;
 
-import com.avance1DWI.clinica_backend.dto.ProductoResponse;
+import com.avance1DWI.clinica_backend.dto.DetallesProducto;
 import com.avance1DWI.clinica_backend.dto.ImagenGaleriaReferencia;
+import com.avance1DWI.clinica_backend.dto.ProductoResponse;
 import com.avance1DWI.clinica_backend.entity.Producto;
 import com.avance1DWI.clinica_backend.entity.ProductoGaleriaImagen;
 import com.avance1DWI.clinica_backend.entity.ProductoImagen;
@@ -79,10 +80,11 @@ public class ProductoService {
             String descripcion,
             String tallas,
             String badge,
+            DetallesProducto detalles,
             MultipartFile imagen,
             List<MultipartFile> imagenes
     ) throws IOException {
-        DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge);
+        DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge, detalles);
         List<MultipartFile> archivos = combinarImagenes(imagen, imagenes);
         if (archivos.isEmpty()) {
             throw new IllegalArgumentException("Selecciona al menos una imagen para el producto.");
@@ -97,6 +99,7 @@ public class ProductoService {
                 datos.tallas()
         );
         producto.setBadge(datos.badge());
+        aplicarDetalles(producto, datos, detalles);
         producto = productoRepository.save(producto);
         guardarImagenPrincipal(producto, archivos.get(0));
         guardarImagenesGaleria(producto, archivos.subList(1, archivos.size()));
@@ -113,10 +116,11 @@ public class ProductoService {
             String descripcion,
             String tallas,
             String badge,
+            DetallesProducto detalles,
             MultipartFile imagen,
             List<MultipartFile> imagenes
     ) throws IOException {
-        DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge);
+        DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge, detalles);
         List<MultipartFile> nuevasImagenes = filtrarImagenes(imagenes);
         validarImagenes(nuevasImagenes);
         boolean reemplazarImagenPrincipal = imagen != null && !imagen.isEmpty();
@@ -143,6 +147,7 @@ public class ProductoService {
         producto.setDescripcion(datos.descripcion());
         producto.setTallas(datos.tallas());
         producto.setBadge(datos.badge());
+        aplicarDetalles(producto, datos, detalles);
 
         if (reemplazarImagenPrincipal) {
             ProductoImagen imagenExistente = imagenRepository.findById(id).orElse(null);
@@ -251,8 +256,24 @@ public class ProductoService {
                 producto.getBadge() == null ? "" : producto.getBadge(),
                 imagenUrl,
                 imagenes,
-                producto.getFechaActualizacion()
+                producto.getFechaActualizacion(),
+                producto.getMaterial(),
+                producto.getCalce(),
+                producto.getCuidados(),
+                producto.getColores(),
+                dividirLista(producto.getOcasiones(), ","),
+                producto.getGuiaTallas(),
+                dividirLista(producto.getOpiniones(), "\\R")
         );
+    }
+
+    private List<String> dividirLista(String texto, String separador) {
+        return texto == null || texto.isBlank()
+                ? List.of()
+                : Arrays.stream(texto.split(separador))
+                        .map(String::trim)
+                        .filter(valor -> !valor.isEmpty())
+                        .toList();
     }
 
     private List<MultipartFile> combinarImagenes(MultipartFile imagen, List<MultipartFile> imagenes) {
@@ -315,7 +336,8 @@ public class ProductoService {
             BigDecimal precio,
             String descripcion,
             String tallas,
-            String badge
+            String badge,
+            DetallesProducto detalles
     ) {
         String nombreLimpio = validarTexto(nombre, "El nombre", 120);
         String descripcionLimpia = validarTexto(descripcion, "La descripción", 1000);
@@ -332,14 +354,64 @@ public class ProductoService {
             throw new IllegalArgumentException("Elige una etiqueta válida.");
         }
 
+        DetallesProducto detallesLimpios = detalles == null
+                ? new DetallesProducto(null, null, null, null, null, null, null)
+                : detalles;
         return new DatosProducto(
                 nombreLimpio,
                 categoriaLimpia,
                 precio,
                 descripcionLimpia,
                 String.join(",", validarTallas(tallas)),
-                badgeLimpio.isEmpty() ? null : badgeLimpio
+                badgeLimpio.isEmpty() ? null : badgeLimpio,
+                validarTextoOpcional(detallesLimpios.material(), "El material", 120),
+                validarTextoOpcional(detallesLimpios.calce(), "El calce", 120),
+                validarTextoOpcional(detallesLimpios.cuidados(), "Los cuidados", 300),
+                validarTextoOpcional(detallesLimpios.colores(), "Los colores", 200),
+                validarListaOpcional(detallesLimpios.ocasiones(), "Las ocasiones", 300),
+                validarTextoOpcional(detallesLimpios.guiaTallas(), "La guía de tallas", 1000),
+                validarLineasOpcionales(detallesLimpios.opiniones(), "Las opiniones", 4000)
         );
+    }
+
+    private void aplicarDetalles(Producto producto, DatosProducto datos, DetallesProducto detalles) {
+        if (detalles == null) return;
+        if (detalles.material() != null) producto.setMaterial(datos.material());
+        if (detalles.calce() != null) producto.setCalce(datos.calce());
+        if (detalles.cuidados() != null) producto.setCuidados(datos.cuidados());
+        if (detalles.colores() != null) producto.setColores(datos.colores());
+        if (detalles.ocasiones() != null) producto.setOcasiones(datos.ocasiones());
+        if (detalles.guiaTallas() != null) producto.setGuiaTallas(datos.guiaTallas());
+        if (detalles.opiniones() != null) producto.setOpiniones(datos.opiniones());
+    }
+
+    private String validarTextoOpcional(String valor, String nombreCampo, int maxLength) {
+        String limpio = valor == null ? "" : valor.trim();
+        if (limpio.length() > maxLength) {
+            throw new IllegalArgumentException(nombreCampo + " no debe superar " + maxLength + " caracteres.");
+        }
+        return limpio.isEmpty() ? null : limpio;
+    }
+
+    private String validarListaOpcional(String valor, String nombreCampo, int maxLength) {
+        String limpio = validarTextoOpcional(valor, nombreCampo, maxLength);
+        if (limpio == null) return null;
+        List<String> elementos = Arrays.stream(limpio.split(","))
+                .map(String::trim)
+                .filter(item -> !item.isEmpty())
+                .distinct()
+                .toList();
+        return elementos.isEmpty() ? null : String.join(", ", elementos);
+    }
+
+    private String validarLineasOpcionales(String valor, String nombreCampo, int maxLength) {
+        String limpio = validarTextoOpcional(valor, nombreCampo, maxLength);
+        if (limpio == null) return null;
+        List<String> lineas = Arrays.stream(limpio.split("\\R"))
+                .map(String::trim)
+                .filter(linea -> !linea.isEmpty())
+                .toList();
+        return lineas.isEmpty() ? null : String.join("\n", lineas);
     }
 
     private String validarTexto(String valor, String nombreCampo, int maxLength) {
@@ -382,7 +454,14 @@ public class ProductoService {
             BigDecimal precio,
             String descripcion,
             String tallas,
-            String badge
+            String badge,
+            String material,
+            String calce,
+            String cuidados,
+            String colores,
+            String ocasiones,
+            String guiaTallas,
+            String opiniones
     ) {
     }
 

@@ -15,6 +15,13 @@ public record ProductoResponse(
         String badge,
         String imagenUrl,
         List<String> imagenes,
-        LocalDateTime fechaActualizacion
+        LocalDateTime fechaActualizacion,
+        String material,
+        String calce,
+        String cuidados,
+        String colores,
+        List<String> ocasiones,
+        String guiaTallas,
+        List<String> opiniones
 ) {
 }

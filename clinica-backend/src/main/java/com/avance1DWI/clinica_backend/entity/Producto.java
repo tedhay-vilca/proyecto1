@@ -40,6 +40,27 @@ public class Producto {
     @Column(length = 4000)
     private String imagenesUrls;
 
+    @Column(length = 120)
+    private String material;
+
+    @Column(length = 120)
+    private String calce;
+
+    @Column(length = 300)
+    private String cuidados;
+
+    @Column(length = 200)
+    private String colores;
+
+    @Column(length = 300)
+    private String ocasiones;
+
+    @Column(length = 1000)
+    private String guiaTallas;
+
+    @Column(length = 4000)
+    private String opiniones;
+
     @Column(name = "fecha_actualizacion")
     private LocalDateTime fechaActualizacion;
 
@@ -128,6 +149,62 @@ public class Producto {
 
     public void setImagenesUrls(String imagenesUrls) {
         this.imagenesUrls = imagenesUrls;
+    }
+
+    public String getMaterial() {
+        return material;
+    }
+
+    public void setMaterial(String material) {
+        this.material = material;
+    }
+
+    public String getCalce() {
+        return calce;
+    }
+
+    public void setCalce(String calce) {
+        this.calce = calce;
+    }
+
+    public String getCuidados() {
+        return cuidados;
+    }
+
+    public void setCuidados(String cuidados) {
+        this.cuidados = cuidados;
+    }
+
+    public String getColores() {
+        return colores;
+    }
+
+    public void setColores(String colores) {
+        this.colores = colores;
+    }
+
+    public String getOcasiones() {
+        return ocasiones;
+    }
+
+    public void setOcasiones(String ocasiones) {
+        this.ocasiones = ocasiones;
+    }
+
+    public String getGuiaTallas() {
+        return guiaTallas;
+    }
+
+    public void setGuiaTallas(String guiaTallas) {
+        this.guiaTallas = guiaTallas;
+    }
+
+    public String getOpiniones() {
+        return opiniones;
+    }
+
+    public void setOpiniones(String opiniones) {
+        this.opiniones = opiniones;
     }
 
     public LocalDateTime getFechaActualizacion() {

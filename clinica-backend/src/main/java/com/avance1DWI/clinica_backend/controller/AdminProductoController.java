@@ -1,5 +1,6 @@
 package com.avance1DWI.clinica_backend.controller;
 
+import com.avance1DWI.clinica_backend.dto.DetallesProducto;
 import com.avance1DWI.clinica_backend.dto.ProductoResponse;
 import com.avance1DWI.clinica_backend.service.ProductoService;
 import org.springframework.http.HttpStatus;
@@ -30,12 +31,21 @@ public class AdminProductoController {
             @RequestParam String descripcion,
             @RequestParam String tallas,
             @RequestParam(required = false) String badge,
+            @RequestParam(required = false) String material,
+            @RequestParam(required = false) String calce,
+            @RequestParam(required = false) String cuidados,
+            @RequestParam(required = false) String colores,
+            @RequestParam(required = false) String ocasiones,
+            @RequestParam(required = false) String guiaTallas,
+            @RequestParam(required = false) String opiniones,
             @RequestParam(value = "imagen", required = false) MultipartFile imagen,
             @RequestParam(value = "imagenes", required = false) List<MultipartFile> imagenes
     ) {
         try {
             ProductoResponse producto = productoService.crearProducto(
-                    nombre, categoria, precio, descripcion, tallas, badge, imagen, imagenes
+                    nombre, categoria, precio, descripcion, tallas, badge,
+                    detalles(material, calce, cuidados, colores, ocasiones, guiaTallas, opiniones),
+                    imagen, imagenes
             );
             return ResponseEntity.status(HttpStatus.CREATED).body(producto);
         } catch (IllegalArgumentException e) {
@@ -54,12 +64,21 @@ public class AdminProductoController {
             @RequestParam String descripcion,
             @RequestParam String tallas,
             @RequestParam(required = false) String badge,
+            @RequestParam(required = false) String material,
+            @RequestParam(required = false) String calce,
+            @RequestParam(required = false) String cuidados,
+            @RequestParam(required = false) String colores,
+            @RequestParam(required = false) String ocasiones,
+            @RequestParam(required = false) String guiaTallas,
+            @RequestParam(required = false) String opiniones,
             @RequestParam(value = "imagen", required = false) MultipartFile imagen,
             @RequestParam(value = "imagenes", required = false) List<MultipartFile> imagenes
     ) {
         try {
             ProductoResponse producto = productoService.actualizarProducto(
-                    id, nombre, categoria, precio, descripcion, tallas, badge, imagen, imagenes
+                    id, nombre, categoria, precio, descripcion, tallas, badge,
+                    detalles(material, calce, cuidados, colores, ocasiones, guiaTallas, opiniones),
+                    imagen, imagenes
             );
             return ResponseEntity.ok(producto);
         } catch (IllegalArgumentException e) {
@@ -96,5 +115,17 @@ public class AdminProductoController {
         } catch (NoSuchElementException e) {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    private DetallesProducto detalles(
+            String material,
+            String calce,
+            String cuidados,
+            String colores,
+            String ocasiones,
+            String guiaTallas,
+            String opiniones
+    ) {
+        return new DetallesProducto(material, calce, cuidados, colores, ocasiones, guiaTallas, opiniones);
     }
 }

@@ -259,6 +259,12 @@
                 transition: var(--transition); font-weight: 600; font-size: 0.95rem; box-shadow: var(--shadow_sm); border: 1px solid var(--border-color);
             }
             .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 8px 20px rgba(224,122,95,0.3); }
+            .occasion-filter { display: flex; align-items: center; gap: 8px; color: var(--text-sec); font-size: 0.9rem; }
+            .occasion-filter[hidden] { display: none; }
+            .occasion-filter select {
+                min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-color);
+                border-radius: 24px; background: var(--bg-card); color: var(--text-main); font: inherit;
+            }
 
             .products-grid {
                 display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -448,6 +454,25 @@
             #m-title { font-size: 2rem; margin: 0 0 12px; line-height: 1.15; font-weight: 700; }
             #m-price { color: var(--primary); font-size: 1.8rem; font-weight: 700; margin-bottom: 18px; }
             #m-desc { margin-bottom: 25px; color: var(--text-sec); font-size: 1rem; line-height: 1.6; }
+            .modal-product-details { display: grid; gap: 7px; margin: -8px 0 18px; }
+            .modal-product-details[hidden],
+            .modal-size-chart[hidden] { display: none; }
+            .modal-product-fact { display: flex; gap: 6px; color: var(--text-sec); font-size: 0.9rem; line-height: 1.45; }
+            .modal-product-fact strong { color: var(--text-main); }
+            .modal-info-card {
+                margin-bottom: 12px; padding: 14px 16px; border: 1px solid var(--border-color);
+                border-radius: 14px; background: var(--bg-body);
+            }
+            .modal-info-card h4 { margin: 0; color: var(--text-main); font-size: 0.95rem; }
+            .modal-info-card p { margin: 8px 0 0; color: var(--text-sec); font-size: 0.88rem; line-height: 1.55; }
+            .modal-size-guide summary { color: var(--text-main); font-weight: 700; cursor: pointer; }
+            .modal-size-guide[open] summary { margin-bottom: 8px; }
+            .modal-size-chart { margin-top: 10px; color: var(--text-main); font-size: 0.9rem; }
+            .modal-size-chart p { white-space: pre-line; }
+            .modal-info-link { display: inline-flex; margin-top: 10px; color: var(--primary); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+            .modal-info-link:hover { text-decoration: underline; }
+            .modal-opinion { padding: 9px 0; border-top: 1px solid var(--border-color); }
+            .modal-opinion:first-child { margin-top: 8px; }
 
             .sizes-label { display: block; font-weight: 600; margin-bottom: 12px; color: var(--text-main); font-size: 0.95rem; }
             .sizes { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
@@ -929,6 +954,10 @@
           <button class="filter-btn" onclick="filterCat('overoles', this)">
             Overoles
           </button>
+          <label class="occasion-filter" id="occasion-filter-wrap" hidden>
+            <span>Ocasión</span>
+            <select id="occasion-filter" aria-label="Filtrar por ocasión"></select>
+          </label>
         </div>
       </div>
 
@@ -1086,7 +1115,19 @@
           <h2 id="m-title">Nombre Producto</h2>
           <h3 id="m-price">S/ 0.00</h3>
           <p id="m-desc">Descripción del producto...</p>
+          <div class="modal-product-details" id="m-product-details" hidden></div>
         </div>
+
+        <details class="modal-info-card modal-size-guide" id="m-size-guide">
+          <summary>Guía de tallas</summary>
+          <p>Mide tu busto, el contorno de tu pancita por la parte más amplia y tus caderas. Compara tus medidas con una prenda similar que te quede cómoda.</p>
+          <div class="modal-size-chart" id="m-size-chart" hidden>
+            <strong>Medidas de esta prenda</strong>
+            <p id="m-size-chart-values"></p>
+          </div>
+          <p>Las medidas cambian según el modelo. Si aún no aparece una tabla para esta prenda, consúltanos antes de elegir.</p>
+          <a class="modal-info-link" id="m-size-help" href="#" target="_blank" rel="noopener noreferrer">Consultar mi talla por WhatsApp</a>
+        </details>
 
         <div class="sizes-container">
           <span class="sizes-label">Selecciona tu talla:</span>
@@ -1106,6 +1147,18 @@
         >
           <i class="fas fa-shopping-bag"></i> Selecciona una talla
         </button>
+
+        <section class="modal-info-card">
+          <h4>Opiniones de clientas</h4>
+          <div id="m-opinions"></div>
+          <a class="modal-info-link" id="m-opinion-help" href="#" target="_blank" rel="noopener noreferrer">Enviar una opinión por WhatsApp</a>
+        </section>
+
+        <section class="modal-info-card">
+          <h4>Entrega y pagos</h4>
+          <p>Hacemos envíos en la Estación Grau y aceptamos BCP, Yape y Plin. Escríbenos para consultar cambios o coordinar tu pedido.</p>
+          <a class="modal-info-link" id="m-delivery-help" href="#" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </section>
       </div>
     </div>
 
@@ -1388,6 +1441,8 @@
             "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/17.png?raw=true",
           ],
           desc: "Cómodo y fresco polo de algodón pima 100% para el día a día.",
+          material: "Algodón pima 100%",
+          occasions: ["Uso diario"],
         },
         {
           id: 7,
@@ -1569,6 +1624,7 @@
             "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/33.png?raw=true",
           ],
           desc: "Vestido de algodón suave con hermosos detalles estampados.",
+          material: "Algodón",
         },
         {
           id: 22,
@@ -1581,6 +1637,7 @@
             "https://github.com/TED00000001/Toxica-como-t-/blob/main/imagenes/34.png?raw=true",
           ],
           desc: "Ideal para baby showers, reuniones o paseos al aire libre.",
+          occasions: ["Baby shower", "Reunión", "Paseo al aire libre"],
         },
         {
           id: 23,
@@ -1661,6 +1718,9 @@
       let currentModalProduct = null;
       let selectedSize = null;
       let currentModalSlide = 0;
+      const storeWhatsappNumber = "51903538378";
+      let activeCategory = "todos";
+      let activeOccasion = "";
       const productsPerPage = 8;
       let currentPage = 1;
       let visibleProducts = products;
@@ -1670,6 +1730,18 @@
           /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+?)(?:\?raw=true)?$/i,
           "https://raw.githubusercontent.com/$1/$2/$3/$4"
         );
+      }
+
+      function normalizeSearchText(value) {
+        return String(value ?? "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function whatsappUrl(message) {
+        return `https://wa.me/${storeWhatsappNumber}?text=${encodeURIComponent(message)}`;
       }
 
       function render(list) {
@@ -1766,38 +1838,138 @@
       }
 
       render(products);
+      updateOccasionFilter();
+      document
+        .getElementById("occasion-filter")
+        .addEventListener("change", (event) => filterOccasion(event.target.value));
 
       function filterProducts() {
-        const txt = document
-          .getElementById("search")
-          .value.toLowerCase()
-          .trim();
-        const filtered = products.filter(
-          (p) =>
-            p.name.toLowerCase().includes(txt) ||
-            p.cat.toLowerCase().includes(txt)
-        );
-        render(filtered);
+        activeCategory = "todos";
         document
           .querySelectorAll(".filter-btn")
           .forEach((b) => b.classList.remove("active"));
         document
           .querySelector(".filter-btn:first-child")
           .classList.add("active");
+        applyCatalogFilters();
       }
 
       function filterCat(cat, btn) {
+        activeCategory = cat;
         document.getElementById("search").value = "";
         document
           .querySelectorAll(".filter-btn")
           .forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        if (cat === "todos") render(products);
-        else render(products.filter((p) => p.cat === cat));
+        applyCatalogFilters();
+      }
+
+      function filterOccasion(occasion) {
+        activeOccasion = occasion;
+        applyCatalogFilters();
+      }
+
+      function applyCatalogFilters() {
+        const searchText = normalizeSearchText(document.getElementById("search").value);
+        const filtered = products.filter((product) => {
+          const matchesCategory = activeCategory === "todos" || product.cat === activeCategory;
+          const matchesOccasion = !activeOccasion || (product.occasions || []).includes(activeOccasion);
+          const searchableText = normalizeSearchText([
+            product.name,
+            product.cat,
+            product.desc,
+            product.price,
+            ...(product.sizes || []),
+            ...(product.occasions || []),
+          ].join(" "));
+          return matchesCategory && matchesOccasion && searchableText.includes(searchText);
+        });
+        render(filtered);
+      }
+
+      function updateOccasionFilter() {
+        const wrapper = document.getElementById("occasion-filter-wrap");
+        const select = document.getElementById("occasion-filter");
+        const occasions = [...new Set(products.flatMap((product) => product.occasions || [])
+          .map((occasion) => String(occasion).trim())
+          .filter(Boolean))]
+          .sort((first, second) => first.localeCompare(second, "es"));
+
+        select.replaceChildren();
+        const allOption = document.createElement("option");
+        allOption.value = "";
+        allOption.textContent = "Todas";
+        select.appendChild(allOption);
+        occasions.forEach((occasion) => {
+          const option = document.createElement("option");
+          option.value = occasion;
+          option.textContent = occasion;
+          select.appendChild(option);
+        });
+
+        if (!occasions.includes(activeOccasion)) activeOccasion = "";
+        select.value = activeOccasion;
+        wrapper.hidden = occasions.length === 0;
+      }
+
+      function renderProductDetails() {
+        const details = document.getElementById("m-product-details");
+        details.replaceChildren();
+        const facts = [
+          ["Material", currentModalProduct.material],
+          ["Calce", currentModalProduct.calce],
+          ["Cuidados", currentModalProduct.cuidados],
+          ["Colores disponibles", currentModalProduct.colores],
+          ["Ocasiones", (currentModalProduct.occasions || []).join(", ")],
+        ].filter(([, value]) => String(value ?? "").trim());
+
+        facts.forEach(([labelText, valueText]) => {
+          const fact = document.createElement("div");
+          fact.className = "modal-product-fact";
+          const label = document.createElement("strong");
+          label.textContent = `${labelText}:`;
+          const value = document.createElement("span");
+          value.textContent = valueText;
+          fact.append(label, value);
+          details.appendChild(fact);
+        });
+        details.hidden = facts.length === 0;
+
+        const sizeChart = document.getElementById("m-size-chart");
+        const sizeGuide = String(currentModalProduct.guiaTallas || "").trim();
+        document.getElementById("m-size-chart-values").textContent = sizeGuide;
+        sizeChart.hidden = !sizeGuide;
+
+        const opinionsContainer = document.getElementById("m-opinions");
+        opinionsContainer.replaceChildren();
+        const opinions = currentModalProduct.opinions || [];
+        if (opinions.length === 0) {
+          const noOpinions = document.createElement("p");
+          noOpinions.textContent = "Aún no hay opiniones publicadas para esta prenda.";
+          opinionsContainer.appendChild(noOpinions);
+        } else {
+          opinions.forEach((opinion) => {
+            const review = document.createElement("p");
+            review.className = "modal-opinion";
+            review.textContent = opinion;
+            opinionsContainer.appendChild(review);
+          });
+        }
+
+        document.getElementById("m-size-help").href = whatsappUrl(
+          `Hola, quisiera ayuda para elegir la talla de ${currentModalProduct.name}.`
+        );
+        document.getElementById("m-opinion-help").href = whatsappUrl(
+          `Hola, quiero compartir mi opinión sobre ${currentModalProduct.name}.`
+        );
+        document.getElementById("m-delivery-help").href = whatsappUrl(
+          `Hola, quiero consultar el envío o los cambios de ${currentModalProduct.name}.`
+        );
       }
 
       function openModal(id) {
         currentModalProduct = products.find((p) => p.id === id);
+        if (!currentModalProduct) return;
         selectedSize = null;
 
         document.getElementById("m-title").innerText = currentModalProduct.name;
@@ -1807,6 +1979,8 @@
         document.getElementById("m-desc").innerText = currentModalProduct.desc;
         document.getElementById("m-cat-label").innerText =
           currentModalProduct.cat;
+        renderProductDetails();
+        document.getElementById("m-size-guide").open = false;
 
         currentModalSlide = 0;
         const track = document.getElementById("m-slider-track");
@@ -2029,7 +2203,7 @@
         )}*%0A--------------------------------%0A%0A`;
         msg +=
           "Quedo atenta a la confirmación del stock y los datos para el pago. ¡Gracias!";
-        window.open(`https://wa.me/51903538378?text=${msg}`, "_blank");
+        window.open(`https://wa.me/${storeWhatsappNumber}?text=${msg}`, "_blank");
       }
 
       function normalizeChatText(value) {
@@ -2061,7 +2235,7 @@
         const product = findChatProduct(text);
         const asksPrice = /\b(precio|cuesta|cuanto|vale)\b/.test(text);
         const asksSizes = /\b(talla|tallas|size)\b/.test(text);
-        const asksDetails = /\b(descripcion|material|tela|detalle|detalles|caracteristica|caracteristicas)\b/.test(text);
+        const asksDetails = /\b(descripcion|material|tela|detalle|detalles|caracteristica|caracteristicas|color|colores|calce|ajuste|cuidado|cuidados|lavar|ocasion|ocasiones)\b/.test(text);
 
         if (asksPrice) {
           if (!product) return "Dime el nombre del producto para consultar su precio en el catálogo.";
@@ -2078,7 +2252,15 @@
         }
 
         if (asksDetails && product) {
-          return `${product.name}: ${product.desc}`;
+          const details = [
+            product.desc,
+            product.material && `Material: ${product.material}.`,
+            product.calce && `Calce: ${product.calce}.`,
+            product.cuidados && `Cuidados: ${product.cuidados}.`,
+            product.colores && `Colores disponibles: ${product.colores}.`,
+            product.occasions?.length && `Ocasiones: ${product.occasions.join(", ")}.`,
+          ].filter(Boolean);
+          return `${product.name}: ${details.join(" ")}`;
         }
 
         if (/\b(envio|envios|delivery|entrega)\b/.test(text)) {
@@ -2133,7 +2315,7 @@
           if (sender === "bot" && /whatsapp/i.test(text)) {
             const link = document.createElement("a");
             link.className = "store-chatbot__whatsapp";
-            link.href = "https://wa.me/51903538378?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20tienda.";
+            link.href = whatsappUrl("Hola, tengo una consulta sobre la tienda.");
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             link.textContent = "Escribir por WhatsApp";
@@ -2187,6 +2369,13 @@
             price: Number(product.precio),
             desc: product.descripcion,
             sizes: product.tallas,
+            material: product.material || "",
+            calce: product.calce || "",
+            cuidados: product.cuidados || "",
+            colores: product.colores || "",
+            occasions: product.ocasiones || [],
+            guiaTallas: product.guiaTallas || "",
+            opinions: product.opiniones || [],
             fechaActualizacion: product.fechaActualizacion,
             img: imageUrl(product.imagenUrl),
             images: (product.imagenes?.length ? product.imagenes : [product.imagenUrl]).map(imageUrl),
@@ -2200,13 +2389,32 @@
           );
           const initialProducts = products
             .filter((product) => product.id > 0)
-            .map((product) => productsByBaseCode.get(product.id) || product);
+            .map((product) => {
+              const savedProduct = productsByBaseCode.get(product.id);
+              if (!savedProduct) return product;
+              return {
+                ...product,
+                ...savedProduct,
+                material: savedProduct.material || product.material || "",
+                calce: savedProduct.calce || product.calce || "",
+                cuidados: savedProduct.cuidados || product.cuidados || "",
+                colores: savedProduct.colores || product.colores || "",
+                occasions: savedProduct.occasions?.length
+                  ? savedProduct.occasions
+                  : product.occasions || [],
+                guiaTallas: savedProduct.guiaTallas || product.guiaTallas || "",
+                opinions: savedProduct.opinions?.length
+                  ? savedProduct.opinions
+                  : product.opinions || [],
+              };
+            });
           const addedProducts = mappedProducts.filter((product) => product.codigoBase == null);
           products = [...addedProducts, ...initialProducts].sort((a, b) => (
             (Date.parse(b.fechaActualizacion || "") || 0) -
             (Date.parse(a.fechaActualizacion || "") || 0)
           ));
-          render(products);
+          updateOccasionFilter();
+          applyCatalogFilters();
         } catch (error) {
           console.error(error);
           const notice = document.createElement("p");
