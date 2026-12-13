@@ -244,6 +244,9 @@ function Admin() {
 
             <div className="store-admin__content">
                 <div className="store-admin__intro">
+                    <div className="store-admin__garland" aria-hidden="true">
+                        <span/><span/><span/><span/><span/><span/><span/>
+                    </div>
                     <p className="store-admin__eyebrow">Administración de la tienda</p>
                     <h1>Panel de productos</h1>
                     <p>Agrega productos nuevos o edita cualquiera del catálogo.</p>
