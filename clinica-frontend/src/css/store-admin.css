@@ -16,31 +16,22 @@
 .store-admin__header {
     position: relative;
     display: flex;
-    min-height: 76px;
+    min-height: 86px;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: 14px clamp(18px, 5vw, 64px);
+    padding: 22px clamp(18px, 5vw, 64px) 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     background: linear-gradient(110deg, var(--holiday-green-dark), var(--holiday-green));
     color: #fff;
 }
 
-.store-admin__header::before {
+.store-admin__header-garland {
     position: absolute;
     top: 0;
-    right: 18px;
-    left: 18px;
-    height: 14px;
-    background-image:
-        linear-gradient(180deg, transparent 4px, rgba(241, 216, 142, 0.72) 4px 5px, transparent 5px),
-        radial-gradient(circle at 8px 9px, #f5d477 0 3px, transparent 4px),
-        radial-gradient(circle at 20px 9px, #83d2a0 0 3px, transparent 4px),
-        radial-gradient(circle at 32px 9px, #e26e79 0 3px, transparent 4px);
-    background-repeat: repeat-x;
-    background-size: 40px 14px;
-    content: "";
-    pointer-events: none;
+    left: 0;
+    height: 36px;
+    opacity: 0.9;
 }
 
 .store-admin__header::after {
@@ -54,6 +45,8 @@
 }
 
 .store-admin__logo {
+    position: relative;
+    z-index: 1;
     color: #f1d88e;
     font-family: "Brush Script MT", cursive;
     font-size: 1.8rem;
@@ -62,6 +55,8 @@
 }
 
 .store-admin__header-actions {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 18px;
@@ -131,55 +126,9 @@
 }
 
 .store-admin__garland {
-    position: relative;
-    display: flex;
     width: min(320px, 100%);
-    height: 30px;
-    justify-content: space-around;
+    height: 42px;
     margin-bottom: 6px;
-}
-
-.store-admin__garland::before {
-    position: absolute;
-    top: 1px;
-    right: 4px;
-    left: 4px;
-    height: 18px;
-    border-top: 2px solid var(--holiday-gold);
-    border-radius: 50% 50% 0 0;
-    content: "";
-}
-
-.store-admin__garland span {
-    position: relative;
-    z-index: 1;
-    width: 15px;
-    height: 17px;
-    margin-top: 8px;
-    border: 2px solid #fff3d3;
-    border-radius: 48% 48% 50% 50%;
-    background: var(--ornament-color, #b83e50);
-    box-shadow: 0 2px 6px rgba(42, 34, 20, 0.18), inset -2px -2px 4px rgba(0, 0, 0, 0.15);
-}
-
-.store-admin__garland span:nth-child(3n + 2) {
-    --ornament-color: #d6b765;
-}
-
-.store-admin__garland span:nth-child(3n) {
-    --ornament-color: #2b7656;
-}
-
-.store-admin__garland span::before {
-    position: absolute;
-    top: -5px;
-    left: 4px;
-    width: 4px;
-    height: 4px;
-    border: 1px solid #fff3d3;
-    border-bottom: 0;
-    border-radius: 3px 3px 0 0;
-    content: "";
 }
 
 .store-admin__eyebrow {

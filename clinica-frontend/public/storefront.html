@@ -148,22 +148,7 @@
                 box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
             }
 
-            header::before {
-                position: absolute;
-                top: 0;
-                right: 18px;
-                left: 18px;
-                height: 14px;
-                background-image:
-                    linear-gradient(180deg, transparent 4px, rgba(214,183,101,0.72) 4px 5px, transparent 5px),
-                    radial-gradient(circle at 8px 9px, #f5d477 0 3px, transparent 4px),
-                    radial-gradient(circle at 20px 9px, #83d2a0 0 3px, transparent 4px),
-                    radial-gradient(circle at 32px 9px, #e26e79 0 3px, transparent 4px);
-                background-repeat: repeat-x;
-                background-size: 40px 14px;
-                content: "";
-                pointer-events: none;
-            }
+            .store-header-garland { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 34px; pointer-events: none; }
 
             body.dark-mode header {
                 background: rgba(11, 17, 32, 0.9);
@@ -171,7 +156,7 @@
 
             .header-icons { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
             .logo { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--primary); cursor: pointer; font-weight: 700; letter-spacing: -0.5px; }
-            .holiday-tree-icon { font-family: 'Poppins', sans-serif; font-size: 1.45rem; line-height: 1; filter: drop-shadow(0 2px 3px rgba(23,75,58,0.22)); }
+            .holiday-tree-icon { width: 30px; height: 36px; flex: 0 0 auto; filter: drop-shadow(0 2px 3px rgba(23,75,58,0.22)); }
             .admin-login-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 24px; background: var(--primary); color: white; font-size: 0.8rem; font-weight: 600; white-space: nowrap; transition: var(--transition); }
             .admin-login-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
             .catalog-load-error { padding: 12px 5%; color: #b42318; text-align: center; }
@@ -841,8 +826,36 @@
     </div>
 
     <header>
+      <svg class="store-header-garland" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 10 C100 76 300 76 400 10 S700 76 800 10 S1100 76 1200 10" fill="none" stroke="#c9a45b" stroke-width="2"/>
+        <g fill="none" stroke="#2f7450" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+          <path d="M66 34q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
+          <path d="M216 54q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
+          <path d="M366 34q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
+          <path d="M516 54q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
+          <path d="M666 34q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
+          <path d="M816 54q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
+          <path d="M966 34q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
+          <path d="M1116 34q32 8 64 1m-20 3-14-12m14 12-15 7m25-8-10-14m10 14-7 14m19-12-4-16m4 16 3 16m12-18 6-14m-6 14 13 12"/>
+        </g>
+        <g stroke="#c9a45b" stroke-width="2">
+          <path d="M230 42v17m370-11v21m370-27v17"/>
+        </g>
+        <g>
+          <circle cx="230" cy="68" r="10" fill="#a93646"/><circle cx="227" cy="65" r="2.5" fill="#f3c5a6" opacity=".8"/>
+          <circle cx="600" cy="83" r="12" fill="#d6b765"/><circle cx="596" cy="79" r="3" fill="#fff1c8" opacity=".8"/>
+          <circle cx="970" cy="68" r="10" fill="#a93646"/><circle cx="967" cy="65" r="2.5" fill="#f3c5a6" opacity=".8"/>
+        </g>
+      </svg>
       <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-        <span class="holiday-tree-icon" aria-hidden="true">🎄</span>
+        <svg class="holiday-tree-icon" viewBox="0 0 34 40" aria-hidden="true">
+          <path d="m17 1 1.8 4 4.4.4-3.3 2.8 1 4.3-3.9-2.3-3.9 2.3 1-4.3-3.3-2.8 4.4-.4Z" fill="#d6b765"/>
+          <path d="m17 9-5.8 8.5h3.4L8 25h4l-6 8h22l-6-8h4l-6.6-7.5h3.4Z" fill="#28744d" stroke="#6ea27b" stroke-width="1"/>
+          <path d="M15 33h4v5h-4z" fill="#80563b"/>
+          <path d="M12 19q5 4 10 0M9 26q8 6 16 0" fill="none" stroke="#e4c875" stroke-width="1"/>
+          <circle cx="12" cy="23" r="1.3" fill="#bd4b55"/><circle cx="21" cy="25" r="1.3" fill="#f4ead6"/>
+          <circle cx="15" cy="30" r="1.3" fill="#bd4b55"/><circle cx="23" cy="30" r="1.3" fill="#e2bd62"/>
+        </svg>
         <span>Tóxica como tú</span>
       </div>
 

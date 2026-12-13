@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {Link, useNavigate} from 'react-router-dom'
 import {login} from '../api'
 import {guardarSesion} from '../auth'
+import ChristmasGarland from '../components/ChristmasGarland'
 import StoreSnowfall from '../components/StoreSnowfall'
 import '../css/store-login.css'
 import {useStoreTheme} from '../useStoreTheme'
@@ -37,14 +38,33 @@ function Login() {
         <div className="store-login" data-theme={darkMode ? 'dark' : 'light'}>
             <StoreSnowfall/>
             <section className="store-login__brand">
+                <ChristmasGarland className="store-login__garland"/>
                 <svg className="store-login__tree" viewBox="0 0 120 160" aria-hidden="true">
-                    <path d="M60 8 65 20 78 21 68 29 71 42 60 35 49 42 52 29 42 21 55 20Z" fill="#f1d88e"/>
-                    <path d="m60 31-20 29h14L34 83h18L27 112h66L68 83h18L66 60h14Z" fill="#28744d" stroke="#8bb79a" strokeWidth="2"/>
-                    <path d="M52 112h16v29H52z" fill="#8b583a"/>
-                    <circle cx="49" cy="68" r="4" fill="#e56d78"/>
-                    <circle cx="70" cy="82" r="4" fill="#f1d88e"/>
-                    <circle cx="45" cy="98" r="4" fill="#f5eee0"/>
-                    <circle cx="76" cy="105" r="4" fill="#e56d78"/>
+                    <defs>
+                        <linearGradient id="login-tree-green" x1="30" x2="90" y1="32" y2="145" gradientUnits="userSpaceOnUse">
+                            <stop stopColor="#43845b"/>
+                            <stop offset="1" stopColor="#12412f"/>
+                        </linearGradient>
+                        <linearGradient id="login-tree-gold" x1="40" x2="80" y1="70" y2="146" gradientUnits="userSpaceOnUse">
+                            <stop stopColor="#fff0b8"/>
+                            <stop offset="1" stopColor="#c99d46"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="m60 5 4.3 9 10 .8-7.5 6.7 2.2 9.7-9-5.2-9 5.2 2.2-9.7-7.5-6.7 10-.8Z" fill="#f4d781" stroke="#fff1bc" strokeWidth="1.5"/>
+                    <path d="M60 25 43 51h11L37 78h12l-22 31h66L71 78h12L66 51h11Z" fill="url(#login-tree-green)" stroke="#74a783" strokeWidth="1.6" strokeLinejoin="round"/>
+                    <path d="M52 109h16v25H52z" fill="#80563b"/>
+                    <path d="M48 60q12 11 24 0M40 86q20 16 40 0M32 113q28 19 56 0" fill="none" stroke="url(#login-tree-gold)" strokeWidth="2.5" strokeLinecap="round"/>
+                    <g stroke="#fff2c7" strokeWidth="1">
+                        <path d="M48 60v4m24-4v4M40 86v4m40-4v4M32 113v4m56-4v4"/>
+                    </g>
+                    <g stroke="#f8ead0" strokeWidth="1">
+                        <circle cx="48" cy="68" r="3.2" fill="#bd4b55"/>
+                        <circle cx="68" cy="77" r="3.2" fill="#e2bd62"/>
+                        <circle cx="46" cy="97" r="3.2" fill="#e2bd62"/>
+                        <circle cx="76" cy="101" r="3.2" fill="#bd4b55"/>
+                        <circle cx="59" cy="119" r="3.2" fill="#bd4b55"/>
+                    </g>
+                    <ellipse cx="60" cy="139" rx="24" ry="3.5" fill="#f4ead6" opacity=".8"/>
                 </svg>
                 <Link className="store-login__logo" to="/">Tóxica como tú</Link>
                 <h1>Tu tienda, a tu manera.</h1>
