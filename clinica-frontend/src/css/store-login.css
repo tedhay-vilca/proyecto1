@@ -5,7 +5,7 @@
     display: grid;
     grid-template-columns: minmax(280px, 0.9fr) 1.1fr;
     background:
-        radial-gradient(ellipse at 86% 12%, rgba(214, 183, 101, 0.12), transparent 25rem),
+        radial-gradient(ellipse at 86% 12%, rgba(201, 164, 91, 0.14), transparent 25rem),
         #f8f7f1;
     color: #2b2d42;
     font-family: "Segoe UI", Arial, sans-serif;
@@ -20,8 +20,8 @@
     padding: 64px clamp(28px, 7vw, 100px);
     color: #fff;
     background:
-        radial-gradient(ellipse at 12% 15%, rgba(214, 183, 101, 0.2), transparent 20rem),
-        linear-gradient(140deg, #103629, #174b3a);
+        radial-gradient(ellipse at 12% 15%, rgba(201, 164, 91, 0.2), transparent 20rem),
+        linear-gradient(140deg, #091827, #17314a);
 }
 
 .store-login__garland {
@@ -39,7 +39,7 @@
     bottom: 0;
     left: 0;
     height: 4px;
-    background: linear-gradient(90deg, #a93646, #d6b765, #f4e7b5, #d6b765, #a93646);
+    background: linear-gradient(90deg, #a98245, #d8b76d, #f4e8c5, #d8b76d, #a98245);
     content: "";
 }
 
@@ -118,14 +118,14 @@
     right: 0;
     left: 0;
     height: 4px;
-    background: linear-gradient(90deg, #174b3a, #d6b765, #a93646);
+    background: linear-gradient(90deg, #152b42, #c9a45b, #f2e4bf, #c9a45b);
     content: "";
 }
 
 .store-login__card h2 {
     margin: 0 0 8px;
-    color: #103629;
-    font-family: inherit;
+    color: #14283e;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 1.9rem;
 }
 
@@ -158,8 +158,8 @@
 }
 
 .store-login__form input:focus {
-    border-color: #174b3a;
-    outline: 3px solid rgba(23, 75, 58, 0.13);
+    border-color: #b58c4d;
+    outline: 3px solid rgba(181, 140, 77, 0.18);
 }
 
 .store-login__password {
@@ -206,15 +206,15 @@
     margin-top: 12px;
     border: 0;
     border-radius: 10px;
-    background: #a93646;
-    color: #fff;
+    background: linear-gradient(135deg, #d8b76d, #b58c4d);
+    color: #14283e;
     font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
 .store-login__submit:hover {
-    background: #872b39;
+    background: linear-gradient(135deg, #e5ca87, #c7a45e);
 }
 
 .store-login__theme-toggle {
@@ -227,10 +227,10 @@
     gap: 8px;
     min-height: 42px;
     padding: 8px 13px;
-    border: 1px solid #d6c995;
+    border: 1px solid #d6c18e;
     border-radius: 10px;
     background: #fffefa;
-    color: #174b3a;
+    color: #14283e;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -238,32 +238,32 @@
 }
 
 .store-login__theme-toggle:hover {
-    border-color: #a93646;
+    border-color: #b58c4d;
 }
 
 .store-login[data-theme="dark"] {
     color-scheme: dark;
     background:
-        radial-gradient(ellipse at 86% 12%, rgba(214, 183, 101, 0.09), transparent 25rem),
-        #101916;
-    color: #e7eee9;
+        radial-gradient(ellipse at 86% 12%, rgba(201, 164, 91, 0.1), transparent 25rem),
+        #091421;
+    color: #e7ecf2;
 }
 
 .store-login[data-theme="dark"] .store-login__brand {
     background:
-        radial-gradient(ellipse at 12% 15%, rgba(214, 183, 101, 0.13), transparent 20rem),
-        linear-gradient(140deg, #0b241a, #123729);
+        radial-gradient(ellipse at 12% 15%, rgba(201, 164, 91, 0.14), transparent 20rem),
+        linear-gradient(140deg, #07111c, #10243a);
 }
 
 .store-login[data-theme="dark"] .store-login__card {
-    border-color: #394a40;
-    background: #1a2620;
+    border-color: #35485e;
+    background: #142333;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
 }
 
 .store-login[data-theme="dark"] .store-login__card h2,
 .store-login[data-theme="dark"] .store-login__form label {
-    color: #e5efd9;
+    color: #f0e5c7;
 }
 
 .store-login[data-theme="dark"] .store-login__subtitle {
@@ -271,14 +271,14 @@
 }
 
 .store-login[data-theme="dark"] .store-login__form input {
-    border-color: #46564c;
-    background: #111b16;
+    border-color: #40546a;
+    background: #0c1927;
     color: #eef4ef;
 }
 
 .store-login[data-theme="dark"] .store-login__form input:focus {
-    border-color: #8bc6a5;
-    outline-color: rgba(139, 198, 165, 0.2);
+    border-color: #d8b76d;
+    outline-color: rgba(216, 183, 109, 0.2);
 }
 
 .store-login[data-theme="dark"] .store-login__password .store-login__toggle {
@@ -286,8 +286,8 @@
 }
 
 .store-login[data-theme="dark"] .store-login__theme-toggle {
-    border-color: #526357;
-    background: #26352d;
+    border-color: #6a5a3b;
+    background: #22364b;
     color: #f1d88e;
 }
 

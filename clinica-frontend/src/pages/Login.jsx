@@ -42,12 +42,12 @@ function Login() {
                 <svg className="store-login__tree" viewBox="0 0 120 160" aria-hidden="true">
                     <defs>
                         <linearGradient id="login-tree-green" x1="30" x2="90" y1="32" y2="145" gradientUnits="userSpaceOnUse">
-                            <stop stopColor="#43845b"/>
-                            <stop offset="1" stopColor="#12412f"/>
+                            <stop stopColor="#386b4d"/>
+                            <stop offset="1" stopColor="#103829"/>
                         </linearGradient>
                         <linearGradient id="login-tree-gold" x1="40" x2="80" y1="70" y2="146" gradientUnits="userSpaceOnUse">
                             <stop stopColor="#fff0b8"/>
-                            <stop offset="1" stopColor="#c99d46"/>
+                            <stop offset="1" stopColor="#b58a43"/>
                         </linearGradient>
                     </defs>
                     <path d="m60 5 4.3 9 10 .8-7.5 6.7 2.2 9.7-9-5.2-9 5.2 2.2-9.7-7.5-6.7 10-.8Z" fill="#f4d781" stroke="#fff1bc" strokeWidth="1.5"/>
@@ -58,11 +58,11 @@ function Login() {
                         <path d="M48 60v4m24-4v4M40 86v4m40-4v4M32 113v4m56-4v4"/>
                     </g>
                     <g stroke="#f8ead0" strokeWidth="1">
-                        <circle cx="48" cy="68" r="3.2" fill="#bd4b55"/>
-                        <circle cx="68" cy="77" r="3.2" fill="#e2bd62"/>
+                        <circle cx="48" cy="68" r="3.2" fill="#d9b866"/>
+                        <circle cx="68" cy="77" r="3.2" fill="#f3e5bf"/>
                         <circle cx="46" cy="97" r="3.2" fill="#e2bd62"/>
-                        <circle cx="76" cy="101" r="3.2" fill="#bd4b55"/>
-                        <circle cx="59" cy="119" r="3.2" fill="#bd4b55"/>
+                        <circle cx="76" cy="101" r="3.2" fill="#d9b866"/>
+                        <circle cx="59" cy="119" r="3.2" fill="#f3e5bf"/>
                     </g>
                     <ellipse cx="60" cy="139" rx="24" ry="3.5" fill="#f4ead6" opacity=".8"/>
                 </svg>

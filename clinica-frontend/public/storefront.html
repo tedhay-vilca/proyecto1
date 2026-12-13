@@ -44,7 +44,7 @@
                 --container-padding: 5%;
                 --marquee-height: 40px;
                 --header-height: 75px;
-                --marquee-bg: #174b3a;
+                --marquee-bg: #0c1a2a;
             }
 
             body.dark-mode {
@@ -130,6 +130,7 @@
             .marquee-wrapper { display: flex; width: fit-content; animation: scrollLeft 35s linear infinite; }
             .marquee-content { display: flex; gap: 60px; padding-right: 60px; }
             .marquee-item { white-space: nowrap; font-weight: 500; display: flex; align-items: center; gap: 8px; color: #f1f5f9; }
+            .marquee-item i { color: #d8b76d; }
             @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
             header {
@@ -141,24 +142,26 @@
                 padding: 0 var(--container-padding);
                 display: flex; justify-content: space-between; align-items: center;
                 transition: all 0.4s ease;
-                background: rgba(255, 255, 255, 0.9);
+                background: rgba(9, 24, 39, 0.95);
                 backdrop-filter: blur(12px) saturate(180%);
                 -webkit-backdrop-filter: blur(12px) saturate(180%);
-                border-bottom: 1px solid var(--border-color);
-                box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+                border-bottom: 1px solid rgba(201,164,91,0.28);
+                box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
             }
 
             .store-header-garland { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 34px; pointer-events: none; }
 
             body.dark-mode header {
-                background: rgba(11, 17, 32, 0.9);
+                background: rgba(7, 17, 29, 0.96);
             }
 
             .header-icons { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
-            .logo { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--primary); cursor: pointer; font-weight: 700; letter-spacing: -0.5px; }
-            .holiday-tree-icon { width: 30px; height: 36px; flex: 0 0 auto; filter: drop-shadow(0 2px 3px rgba(23,75,58,0.22)); }
-            .admin-login-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border-radius: 24px; background: var(--primary); color: white; font-size: 0.8rem; font-weight: 600; white-space: nowrap; transition: var(--transition); }
-            .admin-login-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+            .logo { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #e2c17e; cursor: pointer; font-weight: 700; letter-spacing: -0.5px; }
+            .holiday-tree-icon { width: 30px; height: 36px; flex: 0 0 auto; filter: drop-shadow(0 2px 5px rgba(214,183,101,0.24)); }
+            .admin-login-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border: 1px solid rgba(241,223,181,0.45); border-radius: 24px; background: linear-gradient(135deg,#d9b66f,#b38a4a); color: #15263a; font-size: 0.8rem; font-weight: 700; white-space: nowrap; transition: var(--transition); }
+            .admin-login-btn:hover { background: linear-gradient(135deg,#f0d99f,#c9a45b); transform: translateY(-2px); }
+            .header-icons .icon-btn { border-color: rgba(214,183,101,0.34); background: rgba(255,255,255,0.08); color: #f5eedf; }
+            .header-icons .icon-btn:hover { border-color: #d6b765; background: #d6b765; color: #14243a; }
             .catalog-load-error { padding: 12px 5%; color: #b42318; text-align: center; }
 
             .icon-btn {
@@ -177,8 +180,9 @@
 
             .hero {
                 background:
-                    radial-gradient(circle at 88% 18%, rgba(214,183,101,0.2), transparent 22rem),
-                    linear-gradient(135deg, #103629 0%, #174b3a 58%, #872b39 100%);
+                    radial-gradient(circle at 88% 18%, rgba(214,183,101,0.19), transparent 22rem),
+                    radial-gradient(circle at 10% 82%, rgba(40,79,107,0.3), transparent 30rem),
+                    linear-gradient(135deg, #071522 0%, #10283e 58%, #0c1a2a 100%);
                 min-height: 85vh;
                 display: flex; align-items: center; justify-content: space-between;
                 padding: 60px var(--container-padding);
@@ -188,21 +192,33 @@
 
             .hero::before {
                 content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                background: radial-gradient(circle at 15% 30%, rgba(214,183,101,0.2) 0%, transparent 58%), radial-gradient(circle at 78% 82%, rgba(169,54,70,0.18) 0%, transparent 50%);
+                background: radial-gradient(circle at 15% 30%, rgba(214,183,101,0.15) 0%, transparent 58%), radial-gradient(circle at 78% 82%, rgba(80,125,155,0.16) 0%, transparent 50%);
                 z-index: 1; pointer-events: none;
+            }
+
+            .hero-christmas-tree {
+                position: absolute;
+                right: 2%;
+                bottom: -3%;
+                z-index: 1;
+                width: min(38vw, 430px);
+                height: 86%;
+                opacity: 0.56;
+                filter: drop-shadow(0 0 22px rgba(214,183,101,0.2));
+                pointer-events: none;
             }
 
             .hero-content { flex: 1.1; max-width: 620px; z-index: 2; padding-right: 30px; position: relative; }
 
-            .hero h1 { font-size: 3.5rem; line-height: 1.15; margin-bottom: 25px; font-weight: 700; letter-spacing: -1px; }
-            .hero p { font-size: 1.1rem; margin-bottom: 35px; opacity: 0.9; font-weight: 300; max-width: 95%; }
+            .hero h1 { color: #fffaf0; font-family: Georgia, 'Times New Roman', serif; font-size: 3.8rem; line-height: 1.08; margin-bottom: 25px; font-weight: 500; letter-spacing: -1.5px; }
+            .hero p { color: #e4e9ed; font-size: 1.1rem; margin-bottom: 35px; opacity: 0.94; font-weight: 300; max-width: 95%; }
 
             .btn-cta {
-                background: var(--primary); color: white; padding: 16px 40px;
+                background: linear-gradient(135deg,#d9b66f,#b38a4a); color: #15263a; padding: 16px 40px;
                 border-radius: 50px; font-weight: 600; font-size: 1.05rem; transition: var(--transition);
-                box-shadow: 0 12px 30px rgba(224, 122, 95, 0.4); display: inline-block; letter-spacing: 0.5px;
+                box-shadow: 0 12px 30px rgba(201, 164, 91, 0.28); display: inline-block; letter-spacing: 0.5px;
             }
-            .btn-cta:hover { background: white; color: var(--primary); transform: translateY(-4px); box-shadow: 0 15px 35px rgba(224, 122, 95, 0.6); }
+            .btn-cta:hover { background: linear-gradient(135deg,#f0d99f,#c9a45b); color: #12243a; transform: translateY(-4px); box-shadow: 0 15px 35px rgba(201, 164, 91, 0.4); }
             .btn-cta:active { transform: scale(0.98); }
 
             .hero-image { flex: 0.9; height: 480px; display: flex; justify-content: center; align-items: center; position: relative; z-index: 2; width: 100%; }
@@ -734,6 +750,7 @@
                 .hero-slide { height: 380px; max-width: 290px; }
                 .slider-btn.prev { left: calc(50% - 170px); }
                 .slider-btn.next { right: calc(50% - 170px); }
+                .hero-christmas-tree { right: -8%; width: 74vw; height: 62%; opacity: 0.24; }
 
                 .modal { 
                     width: 95%; max-width: 500px; grid-template-columns: 1fr; 
@@ -746,7 +763,8 @@
 
             @media (max-width: 576px) {
                 :root { --container-padding: 16px; }
-                .logo { font-size: 1.8rem; }
+                .logo { gap: 5px; font-size: 1.65rem; }
+                .holiday-tree-icon { width: 25px; height: 30px; }
                 .hero h1 { font-size: 2.2rem; }
                 .hero p { font-size: 1rem; }
                 .products-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 10px var(--container-padding) 25px; }
@@ -828,7 +846,7 @@
     <header>
       <svg class="store-header-garland" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 10 C100 76 300 76 400 10 S700 76 800 10 S1100 76 1200 10" fill="none" stroke="#c9a45b" stroke-width="2"/>
-        <g fill="none" stroke="#2f7450" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+        <g fill="none" stroke="#3b6b50" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
           <path d="M66 34q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
           <path d="M216 54q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
           <path d="M366 34q44 9 88 0m-30 4-15-12m15 12-17 7m29-9-12-15m12 15-9 15m24-13-5-18m5 18 3 18m15-20 7-16m-7 16 14 14m1-17 15-9m-15 9 17 8"/>
@@ -842,19 +860,19 @@
           <path d="M230 42v17m370-11v21m370-27v17"/>
         </g>
         <g>
-          <circle cx="230" cy="68" r="10" fill="#a93646"/><circle cx="227" cy="65" r="2.5" fill="#f3c5a6" opacity=".8"/>
+          <circle cx="230" cy="68" r="10" fill="#b58c4d"/><circle cx="227" cy="65" r="2.5" fill="#f3e5bf" opacity=".8"/>
           <circle cx="600" cy="83" r="12" fill="#d6b765"/><circle cx="596" cy="79" r="3" fill="#fff1c8" opacity=".8"/>
-          <circle cx="970" cy="68" r="10" fill="#a93646"/><circle cx="967" cy="65" r="2.5" fill="#f3c5a6" opacity=".8"/>
+          <circle cx="970" cy="68" r="10" fill="#b58c4d"/><circle cx="967" cy="65" r="2.5" fill="#f3e5bf" opacity=".8"/>
         </g>
       </svg>
       <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
         <svg class="holiday-tree-icon" viewBox="0 0 34 40" aria-hidden="true">
           <path d="m17 1 1.8 4 4.4.4-3.3 2.8 1 4.3-3.9-2.3-3.9 2.3 1-4.3-3.3-2.8 4.4-.4Z" fill="#d6b765"/>
-          <path d="m17 9-5.8 8.5h3.4L8 25h4l-6 8h22l-6-8h4l-6.6-7.5h3.4Z" fill="#28744d" stroke="#6ea27b" stroke-width="1"/>
+          <path d="m17 9-5.8 8.5h3.4L8 25h4l-6 8h22l-6-8h4l-6.6-7.5h3.4Z" fill="#244a38" stroke="#6ea27b" stroke-width="1"/>
           <path d="M15 33h4v5h-4z" fill="#80563b"/>
-          <path d="M12 19q5 4 10 0M9 26q8 6 16 0" fill="none" stroke="#e4c875" stroke-width="1"/>
-          <circle cx="12" cy="23" r="1.3" fill="#bd4b55"/><circle cx="21" cy="25" r="1.3" fill="#f4ead6"/>
-          <circle cx="15" cy="30" r="1.3" fill="#bd4b55"/><circle cx="23" cy="30" r="1.3" fill="#e2bd62"/>
+          <path d="M12 19q5 4 10 0M9 26q8 6 16 0" fill="none" stroke="#e4c875" stroke-width="1.2"/>
+          <circle cx="12" cy="23" r="1.3" fill="#d6b765"/><circle cx="21" cy="25" r="1.3" fill="#f4ead6"/>
+          <circle cx="15" cy="30" r="1.3" fill="#d6b765"/><circle cx="23" cy="30" r="1.3" fill="#f1d88e"/>
         </svg>
         <span>Tóxica como tú</span>
       </div>
@@ -882,6 +900,37 @@
     </header>
 
     <section class="hero">
+      <svg class="hero-christmas-tree" viewBox="0 0 260 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="hero-tree-foliage" x1="58" x2="204" y1="39" y2="285" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#527c69"/>
+    <stop offset=".52" stop-color="#244a3b"/>
+    <stop offset="1" stop-color="#112f2b"/>
+          </linearGradient>
+          <radialGradient id="hero-tree-aura">
+    <stop stop-color="#e4c47d" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#e4c47d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="130" cy="170" r="155" fill="url(#hero-tree-aura)"/>
+        <path d="m130 34 8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z" fill="#f3d992"/>
+        <path d="m130 60-27 42h17L88 139h19l-40 54h25l-48 65h172l-48-65h25l-40-54h19l-32-37h17z" fill="url(#hero-tree-foliage)" stroke="#71917b" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M105 107q25 22 50 0M88 151q42 31 84 0M69 198q61 39 122 0M51 249q79 45 158 0" fill="none" stroke="#d8b76d" stroke-opacity=".88" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#e1c17d" stroke="#fff1c8" stroke-opacity=".72" stroke-width="1">
+          <circle cx="104" cy="121" r="5"/><circle cx="153" cy="131" r="4"/>
+          <circle cx="78" cy="167" r="5"/><circle cx="133" cy="177" r="6"/><circle cx="174" cy="164" r="4"/>
+          <circle cx="65" cy="215" r="4"/><circle cx="112" cy="225" r="5"/><circle cx="164" cy="211" r="6"/><circle cx="194" cy="229" r="4"/>
+        </g>
+        <g stroke="#c49b58" stroke-width="4">
+          <path d="M78 262v28m58-29v36m54-34v27"/>
+        </g>
+        <g fill="#16293a" stroke="#d9bd82" stroke-width="2">
+          <path d="M61 275h36v34H61z"/><path d="M119 270h37v39h-37z"/><path d="M173 278h32v31h-32z"/>
+        </g>
+        <g fill="none" stroke="#d9bd82" stroke-width="2">
+          <path d="M79 275v34m-18-17h36m20-22 19 39m18-39-19 39m37-15h32"/>
+        </g>
+      </svg>
       <div class="hero-content">
         <h1 class="fade-up stagger-delay-1">Estilo que abraza tu embarazo</h1>
         <p class="fade-up stagger-delay-2">

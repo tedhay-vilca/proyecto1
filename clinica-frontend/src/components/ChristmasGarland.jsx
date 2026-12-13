@@ -20,7 +20,7 @@ function ChristmasGarland({className = ''}) {
                     key={x}
                     transform={`translate(${x} ${index % 2 === 0 ? 34 : 54}) rotate(${index % 2 === 0 ? -5 : 5})`}
                     fill="none"
-                    stroke="#2f7450"
+                    stroke="#3b6b50"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="4"
@@ -33,12 +33,12 @@ function ChristmasGarland({className = ''}) {
                 <path d="M230 42v17 M600 48v21 M970 42v17"/>
             </g>
             <g>
-                <circle cx="230" cy="68" r="10" fill="#a93646"/>
-                <circle cx="227" cy="65" r="2.5" fill="#f3c5a6" opacity=".8"/>
+                <circle cx="230" cy="68" r="10" fill="#b58c4d"/>
+                <circle cx="227" cy="65" r="2.5" fill="#f3e5bf" opacity=".8"/>
                 <circle cx="600" cy="83" r="12" fill="#d6b765"/>
                 <circle cx="596" cy="79" r="3" fill="#fff1c8" opacity=".8"/>
-                <circle cx="970" cy="68" r="10" fill="#a93646"/>
-                <circle cx="967" cy="65" r="2.5" fill="#f3c5a6" opacity=".8"/>
+                <circle cx="970" cy="68" r="10" fill="#b58c4d"/>
+                <circle cx="967" cy="65" r="2.5" fill="#f3e5bf" opacity=".8"/>
             </g>
         </svg>
     )
