@@ -263,15 +263,6 @@
             }
             .hero-slide.active { display: block; animation: heroEntrance 0.8s cubic-bezier(0.2, 1, 0.3, 1); }
 
-            .hero-photo-credit {
-                position: absolute; right: var(--container-padding); bottom: 14px; z-index: 2;
-                display: flex; flex-wrap: wrap; gap: 4px;
-                color: rgba(255,255,255,0.72); font-size: 0.68rem;
-                text-shadow: 0 1px 5px rgba(0,0,0,0.6); transition: color 0.2s ease;
-            }
-            .hero-photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-            .hero-photo-credit a:hover { color: #f1d88e; }
-
             .slider-btn {
                 position: absolute; top: 50%; transform: translateY(-50%);
                 background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255,255,255,0.2);
@@ -1009,13 +1000,6 @@
         <button class="slider-btn next" onclick="moveHeroSlide(1)">
           <i class="fas fa-chevron-right"></i>
         </button>
-      </div>
-      <div class="hero-photo-credit">
-        <span>Fotos:</span>
-        <a href="https://unsplash.com/photos/a-small-christmas-tree-is-lit-up-in-the-snow-6LdcyS5gcaU" target="_blank" rel="noopener noreferrer">Denisa-Elena Ficau</a>
-        <span>y</span>
-        <a href="https://unsplash.com/photos/a-christmas-ornament-hanging-from-a-pine-tree-K80xJeFwduY" target="_blank" rel="noopener noreferrer">Marta Filipczyk</a>
-        <span>/ Unsplash</span>
       </div>
     </section>
 

@@ -299,6 +299,43 @@
     object-fit: cover;
 }
 
+.store-admin__selected-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.store-admin__selected-image {
+    width: 124px;
+    min-width: 0;
+    margin: 0;
+    padding: 7px;
+    overflow: hidden;
+    border: 1px solid #e8dfc7;
+    border-radius: 10px;
+    background: #fffefa;
+}
+
+.store-admin__selected-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 7px;
+    object-fit: cover;
+    background: #f1eee5;
+}
+
+.store-admin__selected-image figcaption {
+    overflow: hidden;
+    margin-top: 6px;
+    color: #68746d;
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .store-admin__full {
     grid-column: 1 / -1;
 }
@@ -637,6 +674,15 @@
 .store-admin[data-theme="dark"] .store-admin__image-item {
     border-color: #40546a;
     background: #1a2b3d;
+    color: #b9c5d0;
+}
+
+.store-admin[data-theme="dark"] .store-admin__selected-image {
+    border-color: #40546a;
+    background: #1a2b3d;
+}
+
+.store-admin[data-theme="dark"] .store-admin__selected-image figcaption {
     color: #b9c5d0;
 }
 

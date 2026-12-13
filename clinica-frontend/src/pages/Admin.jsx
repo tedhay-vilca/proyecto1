@@ -49,11 +49,13 @@ function Admin() {
     const navigate = useNavigate()
     const {darkMode, toggleDarkMode} = useStoreTheme()
     const campoImagen = useRef(null)
+    const imagenesPrevisualizadasRef = useRef([])
     const [productos, setProductos] = useState([])
     const [pagina, setPagina] = useState(1)
     const [busqueda, setBusqueda] = useState('')
     const [formulario, setFormulario] = useState(formularioVacio)
     const [imagenes, setImagenes] = useState([])
+    const [imagenesPrevisualizadas, setImagenesPrevisualizadas] = useState([])
     const [imagenesOrdenadas, setImagenesOrdenadas] = useState([])
     const [indiceImagenArrastrada, setIndiceImagenArrastrada] = useState(null)
     const [productoEditando, setProductoEditando] = useState(null)
@@ -61,6 +63,12 @@ function Admin() {
     const [guardando, setGuardando] = useState(false)
     const [error, setError] = useState('')
     const [mensaje, setMensaje] = useState('')
+
+    useEffect(() => () => {
+        imagenesPrevisualizadasRef.current.forEach(({url}) => URL.revokeObjectURL(url))
+    }, [])
+
+
     const textoBuscado = normalizarTexto(busqueda.trim())
     const productosFiltrados = textoBuscado
         ? productos.filter((producto) => normalizarTexto([
@@ -106,9 +114,20 @@ function Admin() {
         setFormulario((actual) => ({...actual, [event.target.name]: event.target.value}))
     }
 
+    function actualizarImagenes(archivos) {
+        imagenesPrevisualizadasRef.current.forEach(({url}) => URL.revokeObjectURL(url))
+        const previsualizaciones = archivos.map((archivo) => ({
+            nombre: archivo.name,
+            url: URL.createObjectURL(archivo),
+        }))
+        imagenesPrevisualizadasRef.current = previsualizaciones
+        setImagenes(archivos)
+        setImagenesPrevisualizadas(previsualizaciones)
+    }
+
     function limpiarFormulario() {
         setFormulario(formularioVacio)
-        setImagenes([])
+        actualizarImagenes([])
         setImagenesOrdenadas([])
         setIndiceImagenArrastrada(null)
         setProductoEditando(null)
@@ -132,7 +151,7 @@ function Admin() {
             guiaTallas: producto.guiaTallas || '',
             opiniones: (producto.opiniones || []).join('\n'),
         })
-        setImagenes([])
+        actualizarImagenes([])
         setImagenesOrdenadas(producto.imagenes?.length
             ? producto.imagenes
             : [producto.imagenUrl])
@@ -463,19 +482,37 @@ function Admin() {
                                 accept="image/jpeg,image/png,image/webp"
                                 multiple
                                 required={!productoEditando}
-                                onChange={(event) => setImagenes(Array.from(event.target.files || []))}
+                                onChange={(event) => actualizarImagenes(Array.from(event.target.files || []))}
                             />
                             <small>
                                 {productoEditando
                                     ? 'Las fotos nuevas se suman a las actuales. Máximo 5 fotos guardadas por producto; 5 MB por foto.'
                                     : 'Puedes elegir hasta 5 fotos. JPG, PNG o WebP; máximo 5 MB por foto.'}
                             </small>
-                            {imagenes.length > 0 && (
+                        </label>
+                        {imagenes.length > 0 && (
+                            <div className="store-admin__full">
                                 <small>
                                     Seleccionaste {imagenes.length} {imagenes.length === 1 ? 'foto' : 'fotos'}.
                                 </small>
-                            )}
-                        </label>
+                                <div
+                                    className="store-admin__selected-images"
+                                    role="list"
+                                    aria-label="Vista previa de las fotos seleccionadas"
+                                >
+                                    {imagenesPrevisualizadas.map((imagen, index) => (
+                                        <figure
+                                            className="store-admin__selected-image"
+                                            key={`${imagen.nombre}-${index}`}
+                                            role="listitem"
+                                        >
+                                            <img src={imagen.url} alt={`Vista previa de ${imagen.nombre}`} />
+                                            <figcaption title={imagen.nombre}>{imagen.nombre}</figcaption>
+                                        </figure>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
                         {error && <p className="store-admin__message store-admin__message--error" role="alert">{error}</p>}
                         {mensaje && <p className="store-admin__message" role="status">{mensaje}</p>}
