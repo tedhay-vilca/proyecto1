@@ -34,7 +34,6 @@
                 --text-main: #2b2d42;
                 --text-sec: #666666;
                 --border-color: rgba(0,0,0,0.06);
-                --grad-benefits: linear-gradient(135deg, #fff5f2 0%, #fef2f2 100%);
                 --grad-products: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
                 --grad-testimonials: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
                 --success: #25d366;
@@ -55,7 +54,6 @@
                 --border-color: rgba(255,255,255,0.08);
                 --shadow_sm: 0 10px 30px rgba(0,0,0,0.5);
                 --shadow_hover: 0 20px 40px rgba(0,0,0,0.7);
-                --grad-benefits: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
                 --grad-products: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
                 --grad-testimonials: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
             }
@@ -288,15 +286,54 @@
             @keyframes heroEntrance { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 
             .benefits-section {
-                padding: 80px var(--container-padding); background: var(--grad-benefits);
+                padding: 80px var(--container-padding);
+                background:
+                    radial-gradient(ellipse at 12% 0%, rgba(213, 177, 103, 0.16), transparent 34%),
+                    radial-gradient(ellipse at 88% 100%, rgba(129, 177, 205, 0.12), transparent 38%),
+                    linear-gradient(135deg, #102338 0%, #17354b 52%, #0c1d2d 100%);
                 display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; text-align: center;
                 border-radius: 0 0 50px 50px; position: relative; z-index: 2;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+                box-shadow: 0 16px 38px rgba(10, 25, 39, 0.18); overflow: hidden;
             }
-            .benefit-item { padding: 35px 25px; background: var(--bg-card); backdrop-filter: blur(10px); border-radius: 24px; transition: var(--transition); border: 1px solid var(--border-color); box-shadow: var(--shadow_sm); }
-            .benefit-item:hover { transform: translateY(-8px); box-shadow: var(--shadow_hover); border-color: rgba(224,122,95,0.3); }
+            .benefits-section::before {
+                content: ""; position: absolute; inset: 0; pointer-events: none;
+                background:
+                    radial-gradient(circle at 8% 30%, rgba(255,255,255,0.55) 1px, transparent 2px),
+                    radial-gradient(circle at 83% 22%, rgba(255,255,255,0.42) 1px, transparent 2px),
+                    radial-gradient(circle at 94% 72%, rgba(255,255,255,0.5) 1px, transparent 2px),
+                    radial-gradient(circle at 24% 84%, rgba(255,255,255,0.35) 1px, transparent 2px);
+            }
+            .benefits-section::after {
+                content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(230, 199, 132, 0.8), transparent);
+            }
+            .benefit-item {
+                position: relative; padding: 38px 28px 34px; background: linear-gradient(145deg, #fffdf7, #f3efdf);
+                border-radius: 24px; transition: var(--transition); border: 1px solid rgba(207, 174, 103, 0.48);
+                box-shadow: 0 14px 30px rgba(3, 15, 26, 0.2); overflow: hidden;
+            }
+            .benefit-item::before {
+                content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+                background: linear-gradient(90deg, transparent, #b99550 24%, #f5df9f 50%, #b99550 76%, transparent);
+            }
+            .benefit-item::after {
+                content: ""; position: absolute; width: 58px; height: 58px; top: -30px; right: -30px;
+                border: 1px solid rgba(183, 145, 71, 0.42); border-radius: 50%;
+                box-shadow: 0 0 0 6px rgba(183, 145, 71, 0.08), 0 0 0 12px rgba(183, 145, 71, 0.05);
+            }
+            body.dark-mode .benefit-item { background: linear-gradient(145deg, #1d2d3e, #132437); }
+            .benefit-item:hover {
+                transform: translateY(-8px); box-shadow: 0 22px 42px rgba(3, 15, 26, 0.3);
+                border-color: rgba(235, 203, 132, 0.82);
+            }
 
-            .benefit-icon { font-size: 2.8rem; color: var(--primary); margin-bottom: 20px; display: inline-block; }
+            .benefit-icon {
+                width: 76px; height: 76px; display: inline-flex; align-items: center; justify-content: center;
+                border-radius: 50%; font-size: 2rem; color: #17354b; margin-bottom: 20px;
+                background: radial-gradient(circle at 32% 26%, #fff8df, #e6cd8e 72%, #c6a657);
+                border: 1px solid rgba(183, 145, 71, 0.6); box-shadow: 0 8px 18px rgba(159, 125, 57, 0.22);
+            }
+            body.dark-mode .benefit-icon { color: #132437; }
             .benefit-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; color: var(--text-main); }
             .benefit-desc { color: var(--text-sec); font-size: 0.95rem; }
 
