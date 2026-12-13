@@ -87,20 +87,55 @@
 
 .store-login__content {
     position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
     padding: 78px 32px 32px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(216, 183, 109, 0.18), transparent 28rem),
+        radial-gradient(ellipse at 18% 88%, rgba(114, 157, 133, 0.18), transparent 24rem),
+        linear-gradient(145deg, #193a34, #102a2b 62%, #263d3d);
+}
+
+.store-login__content::before {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.48) 1px, transparent 2px),
+        radial-gradient(circle at 76% 32%, rgba(255, 255, 255, 0.38) 1px, transparent 2px),
+        radial-gradient(circle at 32% 78%, rgba(255, 255, 255, 0.34) 1px, transparent 2px),
+        radial-gradient(circle at 91% 86%, rgba(255, 255, 255, 0.45) 1px, transparent 2px);
+    content: "";
+    pointer-events: none;
+}
+
+.store-login__content::after {
+    position: absolute;
+    right: -150px;
+    bottom: -180px;
+    width: 440px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(226, 198, 132, 0.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 18px rgba(226, 198, 132, 0.035),
+        0 0 0 38px rgba(226, 198, 132, 0.03),
+        0 0 0 60px rgba(226, 198, 132, 0.025);
+    content: "";
+    pointer-events: none;
 }
 
 .store-login__card {
     position: relative;
+    z-index: 1;
     overflow: hidden;
     width: min(100%, 440px);
     padding: clamp(26px, 5vw, 44px);
-    border: 1px solid #e9dfc2;
+    border: 1px solid rgba(227, 207, 159, 0.9);
     border-radius: 20px;
-    background: #fffefa;
-    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+    background: linear-gradient(155deg, #fffefa, #f8f5eb);
+    box-shadow: 0 24px 70px rgba(3, 18, 19, 0.32), 0 0 0 8px rgba(255, 255, 255, 0.035);
 }
 
 .store-login__card::before {
@@ -246,10 +281,17 @@
         url("/images/christmas-night-tree.jpg") center / cover no-repeat;
 }
 
+.store-login[data-theme="dark"] .store-login__content {
+    background:
+        radial-gradient(ellipse at 82% 18%, rgba(201, 164, 91, 0.11), transparent 28rem),
+        radial-gradient(ellipse at 18% 88%, rgba(59, 103, 91, 0.17), transparent 24rem),
+        linear-gradient(145deg, #10251f, #091a20 62%, #172b2d);
+}
+
 .store-login[data-theme="dark"] .store-login__card {
     border-color: #35485e;
-    background: #142333;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    background: linear-gradient(155deg, #182b3b, #112131);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42), 0 0 0 8px rgba(255, 255, 255, 0.025);
 }
 
 .store-login[data-theme="dark"] .store-login__card h2,
