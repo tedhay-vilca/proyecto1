@@ -27,6 +27,26 @@ $env:JWT_SECRET = [Convert]::ToBase64String($bytes)
 
 La clave JWT se genera solo para esa terminal. Las cuentas de prueba solo se crean si configuras `APP_ADMIN_PASSWORD` o `APP_PATIENT_PASSWORD` con tus propias claves en esa misma terminal. Si tu usuario de MySQL tiene contrasena, define `DB_PASSWORD` antes de iniciar Spring Boot. El backend usa el puerto `8081`.
 
+## Guardar fotos de productos en GitHub
+
+Las fotos nuevas se guardan en `tedhay-vilca/proyecto1`, dentro de
+`clinica-frontend/public/images/product-uploads`, y la tienda las sirve desde
+GitHub. Para activar esta función en Render, crea un token de acceso personal
+de tipo fine-grained para ese repositorio, con permiso **Contents: Read and
+write**, y guárdalo en las variables privadas del servicio backend:
+
+- `GITHUB_IMAGES_TOKEN`: token de GitHub. No lo compartas ni lo agregues al código.
+- `GITHUB_IMAGES_OWNER`: propietario del repositorio (por defecto `tedhay-vilca`).
+- `GITHUB_IMAGES_REPO`: repositorio (por defecto `proyecto1`).
+- `GITHUB_IMAGES_BRANCH`: rama (por defecto `main`).
+- `GITHUB_IMAGES_PATH`: carpeta de fotos (por defecto
+  `clinica-frontend/public/images/product-uploads`).
+
+Después de guardar el token y desplegar el backend, usa **Guardar fotos antiguas
+en GitHub** en el panel para migrar las imágenes que ya estaban guardadas en la
+base de datos. A partir de entonces, las fotos nuevas, reemplazadas o quitadas
+desde el panel se sincronizan con GitHub.
+
 ## Iniciar el frontend
 
 En otra terminal, desde la carpeta principal del proyecto:

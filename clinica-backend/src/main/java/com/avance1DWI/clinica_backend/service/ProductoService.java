@@ -11,7 +11,11 @@ import com.avance1DWI.clinica_backend.repository.ProductoImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -28,6 +32,7 @@ import java.util.Set;
 @Service
 public class ProductoService {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(ProductoService.class);
     private static final long MAX_IMAGE_SIZE = 5 * 1024 * 1024;
     private static final int MAX_IMAGES_PER_PRODUCT = 5;
     private static final Set<String> CATEGORIAS = Set.of("jeans", "polos", "blusas", "vestidos", "overoles");
@@ -38,15 +43,18 @@ public class ProductoService {
     private final ProductoRepository productoRepository;
     private final ProductoImagenRepository imagenRepository;
     private final ProductoGaleriaImagenRepository galeriaImagenRepository;
+    private final GitHubImageStorage githubImageStorage;
 
     public ProductoService(
             ProductoRepository productoRepository,
             ProductoImagenRepository imagenRepository,
-            ProductoGaleriaImagenRepository galeriaImagenRepository
+            ProductoGaleriaImagenRepository galeriaImagenRepository,
+            GitHubImageStorage githubImageStorage
     ) {
         this.productoRepository = productoRepository;
         this.imagenRepository = imagenRepository;
         this.galeriaImagenRepository = galeriaImagenRepository;
+        this.githubImageStorage = githubImageStorage;
     }
 
     @Transactional(readOnly = true)
@@ -101,10 +109,12 @@ public class ProductoService {
         producto.setBadge(datos.badge());
         aplicarDetalles(producto, datos, detalles);
         producto = productoRepository.save(producto);
-        guardarImagenPrincipal(producto, archivos.get(0));
-        guardarImagenesGaleria(producto, archivos.subList(1, archivos.size()));
+        List<String> urls = subirImagenes(producto.getId(), archivos);
+        producto.setImagenUrl(urls.get(0));
+        producto.setImagenesUrls(String.join("\n", urls));
+        producto = productoRepository.save(producto);
 
-        return toResponse(producto);
+        return toResponse(producto, List.of());
     }
 
     @Transactional
@@ -122,7 +132,6 @@ public class ProductoService {
     ) throws IOException {
         DatosProducto datos = validarDatos(nombre, categoria, precio, descripcion, tallas, badge, detalles);
         List<MultipartFile> nuevasImagenes = filtrarImagenes(imagenes);
-        validarImagenes(nuevasImagenes);
         boolean reemplazarImagenPrincipal = imagen != null && !imagen.isEmpty();
         if (reemplazarImagenPrincipal) {
             validarImagen(imagen);
@@ -130,12 +139,14 @@ public class ProductoService {
 
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
-        boolean tieneImagenPrincipal = imagenRepository.existsById(id);
-        long imagenesGuardadas = galeriaImagenRepository.countByProducto_Id(id)
-                + (tieneImagenPrincipal ? 1 : 0);
-        long imagenesNuevas = nuevasImagenes.size()
-                + (reemplazarImagenPrincipal && !tieneImagenPrincipal ? 1 : 0);
-        if (imagenesGuardadas + imagenesNuevas > MAX_IMAGES_PER_PRODUCT) {
+        List<String> imagenesActuales = new ArrayList<>(toResponse(producto).imagenes());
+        List<MultipartFile> archivosNuevos = new ArrayList<>();
+        if (reemplazarImagenPrincipal) archivosNuevos.add(imagen);
+        archivosNuevos.addAll(nuevasImagenes);
+        validarImagenes(archivosNuevos);
+        int cantidadFinal = imagenesActuales.size() + archivosNuevos.size()
+                - (reemplazarImagenPrincipal && !imagenesActuales.isEmpty() ? 1 : 0);
+        if (cantidadFinal > MAX_IMAGES_PER_PRODUCT) {
             throw new IllegalArgumentException(
                     "Cada producto puede tener hasta " + MAX_IMAGES_PER_PRODUCT + " fotos guardadas."
             );
@@ -149,25 +160,21 @@ public class ProductoService {
         producto.setBadge(datos.badge());
         aplicarDetalles(producto, datos, detalles);
 
+        List<String> urlsNuevas = subirImagenes(producto.getId(), archivosNuevos);
+        List<String> urlsAnterioresEliminadas = new ArrayList<>();
         if (reemplazarImagenPrincipal) {
-            ProductoImagen imagenExistente = imagenRepository.findById(id).orElse(null);
-            if (imagenExistente == null) {
-                imagenExistente = new ProductoImagen(
-                        producto,
-                        imagen.getBytes(),
-                        imagen.getContentType().toLowerCase(Locale.ROOT)
-                );
-            } else {
-                imagenExistente.setDatos(imagen.getBytes());
-                imagenExistente.setTipoContenido(imagen.getContentType().toLowerCase(Locale.ROOT));
+            if (!imagenesActuales.isEmpty()) {
+                urlsAnterioresEliminadas.add(imagenesActuales.remove(0));
             }
-            imagenRepository.save(imagenExistente);
-            producto.setImagenUrl(null);
-            producto.setImagenesUrls(null);
+            imagenesActuales.add(0, urlsNuevas.remove(0));
         }
+        imagenesActuales.addAll(urlsNuevas);
+        producto.setImagenUrl(imagenesActuales.get(0));
+        producto.setImagenesUrls(String.join("\n", imagenesActuales));
 
         producto = productoRepository.save(producto);
-        guardarImagenesGaleria(producto, nuevasImagenes);
+        if (reemplazarImagenPrincipal) imagenRepository.deleteById(id);
+        programarEliminacionEnGitHub(urlsAnterioresEliminadas);
         return toResponse(producto);
     }
 
@@ -176,31 +183,94 @@ public class ProductoService {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
         List<String> imagenesActuales = toResponse(producto).imagenes();
-        if (orden == null
-                || orden.size() != imagenesActuales.size()
+        if (orden == null || orden.isEmpty()
+                || orden.size() > MAX_IMAGES_PER_PRODUCT
                 || new LinkedHashSet<>(orden).size() != orden.size()
-                || !new LinkedHashSet<>(orden).equals(new LinkedHashSet<>(imagenesActuales))) {
+                || !new LinkedHashSet<>(imagenesActuales).containsAll(orden)) {
             throw new IllegalArgumentException(
-                    "La lista de fotos cambió. Actualiza el producto e inténtalo de nuevo."
+                    "Deja al menos una foto y selecciona solo fotos de este producto."
             );
         }
 
+        List<String> imagenesEliminadas = imagenesActuales.stream()
+                .filter(url -> !orden.contains(url))
+                .toList();
         String urlsOrdenadas = String.join("\n", orden);
         if (urlsOrdenadas.length() > 4000) {
             throw new IllegalArgumentException("No se pudo guardar el orden de las fotos.");
         }
         producto.setImagenUrl(orden.get(0));
         producto.setImagenesUrls(urlsOrdenadas);
-        return toResponse(productoRepository.save(producto));
+        producto = productoRepository.save(producto);
+        eliminarImagenesLocales(id, imagenesEliminadas);
+        programarEliminacionEnGitHub(imagenesEliminadas);
+        return toResponse(producto, List.of());
     }
 
     @Transactional
     public void eliminarProducto(Long id) {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
+        programarEliminacionEnGitHub(toResponse(producto).imagenes());
         galeriaImagenRepository.deleteByProducto_Id(id);
         if (imagenRepository.existsById(id)) imagenRepository.deleteById(id);
         productoRepository.delete(producto);
+    }
+
+    @Transactional
+    public int migrarImagenesExistentesAGitHub() {
+        List<String> imagenesSubidas = new ArrayList<>();
+        int imagenesMigradas = 0;
+        try {
+            for (Producto producto : productoRepository.findAllOrderByFechaActualizacionDesc()) {
+                List<String> urls = new ArrayList<>(toResponse(producto).imagenes());
+                ProductoImagen imagenPrincipal = imagenRepository.findById(producto.getId()).orElse(null);
+                List<ProductoGaleriaImagen> imagenesGaleria =
+                        galeriaImagenRepository.findByProducto_IdOrderById(producto.getId());
+                boolean productoActualizado = false;
+
+                if (imagenPrincipal != null) {
+                    String urlNueva = githubImageStorage.upload(
+                            producto.getId(),
+                            imagenPrincipal.getTipoContenido(),
+                            imagenPrincipal.getDatos()
+                    );
+                    imagenesSubidas.add(urlNueva);
+                    if (urls.isEmpty()) {
+                        urls.add(urlNueva);
+                    } else {
+                        urls.set(0, urlNueva);
+                    }
+                    productoActualizado = true;
+                }
+
+                for (ProductoGaleriaImagen imagenGaleria : imagenesGaleria) {
+                    String urlAnterior = urlGaleria(producto.getId(), imagenGaleria.getId());
+                    String urlNueva = githubImageStorage.upload(
+                            producto.getId(),
+                            imagenGaleria.getTipoContenido(),
+                            imagenGaleria.getDatos()
+                    );
+                    imagenesSubidas.add(urlNueva);
+                    reemplazarUrl(urls, urlAnterior, urlNueva);
+                    productoActualizado = true;
+                }
+
+                if (productoActualizado) {
+                    producto.setImagenUrl(urls.get(0));
+                    producto.setImagenesUrls(String.join("\n", urls));
+                    productoRepository.save(producto);
+                    if (imagenPrincipal != null) imagenRepository.deleteById(producto.getId());
+                    if (!imagenesGaleria.isEmpty()) galeriaImagenRepository.deleteByProducto_Id(producto.getId());
+                    imagenesMigradas += (imagenPrincipal == null ? 0 : 1) + imagenesGaleria.size();
+                }
+            }
+            programarLimpiezaSiFallaTransaccion(imagenesSubidas);
+            return imagenesMigradas;
+        } catch (RuntimeException exception) {
+            limpiarImagenesGitHub(imagenesSubidas, exception);
+            throw exception;
+        }
     }
 
     @Transactional(readOnly = true)
@@ -267,6 +337,86 @@ public class ProductoService {
         );
     }
 
+    private void reemplazarUrl(List<String> urls, String anterior, String nueva) {
+        int index = urls.indexOf(anterior);
+        if (index >= 0) {
+            urls.set(index, nueva);
+        } else {
+            urls.add(nueva);
+        }
+    }
+
+    private List<String> subirImagenes(Long productoId, List<MultipartFile> imagenes) throws IOException {
+        List<String> urls = new ArrayList<>();
+        try {
+            for (MultipartFile imagen : imagenes) {
+                urls.add(githubImageStorage.upload(
+                        productoId,
+                        imagen.getContentType().toLowerCase(Locale.ROOT),
+                        imagen.getBytes()
+                ));
+            }
+        } catch (IOException | RuntimeException exception) {
+            limpiarImagenesGitHub(urls, exception);
+            throw exception;
+        }
+        programarLimpiezaSiFallaTransaccion(urls);
+        return urls;
+    }
+
+    private void eliminarImagenesLocales(Long productoId, List<String> urls) {
+        for (String url : urls) {
+            if (url.equals("/api/productos/" + productoId + "/imagen")) {
+                imagenRepository.deleteById(productoId);
+                continue;
+            }
+            java.util.regex.Matcher galeriaMatcher = java.util.regex.Pattern
+                    .compile("^/api/productos/" + productoId + "/imagenes/(\\d+)$")
+                    .matcher(url);
+            if (galeriaMatcher.matches()) {
+                galeriaImagenRepository.deleteById(Long.parseLong(galeriaMatcher.group(1)));
+            }
+        }
+    }
+
+    private void programarEliminacionEnGitHub(List<String> urls) {
+        if (urls.isEmpty() || !TransactionSynchronizationManager.isSynchronizationActive()) return;
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                urls.forEach(url -> {
+                    try {
+                        githubImageStorage.deleteIfManaged(url);
+                    } catch (RuntimeException exception) {
+                        LOGGER.error("No se pudo eliminar una foto de GitHub después de guardar los cambios.", exception);
+                    }
+                });
+            }
+        });
+    }
+
+    private void programarLimpiezaSiFallaTransaccion(List<String> urls) {
+        if (urls.isEmpty() || !TransactionSynchronizationManager.isSynchronizationActive()) return;
+        List<String> copiaUrls = List.copyOf(urls);
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                if (status != STATUS_COMMITTED) limpiarImagenesGitHub(copiaUrls, null);
+            }
+        });
+    }
+
+    private void limpiarImagenesGitHub(List<String> urls, Throwable errorOriginal) {
+        urls.forEach(url -> {
+            try {
+                githubImageStorage.deleteIfManaged(url);
+            } catch (RuntimeException exception) {
+                if (errorOriginal != null) errorOriginal.addSuppressed(exception);
+                LOGGER.error("No se pudo limpiar una foto de GitHub que quedó sin producto.", exception);
+            }
+        });
+    }
+
     private List<String> dividirLista(String texto, String separador) {
         return texto == null || texto.isBlank()
                 ? List.of()
@@ -301,24 +451,6 @@ public class ProductoService {
         }
         for (MultipartFile imagen : imagenes) {
             validarImagen(imagen);
-        }
-    }
-
-    private void guardarImagenPrincipal(Producto producto, MultipartFile imagen) throws IOException {
-        imagenRepository.save(new ProductoImagen(
-                producto,
-                imagen.getBytes(),
-                imagen.getContentType().toLowerCase(Locale.ROOT)
-        ));
-    }
-
-    private void guardarImagenesGaleria(Producto producto, List<MultipartFile> imagenes) throws IOException {
-        for (MultipartFile imagen : imagenes) {
-            galeriaImagenRepository.save(new ProductoGaleriaImagen(
-                    producto,
-                    imagen.getBytes(),
-                    imagen.getContentType().toLowerCase(Locale.ROOT)
-            ));
         }
     }
 

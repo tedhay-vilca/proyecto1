@@ -20,6 +20,8 @@ public interface ProductoGaleriaImagenRepository extends JpaRepository<ProductoG
 
     long countByProducto_Id(Long productoId);
 
+    List<ProductoGaleriaImagen> findByProducto_IdOrderById(Long productoId);
+
     Optional<ProductoGaleriaImagen> findByIdAndProducto_Id(Long id, Long productoId);
 
     void deleteByProducto_Id(Long productoId);
