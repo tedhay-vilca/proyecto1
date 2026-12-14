@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
-import {API_URL, actualizarProducto, crearProducto, eliminarProducto, migrarImagenesAGitHub, obtenerProductos, ordenarImagenes} from '../api'
+import {API_URL, actualizarProducto, crearProducto, eliminarProducto, obtenerProductos, ordenarImagenes} from '../api'
 import {cerrarSesion, obtenerSesion} from '../auth'
 import StoreSnowfall from '../components/StoreSnowfall'
 import '../css/store-admin.css'
@@ -61,7 +61,6 @@ function Admin() {
     const [productoEditando, setProductoEditando] = useState(null)
     const [cargando, setCargando] = useState(true)
     const [guardando, setGuardando] = useState(false)
-    const [migrandoImagenes, setMigrandoImagenes] = useState(false)
     const [error, setError] = useState('')
     const [mensaje, setMensaje] = useState('')
 
@@ -230,25 +229,6 @@ function Admin() {
         setImagenesOrdenadas((actuales) => actuales.filter((_, index) => index !== indice))
     }
 
-    async function migrarImagenesExistentes() {
-        if (!window.confirm('¿Quieres guardar en GitHub las fotos que todavía están en Render?')) return
-
-        setError('')
-        setMensaje('')
-        setMigrandoImagenes(true)
-        try {
-            const resultado = await migrarImagenesAGitHub(token)
-            setProductos(await obtenerProductos())
-            setMensaje(
-                `Se guardaron ${resultado.imagenesMigradas} fotos y se publicó el catálogo para otros dispositivos.`,
-            )
-        } catch (err) {
-            setError(err.message)
-        } finally {
-            setMigrandoImagenes(false)
-        }
-    }
-
     async function borrarProducto(producto) {
         if (!window.confirm(`¿Quieres eliminar "${producto.nombre}" de la tienda?`)) return
 
@@ -297,14 +277,6 @@ function Admin() {
                     <p className="store-admin__eyebrow">Administración de la tienda</p>
                     <h1>Panel de productos</h1>
                     <p>Agrega productos nuevos o edita cualquiera del catálogo.</p>
-                    <button
-                        className="store-admin__secondary store-admin__github-migrate"
-                        type="button"
-                        onClick={migrarImagenesExistentes}
-                        disabled={migrandoImagenes}
-                    >
-                        {migrandoImagenes ? 'Guardando fotos en GitHub...' : 'Guardar fotos antiguas en GitHub'}
-                    </button>
                 </div>
 
                 <section className="store-admin__form-card" id="formulario-producto">
