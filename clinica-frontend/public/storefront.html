@@ -2439,8 +2439,7 @@
         (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
           ? "http://localhost:8081"
           : "https://proyecto1-0s7x.onrender.com");
-      const publicCatalogUrl =
-        "https://raw.githubusercontent.com/tedhay-vilca/proyecto1/main/clinica-frontend/public/product-catalog.json";
+      const publicCatalogUrl = "/product-catalog.json";
 
       async function loadCurrentProductCatalog() {
         const isLocal = window.location.hostname === "localhost" ||
