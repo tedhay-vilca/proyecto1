@@ -2,6 +2,7 @@ package com.avance1DWI.clinica_backend.controller;
 
 import com.avance1DWI.clinica_backend.dto.DetallesProducto;
 import com.avance1DWI.clinica_backend.dto.ProductoResponse;
+import com.avance1DWI.clinica_backend.service.GitHubImageStorageException;
 import com.avance1DWI.clinica_backend.service.ProductoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 
 @RestController
@@ -52,6 +54,8 @@ public class AdminProductoController {
             return ResponseEntity.badRequest().body(e.getMessage());
         } catch (IOException e) {
             return ResponseEntity.internalServerError().body("No se pudo guardar la imagen.");
+        } catch (GitHubImageStorageException e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(e.getMessage());
         }
     }
 
@@ -87,6 +91,8 @@ public class AdminProductoController {
             return ResponseEntity.notFound().build();
         } catch (IOException e) {
             return ResponseEntity.internalServerError().body("No se pudo guardar la imagen.");
+        } catch (GitHubImageStorageException e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(e.getMessage());
         }
     }
 
@@ -99,6 +105,8 @@ public class AdminProductoController {
             return ResponseEntity.badRequest().body(e.getMessage());
         } catch (NoSuchElementException e) {
             return ResponseEntity.notFound().build();
+        } catch (GitHubImageStorageException e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(e.getMessage());
         }
     }
 
@@ -114,6 +122,17 @@ public class AdminProductoController {
             return ResponseEntity.badRequest().body(e.getMessage());
         } catch (NoSuchElementException e) {
             return ResponseEntity.notFound().build();
+        } catch (GitHubImageStorageException e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(e.getMessage());
+        }
+    }
+
+    @PostMapping("/migrar-imagenes-github")
+    public ResponseEntity<?> migrarImagenesExistentesAGitHub() {
+        try {
+            return ResponseEntity.ok(Map.of("imagenesMigradas", productoService.migrarImagenesExistentesAGitHub()));
+        } catch (GitHubImageStorageException e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(e.getMessage());
         }
     }
 

@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react'
 import {useNavigate} from 'react-router-dom'
-import {API_URL, actualizarProducto, crearProducto, eliminarProducto, obtenerProductos, ordenarImagenes} from '../api'
+import {API_URL, actualizarProducto, crearProducto, eliminarProducto, migrarImagenesAGitHub, obtenerProductos, ordenarImagenes} from '../api'
 import {cerrarSesion, obtenerSesion} from '../auth'
 import StoreSnowfall from '../components/StoreSnowfall'
 import '../css/store-admin.css'
@@ -61,6 +61,7 @@ function Admin() {
     const [productoEditando, setProductoEditando] = useState(null)
     const [cargando, setCargando] = useState(true)
     const [guardando, setGuardando] = useState(false)
+    const [migrandoImagenes, setMigrandoImagenes] = useState(false)
     const [error, setError] = useState('')
     const [mensaje, setMensaje] = useState('')
 
@@ -180,11 +181,17 @@ function Admin() {
         try {
             if (productoEditando) {
                 let actualizado = await actualizarProducto(token, productoEditando.id, datos)
+                const imagenesOriginales = new Set(
+                    productoEditando.imagenes?.length
+                        ? productoEditando.imagenes
+                        : [productoEditando.imagenUrl],
+                )
                 const ordenDeseado = [
                     ...imagenesOrdenadas.filter((url) => actualizado.imagenes.includes(url)),
-                    ...actualizado.imagenes.filter((url) => !imagenesOrdenadas.includes(url)),
+                    ...actualizado.imagenes.filter((url) => !imagenesOriginales.has(url)),
                 ]
-                if (ordenDeseado.some((url, index) => url !== actualizado.imagenes[index])) {
+                if (ordenDeseado.length !== actualizado.imagenes.length
+                    || ordenDeseado.some((url, index) => url !== actualizado.imagenes[index])) {
                     actualizado = await ordenarImagenes(token, actualizado.id, ordenDeseado)
                 }
                 setProductos((actuales) => [
@@ -217,6 +224,27 @@ function Admin() {
             nuevas.splice(destino, 0, imagenMovida)
             return nuevas
         })
+    }
+
+    function quitarImagen(indice) {
+        setImagenesOrdenadas((actuales) => actuales.filter((_, index) => index !== indice))
+    }
+
+    async function migrarImagenesExistentes() {
+        if (!window.confirm('¿Quieres guardar en GitHub las fotos que todavía están en Render?')) return
+
+        setError('')
+        setMensaje('')
+        setMigrandoImagenes(true)
+        try {
+            const resultado = await migrarImagenesAGitHub(token)
+            setProductos(await obtenerProductos())
+            setMensaje(`Se guardaron ${resultado.imagenesMigradas} fotos en GitHub.`)
+        } catch (err) {
+            setError(err.message)
+        } finally {
+            setMigrandoImagenes(false)
+        }
     }
 
     async function borrarProducto(producto) {
@@ -267,6 +295,14 @@ function Admin() {
                     <p className="store-admin__eyebrow">Administración de la tienda</p>
                     <h1>Panel de productos</h1>
                     <p>Agrega productos nuevos o edita cualquiera del catálogo.</p>
+                    <button
+                        className="store-admin__secondary store-admin__github-migrate"
+                        type="button"
+                        onClick={migrarImagenesExistentes}
+                        disabled={migrandoImagenes}
+                    >
+                        {migrandoImagenes ? 'Guardando fotos en GitHub...' : 'Guardar fotos antiguas en GitHub'}
+                    </button>
                 </div>
 
                 <section className="store-admin__form-card" id="formulario-producto">
@@ -464,6 +500,15 @@ function Admin() {
                                                 draggable="false"
                                             />
                                             <span>{index === 0 ? 'Principal' : `Foto ${index + 1}`}</span>
+                                            <button
+                                                className="store-admin__image-remove"
+                                                type="button"
+                                                onClick={() => quitarImagen(index)}
+                                                disabled={imagenesOrdenadas.length <= 1}
+                                                aria-label={`Quitar foto ${index + 1}`}
+                                            >
+                                                Quitar
+                                            </button>
                                         </div>
                                     ))}
                                 </div>

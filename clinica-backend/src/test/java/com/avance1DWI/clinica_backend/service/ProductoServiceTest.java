@@ -4,6 +4,7 @@ import com.avance1DWI.clinica_backend.dto.DetallesProducto;
 import com.avance1DWI.clinica_backend.dto.ProductoResponse;
 import com.avance1DWI.clinica_backend.entity.Producto;
 import com.avance1DWI.clinica_backend.entity.ProductoGaleriaImagen;
+import com.avance1DWI.clinica_backend.entity.ProductoImagen;
 import com.avance1DWI.clinica_backend.repository.ProductoGaleriaImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoImagenRepository;
 import com.avance1DWI.clinica_backend.repository.ProductoRepository;
@@ -27,6 +28,7 @@ class ProductoServiceTest {
     private ProductoRepository productoRepository;
     private ProductoImagenRepository imagenRepository;
     private ProductoGaleriaImagenRepository galeriaImagenRepository;
+    private GitHubImageStorage githubImageStorage;
     private ProductoService productoService;
 
     @BeforeEach
@@ -34,7 +36,14 @@ class ProductoServiceTest {
         productoRepository = mock(ProductoRepository.class);
         imagenRepository = mock(ProductoImagenRepository.class);
         galeriaImagenRepository = mock(ProductoGaleriaImagenRepository.class);
-        productoService = new ProductoService(productoRepository, imagenRepository, galeriaImagenRepository);
+        githubImageStorage = mock(GitHubImageStorage.class);
+        productoService = new ProductoService(
+                productoRepository, imagenRepository, galeriaImagenRepository, githubImageStorage
+        );
+        java.util.concurrent.atomic.AtomicInteger imageNumber = new java.util.concurrent.atomic.AtomicInteger();
+        when(githubImageStorage.upload(anyLong(), anyString(), any(byte[].class)))
+                .thenAnswer(invocation -> "https://raw.githubusercontent.com/tedhay-vilca/proyecto1/main/"
+                        + imageNumber.incrementAndGet() + ".png");
 
         when(productoRepository.save(any(Producto.class))).thenAnswer(invocation -> {
             Producto producto = invocation.getArgument(0);
@@ -45,20 +54,22 @@ class ProductoServiceTest {
     }
 
     @Test
-    void crearProductoGuardaUnaFotoPrincipalYLasOtrasEnLaGaleria() throws Exception {
+    void crearProductoGuardaLasFotosEnGitHubYDevuelveSusEnlaces() throws Exception {
         List<MultipartFile> imagenes = List.of(
                 imagen("frente.png"),
                 imagen("espalda.png"),
                 imagen("detalle.png")
         );
 
-        productoService.crearProducto(
+        ProductoResponse respuesta = productoService.crearProducto(
                 "Blusa", "blusas", new BigDecimal("59.90"), "Blusa de maternidad",
                 "S, M, L", "", null, null, imagenes
         );
 
-        verify(imagenRepository).save(any());
-        verify(galeriaImagenRepository, times(2)).save(any(ProductoGaleriaImagen.class));
+        assertEquals(3, respuesta.imagenes().size());
+        assertEquals(respuesta.imagenes().get(0), respuesta.imagenUrl());
+        verify(githubImageStorage, times(3)).upload(anyLong(), anyString(), any(byte[].class));
+        verifyNoInteractions(imagenRepository, galeriaImagenRepository);
     }
 
     @Test
@@ -155,6 +166,36 @@ class ProductoServiceTest {
         );
 
         verify(productoRepository, never()).save(any(Producto.class));
+    }
+
+    @Test
+    void ordenarImagenesPermiteQuitarFotosPeroDebeConservarUna() {
+        Producto producto = productoExistente();
+        when(productoRepository.findById(1L)).thenReturn(Optional.of(producto));
+
+        ProductoResponse respuesta = productoService.ordenarImagenes(
+                1L, List.of("https://ejemplo.test/segunda.png")
+        );
+
+        assertEquals(List.of("https://ejemplo.test/segunda.png"), respuesta.imagenes());
+        assertEquals("https://ejemplo.test/segunda.png", producto.getImagenUrl());
+        verify(productoRepository).save(producto);
+        verify(imagenRepository, never()).deleteById(anyLong());
+    }
+
+    @Test
+    void migrarImagenesSubeLasFotosGuardadasEnLaBaseDeDatos() {
+        Producto producto = productoExistente();
+        ProductoImagen fotoPrincipal = new ProductoImagen(producto, new byte[]{1, 2}, "image/png");
+        when(productoRepository.findAllOrderByFechaActualizacionDesc()).thenReturn(List.of(producto));
+        when(galeriaImagenRepository.findByProducto_IdOrderById(1L)).thenReturn(List.of());
+        when(imagenRepository.findById(1L)).thenReturn(Optional.of(fotoPrincipal));
+
+        int cantidad = productoService.migrarImagenesExistentesAGitHub();
+
+        assertEquals(1, cantidad);
+        assertEquals("https://raw.githubusercontent.com/tedhay-vilca/proyecto1/main/1.png", producto.getImagenUrl());
+        verify(imagenRepository).deleteById(1L);
     }
 
     private Producto productoExistente() {
