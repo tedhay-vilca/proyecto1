@@ -196,6 +196,10 @@ class ProductoServiceTest {
         assertEquals(1, cantidad);
         assertEquals("https://raw.githubusercontent.com/tedhay-vilca/proyecto1/main/1.png", producto.getImagenUrl());
         verify(imagenRepository).deleteById(1L);
+        verify(githubImageStorage).saveProductCatalog(argThat(catalogo ->
+                catalogo.size() == 1
+                        && catalogo.get(0).imagenUrl().equals(producto.getImagenUrl())
+        ));
     }
 
     private Producto productoExistente() {

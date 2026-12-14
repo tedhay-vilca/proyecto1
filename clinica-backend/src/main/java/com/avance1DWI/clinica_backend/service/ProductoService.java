@@ -113,6 +113,7 @@ public class ProductoService {
         producto.setImagenUrl(urls.get(0));
         producto.setImagenesUrls(String.join("\n", urls));
         producto = productoRepository.save(producto);
+        programarActualizacionCatalogo();
 
         return toResponse(producto, List.of());
     }
@@ -174,6 +175,7 @@ public class ProductoService {
 
         producto = productoRepository.save(producto);
         if (reemplazarImagenPrincipal) imagenRepository.deleteById(id);
+        programarActualizacionCatalogo();
         programarEliminacionEnGitHub(urlsAnterioresEliminadas);
         return toResponse(producto);
     }
@@ -203,6 +205,7 @@ public class ProductoService {
         producto.setImagenesUrls(urlsOrdenadas);
         producto = productoRepository.save(producto);
         eliminarImagenesLocales(id, imagenesEliminadas);
+        programarActualizacionCatalogo();
         programarEliminacionEnGitHub(imagenesEliminadas);
         return toResponse(producto, List.of());
     }
@@ -211,10 +214,12 @@ public class ProductoService {
     public void eliminarProducto(Long id) {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el producto."));
-        programarEliminacionEnGitHub(toResponse(producto).imagenes());
+        List<String> imagenes = toResponse(producto).imagenes();
         galeriaImagenRepository.deleteByProducto_Id(id);
         if (imagenRepository.existsById(id)) imagenRepository.deleteById(id);
         productoRepository.delete(producto);
+        programarActualizacionCatalogo();
+        programarEliminacionEnGitHub(imagenes);
     }
 
     @Transactional
@@ -266,6 +271,7 @@ public class ProductoService {
                 }
             }
             programarLimpiezaSiFallaTransaccion(imagenesSubidas);
+            programarActualizacionCatalogo();
             return imagenesMigradas;
         } catch (RuntimeException exception) {
             limpiarImagenesGitHub(imagenesSubidas, exception);
@@ -404,6 +410,28 @@ public class ProductoService {
                 if (status != STATUS_COMMITTED) limpiarImagenesGitHub(copiaUrls, null);
             }
         });
+    }
+
+    private void programarActualizacionCatalogo() {
+        List<ProductoResponse> catalogo = listarProductos();
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            guardarCatalogoEnGitHub(catalogo);
+            return;
+        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                guardarCatalogoEnGitHub(catalogo);
+            }
+        });
+    }
+
+    private void guardarCatalogoEnGitHub(List<ProductoResponse> catalogo) {
+        try {
+            githubImageStorage.saveProductCatalog(catalogo);
+        } catch (RuntimeException exception) {
+            LOGGER.error("No se pudo actualizar el catálogo público de GitHub.", exception);
+        }
     }
 
     private void limpiarImagenesGitHub(List<String> urls, Throwable errorOriginal) {
