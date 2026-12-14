@@ -165,7 +165,6 @@
             .header-icons .icon-btn { border-color: rgba(214,183,101,0.34); background: rgba(255,255,255,0.08); color: #f5eedf; }
             .header-icons .icon-btn:hover { border-color: #d6b765; background: #d6b765; color: #14243a; }
             .catalog-load-error { padding: 12px 5%; color: #b42318; text-align: center; }
-            .catalog-loading { grid-column: 1 / -1; padding: 40px 16px; color: var(--text-sec); text-align: center; font-size: 1.05rem; }
 
             .icon-btn {
                 position: relative; font-size: 1.2rem; color: var(--text-main); transition: var(--transition); cursor: pointer;
@@ -1801,7 +1800,38 @@
         },
       ];
 
-      let products = [];
+      const catalogCacheKey = "toxica-como-tu-catalog-v1";
+
+      function readCatalogCache() {
+        try {
+          const cachedCatalog = JSON.parse(localStorage.getItem(catalogCacheKey) || "null");
+          if (!Array.isArray(cachedCatalog) || !cachedCatalog.every((product) => (
+            product &&
+            Number.isFinite(Number(product.id)) &&
+            typeof product.name === "string" &&
+            typeof product.cat === "string" &&
+            Number.isFinite(Number(product.price)) &&
+            typeof product.img === "string"
+          ))) {
+            return null;
+          }
+          return cachedCatalog;
+        } catch (error) {
+          console.warn("No se pudo leer el catálogo guardado.", error);
+          return null;
+        }
+      }
+
+      function saveCatalogCache(catalog) {
+        try {
+          localStorage.setItem(catalogCacheKey, JSON.stringify(catalog));
+        } catch (error) {
+          console.warn("No se pudo guardar el catálogo actualizado.", error);
+        }
+      }
+
+      const cachedProducts = readCatalogCache();
+      let products = cachedProducts || catalogoInicial;
       let cart = JSON.parse(localStorage.getItem("cart")) || [];
       let currentModalProduct = null;
       let selectedSize = null;
@@ -1812,7 +1842,7 @@
       const productsPerPage = 8;
       let currentPage = 1;
       let visibleProducts = products;
-      let catalogLoading = true;
+      let catalogRefreshing = true;
 
       function optimizeImageUrl(url) {
         return String(url ?? "").replace(
@@ -1844,12 +1874,8 @@
         const totalPages = Math.ceil(visibleProducts.length / productsPerPage);
         currentPage = Math.max(1, Math.min(currentPage, totalPages || 1));
         grid.innerHTML = "";
-        grid.setAttribute("aria-busy", String(catalogLoading));
+        grid.setAttribute("aria-busy", String(catalogRefreshing));
         renderPagination(totalPages);
-        if (catalogLoading) {
-          grid.innerHTML = '<p class="catalog-loading" role="status">Cargando los productos más recientes...</p>';
-          return;
-        }
         if (visibleProducts.length === 0) {
           grid.innerHTML =
             '<p style="grid-column: 1/-1; text-align: center; color: var(--text-sec); font-size: 1.1rem; margin-top: 30px;">No encontramos productos con esa búsqueda :(</p>';
@@ -2467,17 +2493,19 @@
               (Date.parse(b.fechaActualizacion || "") || 0) -
               (Date.parse(a.fechaActualizacion || "") || 0)
             ));
-          catalogLoading = false;
+          saveCatalogCache(products);
+          catalogRefreshing = false;
           updateOccasionFilter();
           applyCatalogFilters();
         } catch (error) {
           console.error(error);
-          products = [];
-          catalogLoading = false;
-          render(products);
+          catalogRefreshing = false;
+          document.getElementById("grid").setAttribute("aria-busy", "false");
           const notice = document.createElement("p");
           notice.className = "catalog-load-error";
-          notice.textContent = "No se pudieron cargar los productos nuevos. Intenta actualizar la página.";
+          notice.textContent = cachedProducts
+            ? "Mostramos los últimos productos guardados. No se pudo actualizar el catálogo."
+            : "Mostramos el catálogo disponible. No se pudo actualizar la lista de productos.";
           document.getElementById("grid").before(notice);
         }
       }
