@@ -117,20 +117,6 @@ export async function ordenarImagenes(token, id, imagenes) {
     return res.json()
 }
 
-export async function migrarImagenesAGitHub(token) {
-    const res = await solicitar(`${API}/api/admin/productos/migrar-imagenes-github`, {
-        method: "POST",
-        headers: {Authorization: `Bearer ${token}`},
-    })
-
-    if (!res.ok) {
-        const mensaje = await res.text()
-        throw new Error(mensaje || "No se pudieron guardar las fotos en GitHub")
-    }
-
-    return res.json()
-}
-
 export async function eliminarProducto(token, id) {
     const res = await solicitar(`${API}/api/admin/productos/${id}`, {
         method: "DELETE",

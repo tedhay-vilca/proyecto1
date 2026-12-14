@@ -42,13 +42,10 @@ write**, y guárdalo en las variables privadas del servicio backend:
 - `GITHUB_IMAGES_PATH`: carpeta de fotos (por defecto
   `clinica-frontend/public/images/product-uploads`).
 
-Después de guardar el token y desplegar el backend, usa **Guardar fotos antiguas
-en GitHub** en el panel para migrar las imágenes que ya estaban guardadas en la
-base de datos y publicar el catálogo actual. A partir de entonces, las fotos y
-los cambios de productos se sincronizan con GitHub. La tienda carga primero ese
-catálogo público, así que los clientes en un teléfono nuevo no tienen que esperar
-a que Render despierte para ver los últimos productos. Si el catálogo público no
-está disponible, la tienda sigue usando la API de Render como respaldo.
+Después de guardar el token y desplegar el backend, las fotos nuevas y los cambios
+de productos se sincronizan automáticamente con GitHub. La tienda carga el
+catálogo publicado en Vercel y usa la API de Render como respaldo. Las fotos
+anteriores a esta integración no se migran automáticamente.
 
 ## Iniciar el frontend
 
