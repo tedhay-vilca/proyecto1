@@ -239,7 +239,9 @@ function Admin() {
         try {
             const resultado = await migrarImagenesAGitHub(token)
             setProductos(await obtenerProductos())
-            setMensaje(`Se guardaron ${resultado.imagenesMigradas} fotos en GitHub.`)
+            setMensaje(
+                `Se guardaron ${resultado.imagenesMigradas} fotos y se publicó el catálogo para otros dispositivos.`,
+            )
         } catch (err) {
             setError(err.message)
         } finally {

@@ -2439,60 +2439,84 @@
         (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
           ? "http://localhost:8081"
           : "https://proyecto1-0s7x.onrender.com");
+      const publicCatalogUrl =
+        "https://raw.githubusercontent.com/tedhay-vilca/proyecto1/main/clinica-frontend/public/product-catalog.json";
+
+      async function loadCurrentProductCatalog() {
+        const isLocal = window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1";
+        if (!isLocal) {
+          try {
+            const response = await fetch(`${publicCatalogUrl}?v=${Date.now()}`, {cache: "no-store"});
+            if (response.ok) {
+              const catalog = await response.json();
+              if (Array.isArray(catalog)) return catalog;
+            }
+            console.warn("No se pudo cargar el catálogo público de GitHub; se usará el servidor.");
+          } catch (error) {
+            console.warn("No se pudo cargar el catálogo público de GitHub; se usará el servidor.", error);
+          }
+        }
+
+        const response = await fetch(`${storeApi}/api/productos`, {cache: "no-store"});
+        if (!response.ok) throw new Error("No se pudieron cargar los productos nuevos.");
+        return response.json();
+      }
+
+      function mapServerProducts(savedProducts) {
+        const imageUrl = (url) => optimizeImageUrl(
+          /^https?:\/\//i.test(url) ? url : `${storeApi}${url}`
+        );
+        const mappedProducts = savedProducts.map((product) => ({
+          id: -product.id,
+          codigoBase: product.codigoBase,
+          name: product.nombre,
+          cat: product.categoria,
+          price: Number(product.precio),
+          desc: product.descripcion,
+          sizes: product.tallas,
+          material: product.material || "",
+          calce: product.calce || "",
+          cuidados: product.cuidados || "",
+          colores: product.colores || "",
+          occasions: product.ocasiones || [],
+          fechaActualizacion: product.fechaActualizacion,
+          img: imageUrl(product.imagenUrl),
+          images: (product.imagenes?.length ? product.imagenes : [product.imagenUrl]).map(imageUrl),
+          badge: product.badge || "",
+        }));
+
+        const productsByBaseCode = new Map(
+          catalogoInicial
+            .filter((product) => product.id > 0)
+            .map((product) => [product.id, product])
+        );
+        return mappedProducts
+          .map((savedProduct) => {
+            const initialProduct = productsByBaseCode.get(savedProduct.codigoBase);
+            if (!initialProduct) return savedProduct;
+            return {
+              ...initialProduct,
+              ...savedProduct,
+              material: savedProduct.material || initialProduct.material || "",
+              calce: savedProduct.calce || initialProduct.calce || "",
+              cuidados: savedProduct.cuidados || initialProduct.cuidados || "",
+              colores: savedProduct.colores || initialProduct.colores || "",
+              occasions: savedProduct.occasions?.length
+                ? savedProduct.occasions
+                : initialProduct.occasions || [],
+            };
+          })
+          .sort((a, b) => (
+            (Date.parse(b.fechaActualizacion || "") || 0) -
+            (Date.parse(a.fechaActualizacion || "") || 0)
+          ));
+      }
 
       async function loadAdminProducts() {
         try {
-          const response = await fetch(`${storeApi}/api/productos`, { cache: "no-store" });
-          if (!response.ok) throw new Error("No se pudieron cargar los productos nuevos.");
-
-          const savedProducts = await response.json();
-          const imageUrl = (url) => optimizeImageUrl(
-            /^https?:\/\//i.test(url) ? url : `${storeApi}${url}`
-          );
-          const mappedProducts = savedProducts.map((product) => ({
-            id: -product.id,
-            codigoBase: product.codigoBase,
-            name: product.nombre,
-            cat: product.categoria,
-            price: Number(product.precio),
-            desc: product.descripcion,
-            sizes: product.tallas,
-            material: product.material || "",
-            calce: product.calce || "",
-            cuidados: product.cuidados || "",
-            colores: product.colores || "",
-            occasions: product.ocasiones || [],
-            fechaActualizacion: product.fechaActualizacion,
-            img: imageUrl(product.imagenUrl),
-            images: (product.imagenes?.length ? product.imagenes : [product.imagenUrl]).map(imageUrl),
-            badge: product.badge || "",
-          }));
-
-          const productsByBaseCode = new Map(
-            catalogoInicial
-              .filter((product) => product.id > 0)
-              .map((product) => [product.id, product])
-          );
-          products = mappedProducts
-            .map((savedProduct) => {
-              const initialProduct = productsByBaseCode.get(savedProduct.codigoBase);
-              if (!initialProduct) return savedProduct;
-              return {
-                ...initialProduct,
-                ...savedProduct,
-                material: savedProduct.material || initialProduct.material || "",
-                calce: savedProduct.calce || initialProduct.calce || "",
-                cuidados: savedProduct.cuidados || initialProduct.cuidados || "",
-                colores: savedProduct.colores || initialProduct.colores || "",
-                occasions: savedProduct.occasions?.length
-                  ? savedProduct.occasions
-                  : initialProduct.occasions || [],
-              };
-            })
-            .sort((a, b) => (
-              (Date.parse(b.fechaActualizacion || "") || 0) -
-              (Date.parse(a.fechaActualizacion || "") || 0)
-            ));
+          const savedProducts = await loadCurrentProductCatalog();
+          products = mapServerProducts(savedProducts);
           saveCatalogCache(products);
           catalogRefreshing = false;
           updateOccasionFilter();

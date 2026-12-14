@@ -44,8 +44,11 @@ write**, y guárdalo en las variables privadas del servicio backend:
 
 Después de guardar el token y desplegar el backend, usa **Guardar fotos antiguas
 en GitHub** en el panel para migrar las imágenes que ya estaban guardadas en la
-base de datos. A partir de entonces, las fotos nuevas, reemplazadas o quitadas
-desde el panel se sincronizan con GitHub.
+base de datos y publicar el catálogo actual. A partir de entonces, las fotos y
+los cambios de productos se sincronizan con GitHub. La tienda carga primero ese
+catálogo público, así que los clientes en un teléfono nuevo no tienen que esperar
+a que Render despierte para ver los últimos productos. Si el catálogo público no
+está disponible, la tienda sigue usando la API de Render como respaldo.
 
 ## Iniciar el frontend
 
