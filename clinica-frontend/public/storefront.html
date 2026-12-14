@@ -165,6 +165,7 @@
             .header-icons .icon-btn { border-color: rgba(214,183,101,0.34); background: rgba(255,255,255,0.08); color: #f5eedf; }
             .header-icons .icon-btn:hover { border-color: #d6b765; background: #d6b765; color: #14243a; }
             .catalog-load-error { padding: 12px 5%; color: #b42318; text-align: center; }
+            .catalog-loading { grid-column: 1 / -1; padding: 40px 16px; color: var(--text-sec); text-align: center; font-size: 1.05rem; }
 
             .icon-btn {
                 position: relative; font-size: 1.2rem; color: var(--text-main); transition: var(--transition); cursor: pointer;
@@ -1441,7 +1442,7 @@
         moveHeroSlide(1);
       }, 5000);
 
-      let products = [
+      const catalogoInicial = [
         {
           id: 1,
           name: "Jean Palazo de Maternidad (Celeste)",
@@ -1800,6 +1801,7 @@
         },
       ];
 
+      let products = [];
       let cart = JSON.parse(localStorage.getItem("cart")) || [];
       let currentModalProduct = null;
       let selectedSize = null;
@@ -1810,6 +1812,7 @@
       const productsPerPage = 8;
       let currentPage = 1;
       let visibleProducts = products;
+      let catalogLoading = true;
 
       function optimizeImageUrl(url) {
         return String(url ?? "").replace(
@@ -1841,7 +1844,12 @@
         const totalPages = Math.ceil(visibleProducts.length / productsPerPage);
         currentPage = Math.max(1, Math.min(currentPage, totalPages || 1));
         grid.innerHTML = "";
+        grid.setAttribute("aria-busy", String(catalogLoading));
         renderPagination(totalPages);
+        if (catalogLoading) {
+          grid.innerHTML = '<p class="catalog-loading" role="status">Cargando los productos más recientes...</p>';
+          return;
+        }
         if (visibleProducts.length === 0) {
           grid.innerHTML =
             '<p style="grid-column: 1/-1; text-align: center; color: var(--text-sec); font-size: 1.1rem; margin-top: 30px;">No encontramos productos con esa búsqueda :(</p>';
@@ -2408,7 +2416,7 @@
 
       async function loadAdminProducts() {
         try {
-          const response = await fetch(`${storeApi}/api/productos`);
+          const response = await fetch(`${storeApi}/api/productos`, { cache: "no-store" });
           if (!response.ok) throw new Error("No se pudieron cargar los productos nuevos.");
 
           const savedProducts = await response.json();
@@ -2435,36 +2443,38 @@
           }));
 
           const productsByBaseCode = new Map(
-            mappedProducts
-              .filter((product) => product.codigoBase != null)
-              .map((product) => [product.codigoBase, product])
+            catalogoInicial
+              .filter((product) => product.id > 0)
+              .map((product) => [product.id, product])
           );
-          const initialProducts = products
-            .filter((product) => product.id > 0)
-            .map((product) => {
-              const savedProduct = productsByBaseCode.get(product.id);
-              if (!savedProduct) return product;
+          products = mappedProducts
+            .map((savedProduct) => {
+              const initialProduct = productsByBaseCode.get(savedProduct.codigoBase);
+              if (!initialProduct) return savedProduct;
               return {
-                ...product,
+                ...initialProduct,
                 ...savedProduct,
-                material: savedProduct.material || product.material || "",
-                calce: savedProduct.calce || product.calce || "",
-                cuidados: savedProduct.cuidados || product.cuidados || "",
-                colores: savedProduct.colores || product.colores || "",
+                material: savedProduct.material || initialProduct.material || "",
+                calce: savedProduct.calce || initialProduct.calce || "",
+                cuidados: savedProduct.cuidados || initialProduct.cuidados || "",
+                colores: savedProduct.colores || initialProduct.colores || "",
                 occasions: savedProduct.occasions?.length
                   ? savedProduct.occasions
-                  : product.occasions || [],
+                  : initialProduct.occasions || [],
               };
-            });
-          const addedProducts = mappedProducts.filter((product) => product.codigoBase == null);
-          products = [...addedProducts, ...initialProducts].sort((a, b) => (
-            (Date.parse(b.fechaActualizacion || "") || 0) -
-            (Date.parse(a.fechaActualizacion || "") || 0)
-          ));
+            })
+            .sort((a, b) => (
+              (Date.parse(b.fechaActualizacion || "") || 0) -
+              (Date.parse(a.fechaActualizacion || "") || 0)
+            ));
+          catalogLoading = false;
           updateOccasionFilter();
           applyCatalogFilters();
         } catch (error) {
           console.error(error);
+          products = [];
+          catalogLoading = false;
+          render(products);
           const notice = document.createElement("p");
           notice.className = "catalog-load-error";
           notice.textContent = "No se pudieron cargar los productos nuevos. Intenta actualizar la página.";
